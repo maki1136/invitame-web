@@ -67,6 +67,7 @@
     "Tipografía principal:": "fTit",
     "Tipografía secundaria:": "fTit2",
     "Tipografía de los subtítulos (cursiva arriba de cada título):": "c_tipografia-subtitulos",
+    "Tipografía de los textos largos (párrafos y descripciones):": "fTexto",
     "Frase Larga:": "frase",
     "Color frase larga:": "fraseColor",
     "Tipografía frase larga:": "fraseFont",

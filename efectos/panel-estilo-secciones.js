@@ -221,7 +221,9 @@
         ['casilla', 'Foto final sin filtro (sin el oscurecido encima de la foto)', 'sinFiltro'],
         /* 18/11 (Jazmín, festival-instituto-toluca): «la foto final completa y sin el texto predeterminado» */
         ['casilla', 'Foto final ENTERA, sin recortar (para afiches o fotos con su propio texto)', 'fotoEntera'],
-        ['casilla', 'Sin el texto del cierre (frase, texto final y nombres/fecha)', 'sinTexto']] }
+        ['casilla', 'Sin el texto del cierre (frase, texto final y nombres/fecha)', 'sinTexto'],
+        /* ★ 30/11 (Jazmín, Abraham & Astrid: «el final no baja de lugar»): no había con qué mover la foto del final */
+        ['rango', 'Subir o bajar la foto del final (negativo sube, positivo baja)', 'bajarFoto', -40, 40, '%']] }
   ];
 
   /* ★ 14/11 (Jazmín: «Ver hoteles» ilegible y «eso no me deja modificarlo el

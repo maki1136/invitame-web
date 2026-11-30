@@ -187,6 +187,9 @@
   }
   function poner(el, prop, val) {
     if (!el) return;
+    /* ★ 30/11 (Jazmín, natalin-y-ivan: «sección libre 1 no se modifica el color… avisos, no se cambia el color del
+       texto»): las colecciones pintan con -webkit-text-fill-color, que es el que se VE. El color va también ahí. */
+    if (prop === 'color') poner(el, '-webkit-text-fill-color', val);
     if (val) { if (el.style.getPropertyValue(prop) !== val || el.style.getPropertyPriority(prop) !== 'important') el.style.setProperty(prop, val, 'important'); }
     else if (el.style.getPropertyPriority(prop) === 'important') el.style.removeProperty(prop);
   }
@@ -216,8 +219,11 @@
     poner(h, 'color', colorOk(es.colorTitulo));
     poner(k, 'color', colorOk(es.colorSub));
     var tx = colorOk(es.colorTexto), tam = es.tamTexto ? es.tamTexto + 'px' : '';
-    [].forEach.call(sec.querySelectorAll('.sn-frase, .sn-tn, .sn-td, .sn-a span, .sn-l b'), function (el) {
+    /* ★ 30/11: el texto de la sección libre (.sn-libre-t) no estaba en la lista; y la letra del texto (fuenteTexto) */
+    if (es.fuenteTexto) pedirFuente(es.fuenteTexto);
+    [].forEach.call(sec.querySelectorAll('.sn-frase, .sn-tn, .sn-td, .sn-a span, .sn-l b, .sn-libre-t'), function (el) {
       poner(el, 'color', tx);
+      poner(el, 'font-family', es.fuenteTexto || '');
       /* el nombre del tiempo va un poco más chico que la descripción, como viene */
       poner(el, 'font-size', tam ? (el.className === 'sn-tn' ? Math.round(es.tamTexto * 0.87) + 'px' : tam) : '');
     });
@@ -604,6 +610,7 @@
     color('Color del título', 'colorTitulo');
     color('Color del subtítulo (arriba del título)', 'colorSub');
     color('Color del texto', 'colorTexto');
+    fuente('Tipografía del texto', 'fuenteTexto');   /* ★ 30/11 (natalin-y-ivan) */
     rango('Tamaño del texto', 'tamTexto', 11, 24, 'px');
     color('Color de la tarjeta', 'tarjeta');
     rango('Transparencia de la tarjeta', 'tarjetaOpaca', 0, 100, '%');
