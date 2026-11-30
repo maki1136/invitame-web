@@ -747,6 +747,8 @@
     // la trivia sólo cuenta si está PRENDIDA (TRIVIA → Habilitar trivia): apagada no se ve
     const _triviaOn=/^(true|si|sí|1)$/i.test(String(D['c_habilitar-trivia']));
     if(_triviaOn&&D.trivia&&D.trivia[0]&&/D[óo]nde se conocieron\?$/.test(D.trivia[0].q||'')) av.push('Las preguntas de la trivia son las de ejemplo');
+    /* ★ 30/11 (Jazmín, valentina-gpe: «no aparece Invítame Live»): prendido pero sin la galería creada, la sección no se muestra */
+    const _gl=D.fx&&D.fx.galeria; if(_gl&&(_gl.encendido===true||_gl.encendido==='on')&&!(_gl.vidriera===true||_gl.vidriera==='on')&&!/^[A-Za-z0-9_-]{16,64}$/.test(String(_gl.gid||''))) av.push('Invítame Live está prendido pero falta crear la galería (EFECTOS → «Crear la galería de esta fiesta»): sin eso NO aparece en la invitación');
     // Nota: sólo se avisa por cosas que el invitado VE. Campos internos o que ya
     // no se muestran (cer, pnom, nombre de plantilla) no entran, para que el
     // aviso no se llene de ruido y se termine ignorando.
