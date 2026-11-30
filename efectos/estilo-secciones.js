@@ -408,6 +408,15 @@
          · fotoEntera → el pie toma la proporción de la foto y la muestra ENTERA,
            sin recortar (para afiches o fotos con texto propio). */
       [ff, fte, fno].forEach(function (x) { poner(x, 'display', es.sinTexto ? 'none' : ''); });
+      /* ★ 30/11 (Jazmín, Abraham & Astrid: «el final no baja de lugar»): «Subir o bajar la foto del final» */
+      var bjF = parseFloat(es.bajarFoto); if (!isNaN(bjF) && Math.abs(bjF) <= 1) bjF = bjF * 100;
+      var posF = '';
+      if (!isNaN(bjF) && Math.abs(bjF) >= 1) {
+        var nCap = (getComputedStyle(sec).backgroundImage.match(/(url\(|gradient\()/g) || []).length || 1;
+        var pyF = 'center calc(50% + ' + Math.round(bjF / 100 * (sec.getBoundingClientRect().height || 0)) + 'px)';
+        var lst = []; for (var iF = 0; iF < nCap; iF++) lst.push(iF === 0 && nCap > 1 ? 'center' : pyF);
+        posF = lst.join(', ');
+      }
       if (es.fotoEntera) {
         var mu = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(sec).backgroundImage || '');
         var fu = mu && mu[1];
@@ -422,13 +431,14 @@
           poner(sec, 'min-height', '0');
           poner(sec, 'height', 'auto');
           poner(sec, 'background-size', 'contain');
-          poner(sec, 'background-position', 'center');
+          poner(sec, 'background-position', posF || 'center');
           poner(sec, 'background-repeat', 'no-repeat');
         }
       } else if (sec.dataset.estFotoProp || sec.dataset.estFotoUrl) {
         ['aspect-ratio', 'min-height', 'height', 'background-size', 'background-position', 'background-repeat'].forEach(function (k) { poner(sec, k, ''); });
         delete sec.dataset.estFotoProp; delete sec.dataset.estFotoUrl;
       }
+      if (!es.fotoEntera) { if (posF) { poner(sec, 'background-position', posF); sec.dataset.estBajar = '1'; } else if (sec.dataset.estBajar) { poner(sec, 'background-position', ''); delete sec.dataset.estBajar; } }
       if (es.fuenteFrase) pedirFuente(es.fuenteFrase);
       if (es.fuenteTexto) pedirFuente(es.fuenteTexto);
       poner(ff, 'font-family', es.fuenteFrase ? '"' + es.fuenteFrase + '", serif' : '');

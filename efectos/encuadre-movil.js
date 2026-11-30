@@ -70,7 +70,7 @@
   }
 
   function aplicar() {
-    try { var ev = window.INVEV; if (!ev) return; portada(ev); cierre(ev); } catch (e) {}
+    try { var ev = window.INVEV; if (!ev) return; portada(ev); } catch (e) {}   /* el cierre lo mueve estilo-secciones.js (si no, se pisan) */
   }
   aplicar();
   var k = 0, t = setInterval(function () { aplicar(); if (++k > 50) clearInterval(t); }, 400);
