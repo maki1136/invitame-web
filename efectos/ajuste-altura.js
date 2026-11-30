@@ -27,8 +27,15 @@
        la barrita llega hasta +700. Más allá de +350 (lo que antes no se podía) se frena sola donde
        los nombres todavía entran en la portada, en cualquier celular. Hasta 350 queda igual que antes. */
     var cN = document.querySelector('.portada > .c'), pN = num((fx.portadaFoto || {}).alturaNombres);
-    if (cN && pN > 350) { var po = cN.closest('.portada'); if (po) pN = Math.max(350, Math.min(pN, po.clientHeight - cN.offsetTop - cN.offsetHeight - 64)); }
+    /* ★ 30/11 (Jazmín, Abraham & Astrid: «por más que lo mueva con la barra no se mueve»): el tope de 350 px
+       hacía que en la vista previa del panel (pantalla más baja) la barrita no moviera nada pasado ese punto.
+       Ahora el tope es siempre «hasta donde entra el texto» en esa pantalla, sin piso fijo. */
+    if (cN && pN > 0) { var po = cN.closest('.portada'); if (po) { var lugar = po.clientHeight - cN.offsetTop - cN.offsetHeight - 64; if (lugar > 0) pN = Math.min(pN, lugar); } }
     mover(cN, pN);
+    /* ★ 30/11: el texto del cierre (frase, texto final, nombres) también se sube o baja: fx.estiloSec.footer.alturaTexto */
+    var fe = ((fx.estiloSec || {}).footer) || {};
+    var ft = document.querySelector('.footer');
+    if (ft) ['fin-frase', 'fin-texto', 'fin-nombres'].forEach(function (id) { mover(document.getElementById(id), num(fe.alturaTexto)); });
     mover(document.querySelector('.fraseSec .frase'), num((fx.frase || {}).altura));
     /* ★ 19/11: la cuenta regresiva sola (fx.portadaFoto.alturaCuenta). En 0 o vacío no hace nada. */
     mover(document.querySelector('.portada .count'), num((fx.portadaFoto || {}).alturaCuenta));

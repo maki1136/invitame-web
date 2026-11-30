@@ -225,7 +225,9 @@
         ['casilla', 'Foto final ENTERA, sin recortar (para afiches o fotos con su propio texto)', 'fotoEntera'],
         ['casilla', 'Sin el texto del cierre (frase, texto final y nombres/fecha)', 'sinTexto'],
         /* ★ 30/11 (Jazmín, Abraham & Astrid: «el final no baja de lugar»): no había con qué mover la foto del final */
-        ['rango', 'Subir o bajar la foto del final (negativo sube, positivo baja)', 'bajarFoto', -40, 40, '%']] }
+        ['rango', 'Subir o bajar la foto del final (negativo sube, positivo baja)', 'bajarFoto', -40, 40, '%'],
+        /* ★ 30/11 (Jazmín, Abraham & Astrid: «lo que no se mueve es el texto, no la foto») */
+        ['rango', 'Subir o bajar el TEXTO del final (− sube · + baja)', 'alturaTexto', -300, 300, 'px']] }
   ];
 
   /* ★ 14/11 (Jazmín: «Ver hoteles» ilegible y «eso no me deja modificarlo el
