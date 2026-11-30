@@ -3106,6 +3106,33 @@ window.SOBRES_INVITAME = {
     luz:        5.7,
     luzColor:   "#FFFBF0",
     luzFundido: 0.8
+  },
+
+  /* 30/11/2026 (Jazmín: «unos clientes quieren un sobre así»): azul marino con
+     cascada de estrellas plateadas y lacre plateado con rama de olivo. Foto con
+     Higgsfield (qwen edit sobre la referencia) y video Kling 3.0 (8 s): la solapa
+     sube con el lacre y sale por arriba hacia el s 5 → luz 4.9. */
+  "azul-estrellas-plata": {
+    nombre:     "Azul noche con estrellas plateadas · lacre plateado, la solapa sube y sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_7.2,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/azul-estrellas-plata-30-11.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/azul-estrellas-plata-30-11.jpg",
+    color:      "#05102C",
+    luz:        4.9,
+    luzColor:   "#F4F7FF",
+    luzFundido: 0.5
+  },
+
+  /* 30/11/2026 (Jazmín: «una persona consulta si podemos utilizar esta imagen
+     como fondo para el sobre»): lirios plateados sobre cielo de estrellas, lacre
+     plateado. Video Kling 3.0 (8 s): la solapa sale por arriba hacia el s 5,5 → luz 5.4. */
+  "lirios-noche-plata": {
+    nombre:     "Lirios en la noche · lirios plateados y estrellas, lacre plateado, sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_7.7,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/lirios-noche-plata-30-11.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/lirios-noche-plata-30-11.jpg",
+    color:      "#0D1527",
+    luz:        5.4,
+    luzColor:   "#F4F7FF",
+    luzFundido: 0.5
   }
 
 };
