@@ -747,8 +747,6 @@
     // la trivia sólo cuenta si está PRENDIDA (TRIVIA → Habilitar trivia): apagada no se ve
     const _triviaOn=/^(true|si|sí|1)$/i.test(String(D['c_habilitar-trivia']));
     if(_triviaOn&&D.trivia&&D.trivia[0]&&/D[óo]nde se conocieron\?$/.test(D.trivia[0].q||'')) av.push('Las preguntas de la trivia son las de ejemplo');
-    /* ★ 30/11 (Jazmín, valentina-gpe: «no aparece Invítame Live»): prendido pero sin la galería creada, la sección no se muestra */
-    const _gl=D.fx&&D.fx.galeria; if(_gl&&(_gl.encendido===true||_gl.encendido==='on')&&!(_gl.vidriera===true||_gl.vidriera==='on')&&!/^[A-Za-z0-9_-]{16,64}$/.test(String(_gl.gid||''))) av.push('Invítame Live está prendido pero falta crear la galería (EFECTOS → «Crear la galería de esta fiesta»): sin eso NO aparece en la invitación');
     // Nota: sólo se avisa por cosas que el invitado VE. Campos internos o que ya
     // no se muestran (cer, pnom, nombre de plantilla) no entran, para que el
     // aviso no se llene de ruido y se termine ignorando.
@@ -976,6 +974,21 @@
     const btn=document.querySelector('.btn-g');const txt=btn?btn.textContent:'';if(btn){btn.textContent='Guardando…';btn.disabled=true;}
     try{
       await asegurarClavePanel(slug);
+      /* ★ 30/11 (Jazmín: «si seleccionamos PLATINUM automáticamente tiene que aparecer la galería. No tenemos que crearla»):
+         con Invítame Live prendido y sin galería, se crea sola al publicar (galeria-alta.php, no gasta créditos). */
+      try{
+        const _gl=D.fx&&D.fx.galeria;
+        if(_gl&&(_gl.encendido===true||_gl.encendido==='on')&&!(_gl.vidriera===true||_gl.vidriera==='on')&&!/^[A-Za-z0-9_-]{16,64}$/.test(String(_gl.gid||'').trim())&&INV.user){
+          if(btn) btn.textContent='Creando la galería de Invítame Live…';
+          const _tok=await INV.user.getIdToken(true);
+          const _r=await fetch('/galeria-alta.php',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({idToken:_tok,nombre:[D.n1,D.n2].filter(Boolean).join(' & ')||slug,fecha:String(D.fecha||'').slice(0,10),modo:'auto',audios:true,muestra:!!_gl.muestra})});
+          const _j=await _r.json().catch(()=>({}));
+          if(_j&&_j.ok&&_j.gid){ _gl.gid=_j.gid; _gl.encendido=true; }
+          else alert('Ojo: no se pudo crear sola la galería de Invítame Live ('+((_j&&(_j.error||_j.detalle))||'sin respuesta')+'). Creala a mano en EFECTOS → «Crear la galería de esta fiesta». La invitación se guarda igual.');
+          if(btn) btn.textContent='Guardando…';
+        }
+      }catch(_eg){ console.warn('galeria auto',_eg); }
       // 1) guarda la config del evento (todo el objeto de diseño)
       const _primeraVez = !D.ver;            // ¿es la primera vez que se publica?
       if(_primeraVez) D.ver=VERSION;         // queda clavada a esta versión

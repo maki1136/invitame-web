@@ -277,7 +277,7 @@
             l.appendChild(nota);
           } else if (k === 'galeriaInvitados') {
             var nota2 = chico(document.createElement('span'), 'font-size:11px;opacity:.55');
-            nota2.textContent = '· además hay que crear la galería';
+            nota2.textContent = '· la galería se crea sola al publicar';
             l.appendChild(nota2);
           }
           listaExtras.appendChild(l);
