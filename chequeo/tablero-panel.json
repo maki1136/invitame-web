@@ -1,11 +1,11 @@
 {
- "cuando": "2026-11-30T17:42:13.763Z",
+ "cuando": "2026-11-30T18:31:46.196Z",
  "slug": "camila-y-tomas",
- "total": 932,
- "verde": 913,
+ "total": 924,
+ "verde": 908,
  "amarillo": 1,
  "rojo": 15,
- "gris": 3,
+ "gris": 0,
  "items": [
   {
    "tab": "PRINCIPAL",
@@ -593,52 +593,6 @@
    "tipo": "lista",
    "guarda": true,
    "dato": "fx.portadaPos",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "range",
-   "estado": "gris",
-   "nota": "no está"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "range",
-   "estado": "gris",
-   "nota": "no está"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "range",
-   "estado": "gris",
-   "nota": "no está"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "range",
-   "guarda": true,
-   "dato": "fx.portadaFoto.tamKick",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
-   "dato": "fx.portadaFoto.colorKick",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -1763,39 +1717,6 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.entradaImagen.aviso",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.portadaFoto.color",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.portadaFoto.sinZoom",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "casa-portada",
-   "control": "(sin rótulo)",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.portadaFoto.entera",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -6892,9 +6813,8 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -6937,8 +6857,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -6991,116 +6912,6 @@
    "tipo": "color",
    "guarda": true,
    "dato": "c_color-de-fondo-seccion-qr",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.fondo",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "lista",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.fuente",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "range",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.tamTitulo",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.colorTitulo",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.colorSub",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "range",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.tamSub",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.colorTexto",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "range",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.tamTexto",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.botonFondo",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "MUSIC_PASES",
-   "bloque": "casa-estilo-spotify",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
-   "dato": "fx.estiloSec.spotify.botonLetra",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7516,9 +7327,9 @@
    "tab": "MUSIC_PASES",
    "bloque": "casa-estilo-spotify",
    "control": "(sin rótulo)",
-   "tipo": "checkbox",
+   "tipo": "color",
    "guarda": true,
-   "dato": "fx.estiloSec.spotify.sinTitulo",
+   "dato": "fx.estiloSec.spotify.fondo",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7527,9 +7338,9 @@
    "tab": "MUSIC_PASES",
    "bloque": "casa-estilo-spotify",
    "control": "(sin rótulo)",
-   "tipo": "checkbox",
+   "tipo": "lista",
    "guarda": true,
-   "dato": "fx.estiloSec.spotify.sinSub",
+   "dato": "fx.estiloSec.spotify.fuente",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7538,9 +7349,86 @@
    "tab": "MUSIC_PASES",
    "bloque": "casa-estilo-spotify",
    "control": "(sin rótulo)",
-   "tipo": "checkbox",
+   "tipo": "range",
    "guarda": true,
-   "dato": "fx.estiloSec.spotify.sinDiseno",
+   "dato": "fx.estiloSec.spotify.tamTitulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.colorTitulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.colorSub",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "range",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.tamSub",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.colorTexto",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "range",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.tamTexto",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.botonFondo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.botonLetra",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7673,6 +7561,39 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.pasevoz.encendido",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.sinTitulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.sinSub",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "casa-estilo-spotify",
+   "control": "(sin rótulo)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.estiloSec.spotify.sinDiseno",
    "llega": true,
    "seVe": true,
    "estado": "verde"
