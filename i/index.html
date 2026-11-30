@@ -2344,6 +2344,11 @@
     if(!g)return;
     if(el('pv-gname'))el('pv-gname').textContent=g.nombre||'';
     if(el('pv-per'))el('pv-per').textContent=g.pases||g.usosMax||'';
+    /* ★ 30/11 (Jazmín: «¿es posible que aparezcan cuántos adultos y cuántos niños?… lo detallaron pero no se ve»):
+       la «Descripción personas» del pase (g.restriccion, ej. «2 adultos 1 niño») va debajo del número. */
+    (function(){ var pp=el('pv-per'); if(!pp) return; var dsc=String(g.restriccion||'').trim(); var dv=el('pv-desc');
+      if(dsc){ if(!dv){ dv=document.createElement('div'); dv.id='pv-desc'; dv.style.cssText='font-size:.62em;line-height:1.25;margin-top:4px;opacity:.85;font-weight:400;letter-spacing:.02em;max-width:9em'; pp.parentNode.appendChild(dv); } dv.textContent=dsc; }
+      else if(dv) dv.remove(); })();
     if(el('pv-mesa'))el('pv-mesa').textContent=g.mesa||'-';
     const hab=(g.usos==null)||(g.usos>0);
     if(el('pv-estado')){el('pv-estado').textContent=hab?'Habilitado':'Sin usos disponibles';el('pv-estado').style.opacity=hab?1:.6;}
