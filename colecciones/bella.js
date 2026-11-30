@@ -175,6 +175,12 @@
       '  background-repeat:no-repeat!important;',
       '}',
 
+      /* ★ 30/11 (Jazmín, dany: «tiene una transparencia oscura que ni nivelando las barritas se va»): con FONDO
+         PROPIO claro y el suavizado en «Sin suavizado» (data-sin-velo-col, sólo guardadas desde el 25/11), o con
+         «Velo oscuro del diseño» en 0, el claro oscuro detrás del texto se saca. */
+      'html[data-sin-velo-col][data-col="bella"][data-coleccion="bella"] .sec:not([style*="url("]),',
+      'html[data-velo-col-cero][data-col="bella"][data-coleccion="bella"] .sec:not([style*="url("]){ background-image:none!important; }',
+
       /* ---- 🔴🔴 EL VELO DE LECTURA: **UNA SOLA CAPA**, SOBRE EL FONDO ------
          Tercera versión, y las dos anteriores están medidas:
            1ª · un `::before` absoluto por sección. En Chrome, perfecto.
