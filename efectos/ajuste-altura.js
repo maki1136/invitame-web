@@ -30,7 +30,15 @@
     /* ★ 30/11 (Jazmín, Abraham & Astrid: «por más que lo mueva con la barra no se mueve»): el tope de 350 px
        hacía que en la vista previa del panel (pantalla más baja) la barrita no moviera nada pasado ese punto.
        Ahora el tope es siempre «hasta donde entra el texto» en esa pantalla, sin piso fijo. */
-    if (cN && pN > 0) { var po = cN.closest('.portada'); if (po) { var lugar = po.clientHeight - cN.offsetTop - cN.offsetHeight - 64; if (lugar > 0) pN = Math.min(pN, lugar); } }
+    if (cN && pN) { var po = cN.closest('.portada'); if (po) {
+      var lugar = po.clientHeight - cN.offsetTop - cN.offsetHeight - 64;
+      /* ★ 30/11: la vista previa del panel tiene la portada de 560 px y el celular de ~844: el mismo número de
+         píxeles caía en otro lugar. En las guardadas desde hoy, la barrita es una PROPORCIÓN del espacio libre
+         medida contra la portada de la vista previa, así el texto queda en el celular donde se vio en el panel. */
+      var nuevo = typeof window.INVCAMBIO === 'function' ? window.INVCAMBIO(e, '2026-11-30T16:00:00Z') : false;
+      var ref = 560 - cN.offsetTop - cN.offsetHeight - 64;
+      if (nuevo && ref > 40 && lugar > 0) pN = pN * (lugar / ref);
+      if (pN > 0 && lugar > 0) pN = Math.min(pN, lugar); } }
     mover(cN, pN);
     /* ★ 30/11: el texto del cierre (frase, texto final, nombres) también se sube o baja: fx.estiloSec.footer.alturaTexto */
     var fe = ((fx.estiloSec || {}).footer) || {};
