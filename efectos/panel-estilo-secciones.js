@@ -184,8 +184,10 @@
        el papel medido (`papel` en sobres/catalogo.js). Sin la casilla no cambia nada. */
     /* ★ 26/11 (Jazmín, Dalia Ivonne: «¿se podrá en general hacer que los sobretítulos se hagan más grandes?»).
        Vale para todas las secciones; el tamaño de cada sección, si se pone, gana. Lo aplica /efectos/estilo-secciones.js */
-    { key: 'todas', tab: 'PRINCIPAL', casa: 'diseno', titulo: 'Todas las secciones · subtítulos (el texto chico arriba de cada título)',
-      campos: [['rango', 'Tamaño de los subtítulos en toda la invitación', 'tamSub', 10, 36, 'px'], ['color', 'Color de los subtítulos en toda la invitación', 'colorSub']] },
+    { key: 'todas', tab: 'PRINCIPAL', casa: 'diseno', titulo: 'Todas las secciones · subtítulos y sombras de las letras',
+      campos: [['rango', 'Tamaño de los subtítulos en toda la invitación', 'tamSub', 10, 36, 'px'], ['color', 'Color de los subtítulos en toda la invitación', 'colorSub'],
+        /* ★ 30/11 (Jazmín, dany: «hay unas sombras en las tipografías con fondo claro que no puedo sacar») */
+        ['casilla', 'Sin sombra en las letras de toda la invitación (para fondos claros)', 'sinSombra']] },
     { key: 'sobreTexto', tab: 'PRINCIPAL', casa: 'diseno', titulo: 'Sobre · texto impreso en la tarjeta del video (White Swan, Monogramme, Pasarela)',
       campos: [['casilla', 'Mostrar el texto en la tarjeta en blanco del sobre', 'on'],
         ['texto', 'Línea de arriba (vacío = la frase del sobre, ej. «Estás invitado a»)', 'l1'],

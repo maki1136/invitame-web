@@ -87,7 +87,15 @@
         };
       }
     } catch (e) {}
-    return f;
+    /* ★ 30/11 (Jazmín, dany: «sigue sin funcionar lo del velo… ni nivelando las barritas se va»):
+       el panel a veces guarda las perillas como TEXTO ("0") y acá sólo se aceptaban números:
+       con texto se usaba el velo de fábrica (0,3 y el velo oscuro del diseño). Se pasan a número. */
+    var g = {}, k;
+    for (k in f) g[k] = f[k];
+    ['velo', 'paso', 'oscuras', 'veloCol', 'fuerza', 'tapeMax'].forEach(function (k2) {
+      if (typeof g[k2] === 'string' && g[k2].trim() !== '' && !isNaN(parseFloat(g[k2]))) g[k2] = parseFloat(g[k2]);
+    });
+    return g;
   }
 
   function videoConviene() {

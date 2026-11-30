@@ -30,6 +30,9 @@
       var ft = String(ev.fTexto || '').trim();
       var css = '';
       if (ft) { pedir(ft); css += SEL.map(function (x) { return 'html body ' + x; }).join(',') + '{font-family:' + ft.replace(/[<>{}]/g, '') + '!important}'; }
+      /* ★ 30/11 (Jazmín, dany): los diseños oscuros (Bella, Degradé…) ponen sombra a las letras; con fondo claro se ve sucio */
+      var tod = (ev.fx && ev.fx.estiloSec && ev.fx.estiloSec.todas) || {};
+      if (tod.sinSombra === true || tod.sinSombra === 'true') css += 'html body .sec h2,html body .sec h3,html body .sec .kick,html body .sec p,html body .sec li,html body .sec span,html body .sec b,html body .sec .tl-hora,html body .sec .tl-nom,html body .sec .nm,html body .sec .p,html body .sec div{text-shadow:none!important}';
       if (!st) { st = document.createElement('style'); st.id = 'inv-textos-tipo'; (document.head || document.documentElement).appendChild(st); }
       if (st.textContent !== css) st.textContent = css;
       var nuevo = typeof window.INVCAMBIO === 'function' ? window.INVCAMBIO(ev, DESDE) : false;
