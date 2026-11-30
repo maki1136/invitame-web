@@ -42,8 +42,10 @@
   }
   ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, rescatar, { capture: true, passive: true }); });
   /* la bocina dice la verdad */
+  var sincIntentos = 0;
   function sincronizar() {
-    var x = a(), bt = boton(); if (!x || !bt || !conMusica()) return;
+    var x = a(), bt = boton();
+    if (!x || !bt || !conMusica()) { if (++sincIntentos < 40) setTimeout(sincronizar, 500); return; }
     x.addEventListener('playing', function () { yaSono = true; bt.classList.remove('paused'); });
     x.addEventListener('pause', function () { bt.classList.add('paused'); });
     setInterval(function () { if (abierta() && x.paused && !bt.classList.contains('paused')) bt.classList.add('paused'); }, 2500);
