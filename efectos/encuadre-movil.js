@@ -8,6 +8,7 @@
      hueco lo llena la misma foto desenfocada (como «foto entera»).
    · CIERRE: no tenía ninguna barrita para la foto. Nueva perilla en «Cierre»:
      «Subir o bajar la foto del final» (fx.estiloSec.footer.bajarFoto, −40…40 %).
+   ⚠️ 1/12: el corrimiento usa «translate» (no transform) para no pelear con el parallax.
    ⚠️ Portada: sólo invitaciones guardadas desde hoy (INVCAMBIO). Cierre: opt-in.
    ============================================================================ */
 (function () {
@@ -37,7 +38,7 @@
     var nuevo = typeof window.INVCAMBIO === 'function' ? window.INVCAMBIO(ev, DESDE) : false;
     var cy = parseFloat(ev.cy);
     var rel = document.getElementById('pbg-mov');
-    function soltar() { if (pb.dataset.encMov) { pb.style.removeProperty('transform'); pb.style.removeProperty('animation'); delete pb.dataset.encMov; } if (rel) rel.remove(); }
+    function soltar() { if (pb.dataset.encMov) { pb.style.removeProperty('translate'); delete pb.dataset.encMov; } if (rel) rel.remove(); }
     if (!nuevo || pf.entera === true || isNaN(cy) || Math.abs(cy - 50) < 1 || !ev.cover) return soltar();
     var u = urlDe(pb); if (!u) return;
     medida(u, function (r) {
@@ -49,8 +50,11 @@
         rel.style.cssText = 'position:absolute;inset:0;background:var(--cover) center/cover no-repeat;filter:blur(26px) saturate(1.05) brightness(.82);transform:scale(1.18);pointer-events:none';
         pb.parentNode.insertBefore(rel, pb);
       }
-      pb.style.setProperty('animation', 'none', 'important');
-      pb.style.setProperty('transform', 'translateY(' + dy + 'px)', 'important');
+      /* 1/12: va en la propiedad «translate», que se SUMA al transform.
+         Antes pisaba el transform y peleaba con el parallax del motor (que lo
+         reescribe en cada scroll) y el ken burns: la foto temblaba al bajar
+         (Ita Itzel: «se mueven temblorosos»). */
+      pb.style.setProperty('translate', '0 ' + dy + 'px');
       pb.dataset.encMov = '1';
     });
   }
