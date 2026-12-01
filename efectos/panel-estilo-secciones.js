@@ -21,7 +21,12 @@
   /* ★ 13/11 (Jazmín): sin título / sin sobretítulo de fábrica, en todas las secciones */
   var SIN_TIT = [['casilla', 'Sin título (no mostrar el título de esta sección)', 'sinTitulo'],
     ['casilla', 'Sin sobretítulo (no mostrar el texto chico de arriba del título)', 'sinSub']];
-  var GEN = function (extra) { return SIN_TIT.concat(BASE_FONDO, BASE_TIT,
+  /* ★ 1/12 (Jazmín: «no tenemos la posibilidad de cambiar el título de la sección de video»):
+     el título y el sobretítulo se escriben en todas las secciones con diseño (vacío = como viene).
+     Lo pinta /efectos/estilo-secciones.js (es.titulo / es.sobretitulo), que ya lo hacía para el hashtag. */
+  var TXT_TIT = [['texto', 'Título de la sección (vacío = como viene)', 'titulo'],
+    ['texto', 'Sobretítulo: el texto chico de arriba del título (vacío = como viene)', 'sobretitulo']];
+  var GEN = function (extra) { return TXT_TIT.concat(SIN_TIT, BASE_FONDO, BASE_TIT,
     [['color', 'Color del texto', 'colorTexto'], ['rango', 'Tamaño del texto', 'tamTexto', 11, 24, 'px']], extra || []); };
   var BLOQUES = [
     { key: 'eventos', tab: 'LUGAR_VEST', casa: 'eventos', titulo: 'Dónde y cuándo · diseño (fondo, letra, colores, sin título, renglones)',
@@ -38,7 +43,9 @@
         ['color', 'Color de la fecha y la hora', 'colorFecha']].concat(GEN()) },
     { key: 'dresscode', tab: 'LUGAR_VEST', casa: 'vestimenta', titulo: 'Vestimenta · diseño (fondo, letra, colores, sin título)', campos: GEN() },
     { key: 'galeria', tab: 'GALERIA_INSTA_VID', casa: 'estilo-galeria', lugar: { arriba: true }, titulo: 'Galería · diseño (fondo, letra, colores, sin título)', campos: GEN() },
-    { key: 'video', tab: 'GALERIA_INSTA_VID', casa: 'estilo-video', lugar: { abajo: true }, titulo: 'Nuestro video · diseño (fondo, letra, colores, sin título)', campos: GEN() },
+    { key: 'video', tab: 'GALERIA_INSTA_VID', casa: 'estilo-video', lugar: { abajo: true }, titulo: 'Nuestro video · diseño (títulos, fondo, letra, colores)',
+      campos: GEN([['texto', 'Frase de abajo del título (vacío = «Un ratito de nuestra historia.»)', 'bajada'],
+        ['texto', 'Texto sobre la tapa del video (vacío = el mismo título)', 'rotuloTapa']]) },
     { key: 'spotify', tab: 'MUSIC_PASES', casa: 'estilo-spotify', lugar: { abajo: true }, titulo: 'Playlist · diseño (fondo, letra, colores, sin título)', campos: GEN() },
     { key: 'regalos', tab: 'REGALOS', casa: 'regalo', titulo: 'Mesa de regalos · diseño (fondo, letra, colores, sin título)', campos: GEN() },
     { key: 'confirmacion', tab: 'CONFIRMACIÓN', casa: 'confirmacion', titulo: 'Confirmar asistencia · diseño (fondo, letra, colores, sin título, sin formulario)',

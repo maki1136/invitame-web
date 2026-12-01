@@ -45,7 +45,7 @@
     /* ★ 26/11 (Dalia Ivonne: «el texto descriptivo de la paleta de dress code no se puede modificar el color») */
     dresscode:    { sel: '[data-sec="dresscode"]', texto: ':scope > p, #dc-texto', texto26: ':scope > p, #dc-texto, .col-dc-tit' },
     galeria:      { sel: '[data-sec="galeria"]', texto: ':scope > p' },
-    video:        { sel: '[data-sec="video"]', texto: ':scope > p' },
+    video:        { sel: '[data-sec="video"]', texto: ':scope > p', bajada: '#video-frase' },
     spotify:      { sel: '[data-sec="spotify"]', texto: ':scope > p' },
     regalos:      { sel: '[data-sec="regalos"]', texto: ':scope > p, #reg-texto' },
     confirmacion: { sel: '[data-sec="confirmacion"]', texto: ':scope > p' },
@@ -299,6 +299,23 @@
         } else if (a.dataset.estOrig !== undefined) {
           a.textContent = a.dataset.estOrig; delete a.dataset.estOrig; delete a.dataset.estNuevo; poner(a, 'white-space', '');
         }
+      });
+    }
+    if (key === 'video') {
+      /* ★ 1/12 (Jazmín: «esos títulos y subtítulos no podemos modificarlos»): el rótulo
+         escrito sobre la tapa del video («NUESTRO VIDEO») sigue al título nuevo, salvo
+         que se escriba uno propio. Sólo se tocan los rótulos cortos que decían «Nuestro video». */
+      var rot = String(es.rotuloTapa || '').trim() || String(es.titulo || '').trim();
+      [].forEach.call(sec.querySelectorAll('#video-embed *'), function (el) {
+        if (el.children.length || el.closest('iframe,video')) return;
+        if (el.dataset.estRot === undefined) {
+          if (!/^\s*nuestro\s+video\s*$/i.test(el.textContent || '')) return;
+          if (!rot) return;
+          el.dataset.estRot = el.textContent;
+        }
+        var q = rot || el.dataset.estRot;
+        if (el.textContent !== q) el.textContent = q;
+        if (!rot) delete el.dataset.estRot;
       });
     }
     if (key === 'pase') aplicarPase(sec, es);
