@@ -78,8 +78,10 @@
         if (hecho && a.dataset.fhOrig !== undefined) { a.innerHTML = a.dataset.fhOrig; delete a.dataset.fhOrig; delete a.dataset.fhHecho; }
         return;
       }
-      /* si el motor (o los renglones) reescribieron el texto, se vuelve a partir */
-      if (hecho && a.dataset.fhHecho === a.innerHTML) {
+      /* si el motor (o los renglones) reescribieron el texto, los <span> ya no están y se vuelve a partir.
+         ★ 1/12: antes se comparaba el innerHTML, y reglas-duras le agrega atributos al span:
+         no coincidía nunca y se volvía a partir cada 2 s (la fecha «se desfasaba»). */
+      if (hecho) {
         hecho.style.fontSize = tam ? tam + 'px' : ''; hecho.style.color = col;
         return;
       }
@@ -89,7 +91,18 @@
       var partes = primero.split(/\s+·\s+/), fecha = [], i = 0;
       while (i < partes.length && ES_FECHA.test(partes[i])) { fecha.push(partes[i]); i++; }
       if (!fecha.length) return;
-      var resto = [partes.slice(i).join(' · ')].concat(renglones.slice(1)).join('\n').replace(/^\n+/, '');
+      /* ★ 1/12: con «Respetar los renglones» la hora puede venir en el renglón de abajo
+         («9 ene» ⏎ «20:30 hs»): si el primer renglón era todo fecha, se suman los
+         renglones cortos que también son fecha/hora (no la dirección). */
+      var desde = 1;
+      if (i >= partes.length) {
+        while (desde < renglones.length) {
+          var rg = renglones[desde].trim();
+          if (!rg || rg.length > 32 || !/\d{1,2}[:.]\d{2}|\bhs\b|\bhrs?\b|\d\s*(a\.?\s?m|p\.?\s?m)\b/i.test(rg) && !(ES_FECHA.test(rg) && /\d/.test(rg)) || /,/.test(rg)) break;
+          fecha.push(rg); desde++;
+        }
+      }
+      var resto = [partes.slice(i).join(' · ')].concat(renglones.slice(desde)).join('\n').replace(/^\n+/, '');
       a.dataset.fhOrig = a.innerHTML;
       a.textContent = '';
       var s = document.createElement('span'); s.className = 'ev-fh';

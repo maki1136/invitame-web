@@ -289,10 +289,15 @@
           var cola = (f.match(/\n+$/) || [''])[0].length;
           var sep = '\n' + (cola ? new Array(Math.max(1, cola - 1) + 1).join('\n') : '');
           var nuevo = !f.trim() ? a.dataset.estOrig.replace(/ · (?=[^·]*$)/, '\n') : (d ? f.replace(/\n+$/, '') + sep + d : f);
+          /* ★ 1/12 (Jazmín: «la hora se desfasa»): si eventos-acceso.js ya partió
+             ESTE mismo texto (fecha grande + dirección), no se reescribe: antes los
+             dos módulos se pisaban cada 2 s y la fecha saltaba. */
+          if (a.dataset.estNuevo === nuevo && a.querySelector(':scope > .ev-fh')) { poner(a, 'white-space', 'pre-line'); return; }
+          a.dataset.estNuevo = nuevo;
           if (a.textContent !== nuevo) a.textContent = nuevo;
           poner(a, 'white-space', 'pre-line');
         } else if (a.dataset.estOrig !== undefined) {
-          a.textContent = a.dataset.estOrig; delete a.dataset.estOrig; poner(a, 'white-space', '');
+          a.textContent = a.dataset.estOrig; delete a.dataset.estOrig; delete a.dataset.estNuevo; poner(a, 'white-space', '');
         }
       });
     }
