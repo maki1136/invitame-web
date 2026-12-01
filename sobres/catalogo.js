@@ -3133,6 +3133,16 @@ window.SOBRES_INVITAME = {
     luz:        5.4,
     luzColor:   "#F4F7FF",
     luzFundido: 0.5
+  },
+  /* 1/12 (Jazmín: «hacer un sobre así pero blanco», el de Mía negro con la bola de espejos) */
+  "disco-blanco-plata": {
+    nombre:     "Disco blanco · sobre blanco con brillos plateados y lacre de bola de espejos, sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_1.5,eo_8.0,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/disco-blanco-plata.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_1.5,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/disco-blanco-plata.jpg",
+    color:      "#D3D2D5",
+    luz:        5.0,
+    luzColor:   "#FFFFFF",
+    luzFundido: 0.8
   }
 
 };
