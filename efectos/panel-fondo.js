@@ -253,8 +253,8 @@
       'Si el fondo tiene dibujo, subilo. Es lo que deja que el texto se lea encima.'));
     cuerpo.appendChild(avisoLectura());
 
-    cuerpo.appendChild(perilla(d, 'paso', 'Cuánto lo dejan pasar las secciones claras', 0, 1, 0.85,
-      'Es la perilla principal: en 0 el papel sigue crudo y no cambia nada. En 85% el fondo ES el papel.'));
+    cuerpo.appendChild(perilla(d, 'paso', 'Cuánto se ve el fondo a través de las secciones (capa oscura o clara encima)', 0, 1, 0.85,
+      'Es la perilla principal. Todo a la derecha = sin capa: el fondo se ve tal cual. Más a la izquierda = la capa de la colección lo tapa (en Disco es la transparencia negra).'));
 
     cuerpo.appendChild(perilla(d, 'oscuras', 'Y las secciones de color', 0, 1, 0,
       'Dejalas en 0 salvo que quieras perder el contraste entre secciones. Son las que le dan el ritmo a la invitación.'));
