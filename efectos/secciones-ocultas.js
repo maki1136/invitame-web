@@ -24,6 +24,8 @@
     ['frase',      'Frase larga',            'section.fraseSec, [data-sec="frase"], #carta-sec .mf-frase'],
     /* 4/11 Jazmín: «un cliente tiene Platinum pero no quiere la raspadita» */
     ['raspadita',  'Raspadita',              '.sec.scratch-sec'],
+    /* 1/12 Jazmín (una-noche-con-el-principe): «no quiere agregar sector con ubicación pero aparece predeterminada, no puedo sacarla» */
+    ['eventos',    'Dónde y cuándo (ubicación)', '[data-sec="eventos"]'],
     ['itinerario', 'Itinerario',             '[data-sec="itinerario"]'],
     ['hospedaje',  'Hospedaje',              '[data-sec="hospedaje"]'],
     ['dresscode',  'Código de vestimenta',   '[data-sec="dresscode"]'],
