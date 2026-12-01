@@ -35,7 +35,12 @@
   function portada(ev) {
     var pb = document.getElementById('pbg'); if (!pb) return;
     var pf = (ev.fx && ev.fx.portadaFoto) || {};
-    var nuevo = typeof window.INVCAMBIO === 'function' ? window.INVCAMBIO(ev, DESDE) : false;
+    /* ★ 1/12 (URGENTE, ornela-y-juanrodolfo): INVCAMBIO da «sí» a toda invitación que no
+       figura como «entregada» aunque se haya guardado antes; a Ornela (guardada el 14/11,
+       cy=100) le subió la foto 270 px y le cortó las caras. Acá cuenta SÓLO la fecha en
+       que se guardó desde el panel (o la vista previa del panel). */
+    var prev = false; try { prev = (typeof D === 'object' && D && ev === D) || /[?&]preview=1/.test(location.search); } catch (e) {}
+    var nuevo = prev || !!(ev.guardadoPanel && String(ev.guardadoPanel) >= DESDE);
     var cy = parseFloat(ev.cy);
     var rel = document.getElementById('pbg-mov');
     function soltar() { if (pb.dataset.encMov) { pb.style.removeProperty('translate'); delete pb.dataset.encMov; } if (rel) rel.remove(); }
