@@ -3143,6 +3143,16 @@ window.SOBRES_INVITAME = {
     luz:        5.0,
     luzColor:   "#FFFFFF",
     luzFundido: 0.8
+  },
+  /* 1/12 (Jazmín: «ese estilo de sobre vertical» de lirios azules, con las flores y la paleta de Alexa) */
+  "acuarela-verde-oro-puerta": {
+    nombre:     "Acuarela verde y oro · sobre vertical que se abre como puerta, lacre verde salvia, sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_1.0,eo_7.9,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/acuarela-verde-oro-puerta.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_1.0,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/acuarela-verde-oro-puerta.jpg",
+    color:      "#F3F2F5",
+    luz:        5.0,
+    luzColor:   "#FFFDF6",
+    luzFundido: 0.8
   }
 
 };
