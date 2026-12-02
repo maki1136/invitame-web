@@ -30,7 +30,10 @@
     /* las letras script son más grandes de ojo que una serif: al cambiar a una
        que no es cursiva, se baja el tamaño para que no quede gritando */
     var script = /cursive|script|vibes|allura|brush|culpa|tangerine|sacramento|parisienne|pinyon/i.test(f);
-    st.textContent = 'html body .kick.kick, html body .sec .kick, html body [id$="-kick"]{font-family:' + f + '!important;font-style:normal!important;' +
+    /* ★ 2/12 (nicole-bricio, Acuarela): las colecciones fijan la cursiva con selectores largos
+       (html[data-col] .sec .kick !important) y ganaban; los :not(#…) suman peso de id. */
+    var X = 'html:not(#_k1):not(#_k2) body ';
+    st.textContent = X + '.kick.kick, ' + X + '.sec .kick, ' + X + '[id$="-kick"]{font-family:' + f + '!important;font-style:normal!important;' +
       (script ? '' : 'font-size:clamp(15px,4.2vw,20px)!important;letter-spacing:.12em!important;text-transform:uppercase!important;line-height:1.5!important;') + '}';
     (document.head || document.documentElement).appendChild(st);   /* al final: le gana a las colecciones */
   }

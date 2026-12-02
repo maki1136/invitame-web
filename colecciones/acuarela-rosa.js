@@ -112,7 +112,21 @@ function coleccion(V) {
     catch (e) { return false; }
   }
 
+  /* ★ 2/12 (Jazmín, nicole-bricio: «lo mismo con el fondo general»): si eligieron un
+     fondo propio en el panel (Fondo → «Una imagen»), las secciones van con ESA imagen y
+     no con las flores del molde. Sólo para las guardadas desde el 2/12 (o la vista previa):
+     las entregadas siguen con sus flores. */
+  function fondoPropio() {
+    try {
+      var e = ev(), f = (e.fx && e.fx.fondo) || {};
+      if (f.tipo !== 'imagen' || !/^https:\/\//.test(String(f.url || ''))) return '';
+      var prev = (typeof D === 'object' && D && e === D) || /[?&]preview=1/.test(location.search);
+      if (!prev && !(e.guardadoPanel && String(e.guardadoPanel) >= '2026-12-02T00:00:00Z')) return '';
+      return String(f.url).replace(/["\\)]/g, '');
+    } catch (x) { return ''; }
+  }
   function armarCSS() {
+    var FONDO = fondoPropio() || V.FONDO;
     var SECS = P + '.frame > section.sec, ' + P + '.frame > section.pase, ' + P + '.frame > .sec';
     return [
       /* ---- EL FONDO DE REGALOS EN TODAS LAS SECCIONES ----
