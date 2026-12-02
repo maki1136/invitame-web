@@ -133,6 +133,7 @@
         if (url.indexOf('/video/upload/') >= 0) calentar(url);
         fondo(d)[cual] = url;
         if (cual === 'url' && !fondo(d).tipo) fondo(d).tipo = /video/.test(f.type) ? 'video' : 'imagen';
+        if (cual === 'url') fondo(d).elegido = new Date().toISOString(); /* 2/12: marca de «lo eligió alguien hoy» (colecciones/acuarela-rosa.js) */
         mostrar(); refrescar(); pintar(d);
       }).catch(function () {
         estado.textContent = 'No se pudo subir. Probá de nuevo.';
@@ -202,7 +203,7 @@
       });
     sel.value = f.tipo || '';
     sel.style.cssText = 'width:100%';
-    sel.onchange = function () { fondo(d).tipo = sel.value; refrescar(); pintar(d); };
+    sel.onchange = function () { fondo(d).tipo = sel.value; fondo(d).elegido = new Date().toISOString(); refrescar(); pintar(d); };
     cuerpo.appendChild(fila('Qué reemplaza el papel', sel));
 
     /* ⭐ la biblioteca va arriba de todo: elegir uno guardado es lo más rápido */
@@ -377,6 +378,7 @@
           var f = fondo(d);
           f.tipo = o.tipo || (/\/video\//.test(o.url) ? 'video' : 'imagen');
           f.url = o.url;
+          f.elegido = new Date().toISOString(); /* 2/12: ver colecciones/acuarela-rosa.js */
           f.poster = o.poster || '';
           ['velo', 'paso', 'oscuras'].forEach(function (k) { if (typeof o[k] === 'number') f[k] = o[k]; });
           if (o.donde) f.donde = o.donde;
