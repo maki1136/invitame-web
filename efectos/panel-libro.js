@@ -52,6 +52,9 @@
   }
   function chica(u, w) { return String(u).replace(/(res\.cloudinary\.com\/[^/]+\/image\/upload\/)/, '$1f_jpg,q_auto,w_' + w + ',c_limit/'); }
   function profundidad(url) {
+    /* ★ 2/12: en el editor del cliente (/mi-libro.html) no se calcula el 3D: en un celular
+       el modelo pesa demasiado. La página va plana, como cuando el 3D no se puede. */
+    if (window.__libroCliente) return Promise.reject(new Error('sin 3D en el editor del cliente'));
     var t = new Promise(function (_, mal) { setTimeout(function () { mal(new Error('tardó demasiado')); }, 180000); });
     return Promise.race([t, pipe().then(function (p) { return p(chica(url, 720)); }).then(function (out) {
       var d = out.depth, w = d.width, h = d.height, ch = d.channels || 1;
@@ -94,8 +97,9 @@
     var anio = /^\d{4}/.test(String(d.fecha || '')) ? romano(String(d.fecha).slice(0, 4)) : '—';
     var h = '<div style="font-size:15px;font-weight:800;margin-bottom:2px">El formato Libro</div>' +
       '<div style="' + S.ay + ';margin-bottom:10px">La invitación se lee pasando páginas: la tapa de lino, la portada, el prólogo, los capítulos de su historia, el anillo, la fecha, los lugares, los regalos y el final con «Confirmar asistencia».</div>' +
+      (window.__libroCliente ? '' :
       '<label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px"><input type="checkbox" id="libro-on"' + (on ? ' checked' : '') + '> Esta invitación es un Libro</label>' +
-      '<div style="' + S.ay + '">Prendido, el link de la invitación muestra el libro en vez de la invitación de siempre (y la miniatura también). Apagado, vuelve a la de siempre: no se borra nada.</div>';
+      '<div style="' + S.ay + '">Prendido, el link de la invitación muestra el libro en vez de la invitación de siempre (y la miniatura también). Apagado, vuelve a la de siempre: no se borra nada.</div>');
     if (!on) return h;
     var caps = Array.isArray(L.caps) ? L.caps : [];
     h += seccion('apertura', '1 · La tapa (apertura)',
@@ -164,6 +168,15 @@
       '<input type="file" accept="audio/*,.mp3,.m4a" id="libro-mp3-in" hidden><button type="button" class="btn-c" id="libro-mp3" style="margin-top:6px">Subir el mp3</button> <span id="libro-mp3-e" style="' + S.ay + '"></span>');
     return h;
   }
+  /* ★ 2/12: el editor del cliente no habla con las palabras del panel del equipo */
+  var _html = html;
+  html = function () {
+    var h = _html();
+    if (!window.__libroCliente) return h;
+    return h.replace(/ \(los mismos de PRINCIPAL\)/g, '').replace(/La misma de PRINCIPAL\. /g, '')
+      .replace(/Probá/g, 'Prueba').replace(/probá/g, 'prueba').replace(/Si duplicaste otra muestra[^<]*/g, '')
+      .replace(/Foto de los novios/g, 'Foto principal');
+  };
   function fondo(rot, clave) {
     var u = LB()[clave];
     return '<label style="' + S.lab + '">' + rot + '</label><div style="' + S.ay + ';margin-top:0">' + (u ? 'Uno propio. <a href="#" data-fabrica="' + clave + '">Volver al de fábrica</a>' : 'El de fábrica.') + '</div>' +

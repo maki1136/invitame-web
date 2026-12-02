@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi libro · Invítame</title>
+<meta name="description" content="Arma tu libro de regalo: tu historia en páginas que se pasan, con tus fotos y tus palabras.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-in.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== EL LIBRO DE REGALO, ARMADO POR EL CLIENTE (2/12/2026) =================
+   Sin ?e=…  → el formulario para crear un libro nuevo (libro-crear.php).
+   Con ?e=…  → pide la clave y abre el editor: el MISMO editor del panel
+               (/efectos/panel-libro.js), con la vista previa en vivo al lado.
+               Guarda solo, unos segundos después de cada cambio (libro-guardar.php).
+   ⚠️ La clave no viaja nunca en el link: se escribe, o se recuerda en este
+      navegador (localStorage), y va en el cuerpo del pedido.
+   ========================================================================== */
+:root{--caracol:#F9F3EF;--lino:#EDE7DC;--hilo:#E4DACE;--uva:#6D1233;--uva2:#49111A;--tinta:#3A1218;--tinta2:#6B4A4E;--rosa:#DD4C5B;--rosaT:#B3303F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--caracol);color:var(--tinta);font-family:Nunito,system-ui,sans-serif}
+a{color:var(--rosaT)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--hilo);background:#fff;position:sticky;top:0;z-index:5}
+.top b{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--uva2)}
+.top .esp{flex:1}
+.top .est{font-size:12.5px;color:var(--tinta2)}
+.btn{font:700 14px Nunito,sans-serif;border:0;border-radius:12px;padding:11px 16px;background:var(--uva);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--uva);border:1px solid var(--hilo)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-c{font:600 12.5px Nunito,sans-serif;border:1px solid var(--hilo);background:#fff;color:var(--tinta);border-radius:10px;padding:7px 11px;cursor:pointer}
+.btn-c:disabled{opacity:.45}
+input,textarea,select{font:15px Nunito,sans-serif;border:1px solid var(--hilo);border-radius:10px;padding:10px 11px;background:#fff;color:var(--tinta)}
+textarea{resize:vertical}
+.caja{max-width:520px;margin:28px auto;padding:0 16px}
+.tarjeta{background:#fff;border:1px solid var(--hilo);border-radius:16px;padding:22px 20px;box-shadow:0 10px 30px rgba(73,17,26,.06)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;line-height:1.05;margin:4px 0 8px;color:var(--uva2)}
+.sub{color:var(--tinta2);font-size:15px;line-height:1.5;margin:0 0 16px}
+label.r{display:block;font-weight:700;font-size:13px;margin:14px 0 5px}
+.fila{display:flex;gap:10px}.fila>*{flex:1;min-width:0}
+.op{display:flex;gap:8px;flex-wrap:wrap}
+.op label{flex:1;min-width:120px;border:1px solid var(--hilo);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14px}
+.op input{margin-right:6px}
+.op label:has(input:checked){border-color:var(--uva);background:#fbf3f4}
+.err{display:none;margin-top:12px;color:var(--rosaT);font-weight:700;font-size:14px}
+.ok-clave{font-size:28px;letter-spacing:3px;font-weight:800;color:var(--uva2);background:var(--caracol);border:1px dashed var(--uva);border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* el editor */
+.ed{display:grid;grid-template-columns:minmax(320px,460px) 1fr;height:calc(100dvh - 58px)}
+.ed .form{overflow:auto;padding:12px 16px 80px;background:#fff;border-right:1px solid var(--hilo)}
+.ed .vista{display:flex;align-items:center;justify-content:center;background:var(--lino);padding:16px}
+.ed iframe{width:390px;height:min(844px,calc(100dvh - 90px));border:0;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.18);background:#fff}
+.pest{display:none}
+@media (max-width:860px){
+  .ed{display:block;height:auto}
+  .ed .form{border-right:0;padding-bottom:120px}
+  .ed .vista{display:none;position:fixed;inset:58px 0 0 0;z-index:4;padding:10px}
+  .ed.ver .vista{display:flex}
+  .ed iframe{width:100%;max-width:420px;height:calc(100dvh - 150px)}
+  .pest{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--hilo);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .pest .btn{flex:1;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="top"><b>Mi libro</b><span class="esp"></span><span class="est" id="est"></span><a class="btn sec" id="ver-libro" target="_blank" rel="noopener" style="display:none">Ver mi libro</a></div>
+
+<!-- 1 · crear -->
+<div class="caja" id="crear" style="display:none"><div class="tarjeta">
+  <h1>Arma tu libro</h1>
+  <p class="sub">Tu historia en páginas que se pasan: tus fotos, tus palabras y, al final, la fecha y los lugares de la fiesta. Lo armas tú, y lo puedes cambiar cuando quieras.</p>
+  <label class="r">¿Para qué es el libro?</label>
+  <div class="op">
+    <label><input type="radio" name="tipo" value="boda" checked>Nuestra boda</label>
+    <label><input type="radio" name="tipo" value="xv">Mis XV años</label>
+    <label><input type="radio" name="tipo" value="mama">Para mamá</label>
+  </div>
+  <div class="fila"><div><label class="r" for="n1">Nombre</label><input id="n1" maxlength="40" placeholder="Ximena" style="width:100%"></div>
+    <div id="n2c"><label class="r" for="n2">Y el otro nombre</label><input id="n2" maxlength="40" placeholder="Diego" style="width:100%"></div></div>
+  <label class="r" for="mail">Tu correo</label><input id="mail" type="email" maxlength="120" placeholder="tucorreo@gmail.com" style="width:100%">
+  <div style="font-size:12.5px;color:var(--tinta2);margin-top:4px">Ahí te enviamos el link de tu libro y la clave para editarlo.</div>
+  <label class="r" for="wsp">Tu WhatsApp (opcional)</label><input id="wsp" type="tel" maxlength="30" placeholder="+52 55 1234 5678" style="width:100%">
+  <div class="trampa" aria-hidden="true"><label>Sitio web <input id="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+  <div id="robot" style="margin-top:12px"></div>
+  <div style="margin-top:18px"><button class="btn" id="b-crear" style="width:100%">Crear mi libro</button></div>
+  <div class="err" id="err-crear"></div>
+</div></div>
+
+<!-- 2 · la clave nueva -->
+<div class="caja" id="nuevo" style="display:none"><div class="tarjeta">
+  <h1>¡Listo, tu libro existe!</h1>
+  <p class="sub">Esta es tu clave para editarlo. Guárdala: te la enviamos también por correo. El link del libro sí lo puedes compartir con quien quieras; la clave, no.</p>
+  <div class="ok-clave" id="clave-nueva"></div>
+  <button class="btn" id="b-empezar" style="width:100%">Empezar a armarlo</button>
+</div></div>
+
+<!-- 3 · pedir la clave -->
+<div class="caja" id="entrar" style="display:none"><div class="tarjeta">
+  <h1>Edita tu libro</h1>
+  <p class="sub">Escribe la clave que te enviamos por correo cuando lo creaste.</p>
+  <label class="r" for="clave">Tu clave</label><input id="clave" autocomplete="off" autocapitalize="none" maxlength="40" style="width:100%;letter-spacing:2px">
+  <div style="margin-top:16px"><button class="btn" id="b-entrar" style="width:100%">Entrar</button></div>
+  <div class="err" id="err-entrar"></div>
+  <p class="sub" style="margin-top:16px;font-size:13px">¿No tienes un libro todavía? <a href="/mi-libro.html">Créalo aquí</a>.</p>
+</div></div>
+
+<!-- 4 · el editor -->
+<div class="ed" id="ed" style="display:none">
+  <div class="form"><div id="casa"></div></div>
+  <div class="vista"><iframe id="pv-frame" title="Así se ve tu libro" src="about:blank"></iframe></div>
+</div>
+<div class="pest" id="pest" style="display:none"><button class="btn sec" id="b-editar">Editar</button><button class="btn" id="b-ver">Ver cómo queda</button></div>
+
+<script>
+/* ---- lo que el editor del panel (/efectos/panel-libro.js) espera encontrar ---- */
+var D = null;                       /* el borrador: el evento entero, como objeto */
+window.__libroCliente = true;       /* sin la casilla «es un libro» y sin 3D */
+var SLUG = '', CLAVE = '', listo = false, sucio = false, tGuardar = null, guardando = false;
+var $ = function (id) { return document.getElementById(id); };
+var Q = new URLSearchParams(location.search);
+function estado(t) { $('est').textContent = t || ''; }
+function recordar() { try { localStorage.setItem('libro-clave-' + SLUG, CLAVE); } catch (e) {} }
+function recordada(s) { try { return localStorage.getItem('libro-clave-' + s) || ''; } catch (e) { return ''; } }
+
+/* las subidas: a Cloudinary, achicando antes las fotos de celular */
+async function achicar(file) {
+  var MAX = 2000;
+  if (!file || !/^image\/(jpeg|jpg|png|webp|heic|heif)$/i.test(file.type || '')) return file;
+  var url = URL.createObjectURL(file);
+  try {
+    var img = await new Promise(function (ok, mal) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = mal; i.src = url; });
+    var w = img.naturalWidth, h = img.naturalHeight; if (!w || !h) return file;
+    if (file.size <= 700 * 1024 && Math.max(w, h) <= MAX) return file;
+    var k = Math.min(1, MAX / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    var b = await new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', 0.86); });
+    return (b && b.size < file.size) ? new File([b], 'foto.jpg', { type: 'image/jpeg' }) : file;
+  } catch (e) { return file; } finally { URL.revokeObjectURL(url); }
+}
+async function subir(file, tipo) {
+  if (tipo === 'image') file = await achicar(file);
+  if (file.size > 20 * 1024 * 1024) throw new Error('muy pesado');
+  var fd = new FormData(); fd.append('file', file); fd.append('upload_preset', 'invitame_unsigned'); fd.append('folder', 'invitame/libros-cliente');
+  var r = await fetch('https://api.cloudinary.com/v1_1/oc8cgqt4/' + tipo + '/upload', { method: 'POST', body: fd });
+  var j = await r.json(); if (j.secure_url) return j.secure_url; throw new Error('no subió');
+}
+window.INV = { uploadImage: function (f) { return subir(f, 'image'); }, uploadVideo: function (f) { return subir(f, 'video'); } };
+window.invCasa = function () { return $('casa'); };
+function setB(k, v) { if (!D) return; D[k] = v; postPreview(); }
+function postPreview() {
+  var fr = $('pv-frame');
+  try { if (fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'inv-preview', ev: JSON.parse(JSON.stringify(D)) }, '*'); } catch (e) {}
+  if (listo) { sucio = true; estado('Cambios sin guardar…'); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 2500); }
+}
+addEventListener('message', function (e) { if (e.data && e.data.type === 'inv-preview-ready') postPreview(); });
+
+/* Firestore (lectura pública) → objeto */
+function deFS(v) {
+  if (!v) return null;
+  if ('stringValue' in v) return v.stringValue; if ('booleanValue' in v) return v.booleanValue;
+  if ('integerValue' in v) return +v.integerValue; if ('doubleValue' in v) return v.doubleValue;
+  if ('nullValue' in v) return null; if ('timestampValue' in v) return v.timestampValue;
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(deFS);
+  if ('mapValue' in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = deFS(f[k]); return o; }
+  return null;
+}
+async function leer(slug) {
+  var r = await fetch('https://firestore.googleapis.com/v1/projects/invitame-9b51f/databases/(default)/documents/inv_eventos/' + encodeURIComponent(slug), { cache: 'no-store' });
+  if (!r.ok) return null; var j = await r.json(); var o = {}, f = j.fields || {}; for (var k in f) o[k] = deFS(f[k]); return o;
+}
+
+/* guardar: sólo lo del libro */
+var SUELTOS = ['n1','n2','fecha','ev1sub','ev1dir','ev1maps','c_ceremonia-1-fecha','ev2sub','ev2dir','ev2maps','c_ceremonia-2-fecha','c_dresscode-texto','reg_liverpool','regClabe','regBanco','regTitular','c_texto-corto-boton-wsp','c_numero-de-whatsapp','c_texto-corto-boton-wsp-2','c_numero-de-whatsapp-2','musicaUrl'];
+async function guardar() {
+  if (!D || guardando) { if (guardando) { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 1500); } return; }
+  guardando = true; sucio = false; estado('Guardando…');
+  var datos = { libro: (D.fx && D.fx.libro) || {} };
+  SUELTOS.forEach(function (k) { if (D[k] !== undefined) datos[k] = D[k]; });
+  try {
+    var r = await fetch('/libro-guardar.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: SLUG, clave: CLAVE, datos: datos }) });
+    var j = await r.json().catch(function () { return {}; });
+    if (j.ok) estado(sucio ? 'Cambios sin guardar…' : 'Guardado ✓');
+    else { sucio = true; estado(j.error === 'clave' ? 'La clave ya no sirve: vuelve a entrar.' : 'No se pudo guardar. Reintentando…'); if (j.error !== 'clave') { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 5000); } }
+  } catch (e) { sucio = true; estado('Sin conexión. Reintentando…'); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 5000); }
+  guardando = false;
+}
+addEventListener('beforeunload', function (e) { if (sucio) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---- crear ---- */
+var AR = { t0: Date.now(), token: '', activo: false };
+function montarRobot() {
+  fetch('/anti-robot.php', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.sitekey) return; AR.activo = true;
+    window.__ivTurnstile = function () { try { window.turnstile.render('#robot', { sitekey: j.sitekey, language: 'es', theme: 'light', callback: function (tk) { AR.token = tk; }, 'expired-callback': function () { AR.token = ''; } }); } catch (e) { AR.activo = false; } };
+    var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__ivTurnstile'; s.async = true; s.onerror = function () { AR.activo = false; }; document.head.appendChild(s);
+  }).catch(function () {});
+}
+function tipo() { var t = document.querySelector('input[name=tipo]:checked'); return t ? t.value : 'boda'; }
+function verTipo() { var t = tipo(); $('n2c').style.display = t === 'boda' ? '' : 'none'; $('n1').placeholder = t === 'xv' ? 'Valentina' : t === 'mama' ? 'Mamá' : 'Ximena'; }
+document.querySelectorAll('input[name=tipo]').forEach(function (r) { r.onchange = verTipo; });
+$('b-crear').onclick = async function () {
+  var e = $('err-crear'); e.style.display = 'none';
+  var n1 = $('n1').value.trim(), n2 = tipo() === 'boda' ? $('n2').value.trim() : '', mail = $('mail').value.trim();
+  function mal(t, id) { e.textContent = t; e.style.display = 'block'; if (id) $(id).focus(); }
+  if (!n1) return mal('Escribe el nombre.', 'n1');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return mal('Revisa el correo, parece que tiene un error.', 'mail');
+  if (AR.activo && !AR.token) return mal('Un segundo: estamos comprobando que no seas un robot. Vuelve a tocar el botón.');
+  this.disabled = true; this.textContent = 'Creando tu libro…';
+  try {
+    var r = await fetch('/libro-crear.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      n1: n1, n2: n2, mail: mail, wsp: $('wsp').value.trim(), tipo: tipo(),
+      antiRobot: { trampa: $('sitio_web').value, segundos: (Date.now() - AR.t0) / 1000, turnstile: AR.token } }) });
+    var j = await r.json().catch(function () { return {}; });
+    if (!j.ok) { this.disabled = false; this.textContent = 'Crear mi libro'; return mal(j.error === 'demasiados' ? 'Ya creaste varios libros hace poco. Prueba en un rato.' : 'No se pudo crear el libro. Prueba de nuevo en un momento.'); }
+    SLUG = j.slug; CLAVE = j.clave; recordar();
+    history.replaceState(null, '', '/mi-libro.html?e=' + encodeURIComponent(SLUG));
+    $('crear').style.display = 'none'; $('nuevo').style.display = ''; $('clave-nueva').textContent = CLAVE;
+  } catch (x) { this.disabled = false; this.textContent = 'Crear mi libro'; mal('Sin conexión. Prueba de nuevo.'); }
+};
+$('b-empezar').onclick = function () { $('nuevo').style.display = 'none'; abrirEditor(); };
+
+/* ---- entrar ---- */
+async function verificar(slug, clave) {
+  var r = await fetch('/libro-guardar.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug, clave: clave, verificar: true }) });
+  var j = await r.json().catch(function () { return {}; }); return !!j.ok;
+}
+$('b-entrar').onclick = async function () {
+  var e = $('err-entrar'); e.style.display = 'none';
+  var c = $('clave').value.trim(); if (!c) { e.textContent = 'Escribe tu clave.'; e.style.display = 'block'; return; }
+  this.disabled = true;
+  var ok = false; try { ok = await verificar(SLUG, c); } catch (x) {}
+  this.disabled = false;
+  if (!ok) { e.textContent = 'Esa clave no es la de este libro. Revisa el correo que te enviamos.'; e.style.display = 'block'; return; }
+  CLAVE = c; recordar(); $('entrar').style.display = 'none'; abrirEditor();
+};
+$('clave').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') $('b-entrar').click(); });
+
+/* ---- el editor ---- */
+async function abrirEditor() {
+  estado('Abriendo…');
+  D = await leer(SLUG);
+  if (!D || !D.fx || !D.fx.libro) { estado(''); alert('No encontramos ese libro.'); location.href = '/mi-libro.html'; return; }
+  D.slug = SLUG;
+  $('ver-libro').href = '/i/?e=' + encodeURIComponent(SLUG); $('ver-libro').style.display = '';
+  $('ed').style.display = ''; $('pest').style.display = '';
+  $('pv-frame').src = '/libro/?preview=1';
+  var s = document.createElement('script'); s.src = '/efectos/panel-libro.js?v=' + Date.now(); document.body.appendChild(s);
+  setTimeout(function () { listo = true; estado('Todo guardado'); }, 1500);
+}
+$('b-ver').onclick = function () { $('ed').classList.add('ver'); };
+$('b-editar').onclick = function () { $('ed').classList.remove('ver'); };
+
+/* ---- arranque ---- */
+(async function () {
+  SLUG = String(Q.get('e') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  if (!SLUG) { $('crear').style.display = ''; verTipo(); montarRobot(); return; }
+  var c = recordada(SLUG);
+  if (c) { try { if (await verificar(SLUG, c)) { CLAVE = c; abrirEditor(); return; } } catch (e) {} }
+  $('entrar').style.display = '';
+})();
+</script>
+</body>
+</html>
