@@ -233,4 +233,7 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', arrancar, { once: true });
   } else { arrancar(); }
+  /* ★ 2/12: la vista previa del panel manda cambios (la barrita «cuánto tapa la banda»):
+     antes sólo se pintaba los primeros 10 s y la barrita no hacía nada en la vista previa. */
+  window.addEventListener('message', function () { setTimeout(arrancar, 60); });
 })();

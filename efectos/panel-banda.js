@@ -32,7 +32,19 @@
         if (typeof postPreview === 'function') { try { postPreview(); } catch (e) {} }
       };
       caja.appendChild(f); caja.appendChild(est);
-      return [syncUrl];
+      /* ★ 2/12 (Jazmín, dany: «se sigue viendo oscura, por más que le mueva todas las barras»):
+         la banda tiene su propia capa de color (bandaAlfa, en Bella marrón al 28 %) y las perillas
+         del fondo no la tocan. Esta barrita sí. 0 = sin capa: el fondo se ve tal cual. */
+      var lab = document.createElement('div'); lab.style.cssText = 'font-size:12.5px;margin:10px 0 2px';
+      var r = document.createElement('input'); r.type = 'range'; r.min = '0'; r.max = '1'; r.step = '0.02';
+      r.style.cssText = 'width:100%';
+      var vv = document.createElement('span'); vv.style.cssText = 'font-size:11.5px;opacity:.75;margin-left:6px';
+      lab.textContent = 'Cuánto tapa la capa de la banda el fondo (todo a la izquierda = nada, se ve el fondo tal cual)';
+      lab.appendChild(vv);
+      r.oninput = function () { var d = S.borrador(); if (!d) return; S.datos(d, 'tematica').bandaAlfa = Number(r.value); vv.textContent = Math.round(r.value * 100) + ' %'; S.refrescar(); };
+      caja.appendChild(lab); caja.appendChild(r);
+      var syncAlfa = function () { var a = Number(t().bandaAlfa); if (!(a >= 0 && a <= 1)) a = 0.30; if (document.activeElement !== r) r.value = String(a); vv.textContent = Math.round(a * 100) + ' %'; };
+      return [syncUrl, syncAlfa];
     });
   }
   arrancar();
