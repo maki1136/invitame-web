@@ -120,8 +120,9 @@ function coleccion(V) {
     try {
       var e = ev(), f = (e.fx && e.fx.fondo) || {};
       if (f.tipo !== 'imagen' || !/^https:\/\//.test(String(f.url || ''))) return '';
-      var prev = (typeof D === 'object' && D && e === D) || /[?&]preview=1/.test(location.search);
-      if (!prev && !(e.guardadoPanel && String(e.guardadoPanel) >= '2026-12-02T00:00:00Z')) return '';
+      /* 2/12 (Maki: no se toca lo viejo): sólo si el fondo se ELIGIÓ en el panel desde hoy (marca f.elegido),
+         no por volver a guardar una invitación que ya traía un fondo cargado de antes */
+      if (!(f.elegido && String(f.elegido) >= '2026-12-02T00:00:00Z')) return '';
       return String(f.url).replace(/["\\)]/g, '');
     } catch (x) { return ''; }
   }
