@@ -229,8 +229,23 @@
     });
     var tar = colorOk(es.tarjeta);
     var al = (typeof es.tarjetaOpaca === 'number') ? es.tarjetaOpaca : 1;
+    var hayAl = typeof es.tarjetaOpaca === 'number';
     [].forEach.call(sec.querySelectorAll('.sn-card'), function (c) {
-      poner(c, 'background-color', tar ? hexRgba(tar, al) : '');
+      /* ★ 2/12 (Jazmín, Hawái: «en el menú por tiempos la barrita de transparencia no funciona»):
+         sin un color de tarjeta elegido, la barrita no hacía nada. Ahora usa el color que trae
+         la tarjeta (el de la colección) y le aplica la transparencia. */
+      var bg = tar ? hexRgba(tar, al) : '';
+      if (!bg && hayAl) {
+        if (c.dataset.snBg === undefined) {
+          var prev = c.style.getPropertyValue('background-color'), prio = c.style.getPropertyPriority('background-color');
+          c.style.removeProperty('background-color');
+          c.dataset.snBg = getComputedStyle(c).backgroundColor || '';
+          if (prev) c.style.setProperty('background-color', prev, prio);
+        }
+        var m = String(c.dataset.snBg).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (m) bg = 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + (al * (m[4] !== undefined ? parseFloat(m[4]) : 1)).toFixed(3) + ')';
+      }
+      poner(c, 'background-color', bg);
       if (tx) poner(c, 'color', tx);
     });
     return !!tx;
