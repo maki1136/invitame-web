@@ -33,6 +33,10 @@
   function ponerCy(v) {
     var d = D_(); if (!d) return;
     v = Math.max(0, Math.min(100, Math.round(v)));
+    /* ★ 2/12 (Maki: «habíamos quedado en que no se toca eso viejo»): el encuadre nuevo del celular
+       sólo corre en las invitaciones donde alguien usó ESTOS botones (marca fx.encuadreMovil).
+       Una invitación vieja con cy=100 de antes que se vuelve a guardar queda como estaba. */
+    try { if (!d.fx) d.fx = {}; d.fx.encuadreMovil = true; } catch (e) {}
     if (typeof setB === 'function') { setB('cx', d.cx == null ? 50 : d.cx); setB('cy', v); }
     else { d.cy = v; if (typeof postPreview === 'function') postPreview(); }
   }

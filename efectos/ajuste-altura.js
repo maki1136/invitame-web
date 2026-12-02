@@ -38,7 +38,8 @@
       /* ★ 1/12: por la fecha de guardado y nada más (INVCAMBIO también daba «sí» a las que no figuran
          como «entregadas» aunque se hayan guardado antes: así se rompió la portada de Ornela) */
       var prevA = false; try { prevA = (typeof D === 'object' && D && e === D) || /[?&]preview=1/.test(location.search); } catch (x) {}
-      var nuevo = prevA || !!(e.guardadoPanel && String(e.guardadoPanel) >= '2026-11-30T16:00:00Z');
+      /* ★ 2/12: tampoco por fecha de guardado: sólo si la barrita se movió con el panel nuevo (marca alturaProp) */
+      var nuevo = !!((fx.portadaFoto || {}).alturaProp === true);
       var ref = 560 - cN.offsetTop - cN.offsetHeight - 64;
       if (nuevo && ref > 40 && lugar > 0) pN = pN * (lugar / ref);
       if (pN > 0 && lugar > 0) pN = Math.min(pN, lugar); } }

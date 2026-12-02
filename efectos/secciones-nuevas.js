@@ -523,7 +523,7 @@
       var i = document.createElement('input'); i.type = 'range'; i.min = min; i.max = max; i.step = 1; i.style.cssText = 'flex:1 1 120px';
       var n = document.createElement('span'); n.style.cssText = 'font-size:11.5px;font-weight:700;min-width:62px';
       var b = boton('Como viene');
-      i.oninput = function () { es()[k] = unidad === '%' ? parseInt(i.value, 10) / 100 : parseInt(i.value, 10); n.textContent = i.value + unidad; refrescar(); };
+      i.oninput = function () { es()[k] = unidad === '%' ? parseInt(i.value, 10) / 100 : parseInt(i.value, 10); if (k === 'alturaNombres') es().alturaProp = true; /* 2/12: ver efectos/ajuste-altura.js */ n.textContent = i.value + unidad; refrescar(); };
       b.onclick = function () { es()[k] = ''; n.textContent = 'como viene'; refrescar(); };
       f.appendChild(i); f.appendChild(n); f.appendChild(b);
       syncs.push(function () {

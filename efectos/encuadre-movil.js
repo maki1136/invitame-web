@@ -40,7 +40,10 @@
        cy=100) le subió la foto 270 px y le cortó las caras. Acá cuenta SÓLO la fecha en
        que se guardó desde el panel (o la vista previa del panel). */
     var prev = false; try { prev = (typeof D === 'object' && D && ev === D) || /[?&]preview=1/.test(location.search); } catch (e) {}
-    var nuevo = prev || !!(ev.guardadoPanel && String(ev.guardadoPanel) >= DESDE);
+    /* ★ 2/12 (1-arya: Jazmín la volvió a guardar y la foto subió con el relleno borroso abajo, igual que
+       Ornela). Ni la fecha de guardado ni la vista previa alcanzan: corre SÓLO si se usaron los botones
+       nuevos de encuadre (marca fx.encuadreMovil, la pone efectos/panel-encuadre.js). */
+    var nuevo = !!(ev.fx && ev.fx.encuadreMovil === true);
     var cy = parseFloat(ev.cy);
     var rel = document.getElementById('pbg-mov');
     function soltar() { if (pb.dataset.encMov) { pb.style.removeProperty('translate'); delete pb.dataset.encMov; } if (rel) rel.remove(); }
