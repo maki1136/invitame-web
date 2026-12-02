@@ -44,7 +44,16 @@
       r.oninput = function () { var d = S.borrador(); if (!d) return; S.datos(d, 'tematica').bandaAlfa = Number(r.value); vv.textContent = Math.round(r.value * 100) + ' %'; S.refrescar(); };
       caja.appendChild(lab); caja.appendChild(r);
       var syncAlfa = function () { var a = Number(t().bandaAlfa); if (!(a >= 0 && a <= 1)) a = 0.30; if (document.activeElement !== r) r.value = String(a); vv.textContent = Math.round(a * 100) + ' %'; };
-      return [syncUrl, syncAlfa];
+      /* ★ 2/12: la capa oscura de la colección sobre TODO el fondo (Bella: 62 %), ver /efectos/velo-coleccion.js */
+      var lab2 = document.createElement('div'); lab2.style.cssText = 'font-size:12.5px;margin:10px 0 2px';
+      var r2 = document.createElement('input'); r2.type = 'range'; r2.min = '0'; r2.max = '1'; r2.step = '0.02'; r2.style.cssText = 'width:100%';
+      var v2 = document.createElement('span'); v2.style.cssText = 'font-size:11.5px;opacity:.75;margin-left:6px';
+      lab2.textContent = 'Capa oscura de la colección sobre todo el fondo (Bella; a la izquierda = el fondo se ve con su color real)';
+      lab2.appendChild(v2);
+      r2.oninput = function () { var d = S.borrador(); if (!d) return; S.datos(d, 'tematica').veloColeccion = Number(r2.value); v2.textContent = Math.round(r2.value * 100) + ' %'; S.refrescar(); };
+      caja.appendChild(lab2); caja.appendChild(r2);
+      var syncVelo = function () { var a = Number(t().veloColeccion); var hay = t().veloColeccion !== undefined && t().veloColeccion !== '' && a >= 0 && a <= 1; if (!hay) a = 0.62; if (document.activeElement !== r2) r2.value = String(a); v2.textContent = Math.round(a * 100) + ' %' + (hay ? '' : ' (como viene)'); };
+      return [syncUrl, syncAlfa, syncVelo];
     });
   }
   arrancar();
