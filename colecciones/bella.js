@@ -210,8 +210,11 @@
       '  content:""!important; position:fixed!important; inset:0!important;',
       '  pointer-events:none!important; z-index:2!important;',
       '  background:linear-gradient(90deg,',
-      '    rgba(26,16,8,0) 0%, rgba(26,16,8,' + VELO_A + ') 8%,',
-      '    rgba(26,16,8,' + VELO_A + ') 92%, rgba(26,16,8,0) 100%)!important;',
+      /* ★ 2/12 (Jazmín, dany: «es como que hay una capa oscura sobre toda la invitación»):
+         la capa se puede bajar desde el panel (fx.tematica.veloColeccion → --bella-velo).
+         Sin tocar el panel queda en VELO_A, como siempre. */
+      '    rgba(26,16,8,0) 0%, rgba(26,16,8,var(--bella-velo,' + VELO_A + ')) 8%,',
+      '    rgba(26,16,8,var(--bella-velo,' + VELO_A + ')) 92%, rgba(26,16,8,0) 100%)!important;',
       '}',
 
       /* ---- 🔴 EL CIELO DEL AMBIENTE: LA NOCHE, NO UN MEDIODÍA -------------
