@@ -3156,10 +3156,10 @@ window.SOBRES_INVITAME = {
   },
   "hawai-palmera-oro": {
     nombre:     "Hawái · papel verde con palmera dorada en relieve en la solapa, sale luz (video)",
-    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_6.7,w_1080,q_auto:good,vc_h264,ac_none/invitame/sobres/gen22v/hawai-palmera-oro.mp4",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_7.2,w_1080,q_auto:good,vc_h264,ac_none/invitame/sobres/gen22v/hawai-palmera-oro.mp4",
     poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_1080,q_auto:best,f_jpg/invitame/sobres/gen22v/hawai-palmera-oro.jpg",
     color:      "#113727",
-    luz:        4.4,
+    luz:        4.9,
     luzColor:   "#FFFBF0",
     luzFundido: 0.5
   }
