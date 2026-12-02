@@ -1,8 +1,8 @@
 {
- "cuando": "2026-12-02T13:49:07.788Z",
+ "cuando": "2026-12-02T19:21:17.181Z",
  "slug": "camila-y-tomas",
- "total": 949,
- "verde": 934,
+ "total": 951,
+ "verde": 936,
  "amarillo": 0,
  "rojo": 15,
  "gris": 0,
@@ -299,6 +299,28 @@
   },
   {
    "tab": "PRINCIPAL",
+   "bloque": "banda-tematica-selector",
+   "control": "Link de la imagen de la banda",
+   "tipo": "range",
+   "guarda": true,
+   "dato": "fx.tematica.bandaAlfa",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "banda-tematica-selector",
+   "control": "Link de la imagen de la banda",
+   "tipo": "range",
+   "guarda": true,
+   "dato": "fx.tematica.veloColeccion",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
    "bloque": "casa-diseno",
    "control": "(sin rótulo)",
    "tipo": "range",
@@ -549,7 +571,7 @@
    "guarda": true,
    "dato": "fx.portadaSinFoto.muestra",
    "llega": false,
-   "seVe": false,
+   "seVe": true,
    "estado": "rojo",
    "nota": "se guarda pero no le llega a la miniatura"
   },
@@ -9554,7 +9576,7 @@
    "guarda": true,
    "dato": "fx.std.fecha",
    "llega": true,
-   "seVe": true,
+   "seVe": false,
    "estado": "verde",
    "nota": "dato interno: se guarda; no se ve en la invitación"
   },
