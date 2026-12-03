@@ -224,6 +224,10 @@
      el que escriban. Sin nada de esto, todo queda como siempre. */
   function cfgMus() { var f = ev().fx || {}; return f.musica || {}; }
   function soloEscuchar() { return cfgMus().modo === 'escuchar'; }
+  /* ★ 3/12 (Jazmín, cesar-helene: «en la misma lista se puede recomendar, no que haya un botón a WhatsApp»):
+     modo 'spotify' = el botón abre la playlist en Spotify para que agreguen canciones ahí (playlist colaborativa) */
+  function enSpotify() { return cfgMus().modo === 'spotify' && /^https:\/\/open\.spotify\.com\//.test(playlist()); }
+  function modoClave() { return String(cfgMus().modo || '') + '|' + (enSpotify() ? playlist() : '') + '|' + String(cfgMus().botonTexto || ''); }
   var TXT_ESCUCHAR = 'Escuchá las canciones que elegimos para este día.';
   function textoFabrica() {
     var s = seccion(); if (!s) return;
@@ -235,8 +239,9 @@
   function bloque() {
     var e = ev();
     var texto = limpio(e.musica);
-    var tel   = soloEscuchar() ? '' : telefono();
-    if (!texto && !tel) return null;      /* nada que agregar */
+    var tel   = soloEscuchar() || enSpotify() ? '' : telefono();
+    var spUrl = enSpotify() ? playlist() : '';
+    if (!texto && !tel && !spUrl) return null;      /* nada que agregar */
 
     var nombres = [limpio(e.n1), limpio(e.n2)].filter(Boolean).join(' y ');
     var d = document.createElement('div');
@@ -252,7 +257,12 @@
                 ' quiero sugerir una canción: ';
       html += '<div class="reveal" style="margin-top:18px">' +
               '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + tel +
-              '?text=' + encodeURIComponent(msg) + '">Sugerir una canción</a></div>';
+              '?text=' + encodeURIComponent(msg) + '">' + esc(limpio(cfgMus().botonTexto) || 'Sugerir una canción') + '</a></div>';
+    }
+    if (spUrl) {
+      html += '<div class="reveal" style="margin-top:18px">' +
+              '<a class="btn" target="_blank" rel="noopener" href="' + esc(spUrl) + '">' +
+              esc(limpio(cfgMus().botonTexto) || 'Agregar canciones en Spotify') + '</a></div>';
     }
     d.innerHTML = html;
     return d;
@@ -276,7 +286,7 @@
          de Spotify: se vuelve a prender, y el bloque se rehace por si cambió el modo */
       var s0 = seccion();
       if (s0 && playlist() && youtube(playlist())) encenderYoutube(s0, youtube(playlist()));
-      if (ya.__modo !== String(soloEscuchar())) { ya.remove(); } else return true;
+      if (ya.__modo !== modoClave()) { ya.remove(); } else return true;
     }
 
     /* ⚠️⚠️ ACÁ SÓLO SE DEVUELVE `true` CUANDO EL TRABAJO YA ESTÁ HECHO.
@@ -298,7 +308,7 @@
 
     var b = bloque();
     if (!b) { b = document.createElement('div'); b.id = MARCA; }
-    b.__modo = String(soloEscuchar());
+    b.__modo = modoClave();
     s.appendChild(b);
     setTimeout(function () { encender(b); }, 120);
     setTimeout(function () { encender(b); }, 900);
