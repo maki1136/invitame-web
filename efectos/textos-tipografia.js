@@ -29,7 +29,11 @@
       var ev = window.INVEV; if (!ev) return;
       var ft = String(ev.fTexto || '').trim();
       var css = '';
-      if (ft) { pedir(ft); css += SEL.map(function (x) { return 'html body ' + x; }).join(',') + '{font-family:' + ft.replace(/[<>{}]/g, '') + '!important}'; }
+      /* ★ 3/12 (Jazmín, camila/Cenicienta: «los cambios de tipografía de textos largos no se hacen»): las colecciones
+         ponen la letra de los párrafos con selectores más pesados → se suma peso de id. Sólo si se guardó desde hoy. */
+      var fuerte = String(ev.guardadoPanel || '') >= '2026-12-03T00:00:00Z' || /[?&]preview=1/.test(location.search);
+      var pre = fuerte ? 'html:not(#_t1):not(#_t2):not(#_t3) body ' : 'html body ';
+      if (ft) { pedir(ft); css += SEL.map(function (x) { return pre + (fuerte && x === '.sec p:not(.kick)' ? '.sec p:not(.kick):not(.frase)' : x); }).join(',') + '{font-family:' + ft.replace(/[<>{}]/g, '') + '!important}'; }
       /* ★ 30/11 (Jazmín, dany): los diseños oscuros (Bella, Degradé…) ponen sombra a las letras; con fondo claro se ve sucio */
       var tod = (ev.fx && ev.fx.estiloSec && ev.fx.estiloSec.todas) || {};
       if (tod.sinSombra === true || tod.sinSombra === 'true') css += ['h2', 'h3', '.kick', 'p', 'li', 'span', 'b', '.tl-hora', '.tl-nom', '.nm', '.p', 'div'].map(function (x) {
