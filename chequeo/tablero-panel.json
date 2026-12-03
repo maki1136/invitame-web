@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-03T19:20:19.008Z",
+ "cuando": "2026-12-03T20:50:25.316Z",
  "slug": "camila-y-tomas",
- "total": 953,
- "verde": 937,
- "amarillo": 1,
+ "total": 954,
+ "verde": 935,
+ "amarillo": 4,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -6446,9 +6446,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.titulo",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -6513,8 +6512,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.colorSub",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7045,8 +7045,9 @@
    "guarda": true,
    "dato": "c_ocultar-formulario",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7100,8 +7101,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -7132,6 +7134,17 @@
    "tipo": "lista",
    "guarda": true,
    "dato": "fx.musica.modo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "Playlist de Spotify",
+   "control": "Para qué es la playlist",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.musica.botonTexto",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7518,8 +7531,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.tamMensaje",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
