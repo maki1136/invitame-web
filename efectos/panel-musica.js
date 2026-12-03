@@ -90,6 +90,12 @@
         '<option value=""' + (musFx('modo') !== 'escuchar' ? ' selected' : '') + '>Escuchar y sugerir canciones (con el botón «Sugerir una canción»)</option>' +
         '<option value="escuchar"' + (musFx('modo') === 'escuchar' ? ' selected' : '') + '>Sólo para escuchar las canciones de los novios (sin sugerencias)</option>' +
        '</select>' +
+       /* ★ 3/12 (Jazmín, cesar-helene: los novios quieren ver el reproductor de Spotify como en su captura) */
+       '<label style="display:block;font-size:12px;font-weight:600;margin:10px 0 4px">Cómo se ve la playlist</label>' +
+       '<select onchange="invMusFx(\'aLaVista\',this.value)">' +
+        '<option value=""' + (musFx('aLaVista') !== '1' ? ' selected' : '') + '>Con la imagen de tapa (se toca para abrir) — como viene</option>' +
+        '<option value="1"' + (musFx('aLaVista') === '1' ? ' selected' : '') + '>El reproductor de Spotify a la vista (lista de canciones y play)</option>' +
+       '</select>' +
        '<label style="display:block;font-size:12px;font-weight:600;margin:10px 0 4px">Texto debajo del título (opcional)</label>' +
        '<textarea rows="2" oninput="invMusFx(\'texto\',this.value)" placeholder="Vacío = el texto de siempre">' + esc(musFx('texto')) + '</textarea>' +
       '</div>';

@@ -338,7 +338,18 @@
   function taparCrudos() {
     if (loResuelveLaColeccion()) return;
     taparUno(document.getElementById('video-embed'), 'Nuestro video');
-    taparUno(document.getElementById('spotify-embed'), 'La playlist');
+    /* ★ 3/12: «El reproductor de Spotify a la vista» (panel MUSIC_PASES, fx.musica.aLaVista) → sin tapa (opt-in) */
+    var mAv = false; try { var evM = window.INVEV || {}; mAv = String(((evM.fx || {}).musica || {}).aLaVista || '') === '1'; } catch (e) {}
+    var sp = document.getElementById('spotify-embed');
+    if (mAv && sp) {
+      var t0 = sp.querySelector('.rd-tapa'); if (t0) t0.parentNode.removeChild(t0);
+      var t1 = sp.querySelector('.col-vtapa'); if (t1) t1.style.display = 'none';
+      sp.setAttribute('data-crudo', 'abierto');
+    } else {
+      if (sp && sp.getAttribute('data-crudo') === 'abierto' && sp.__avAbierto) { sp.removeAttribute('data-crudo'); sp.__avAbierto = false; var t2 = sp.querySelector('.col-vtapa'); if (t2) t2.style.display = ''; }
+      taparUno(sp, 'La playlist');
+    }
+    if (mAv && sp) sp.__avAbierto = true;
   }
 
 
