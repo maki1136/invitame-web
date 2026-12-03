@@ -89,7 +89,11 @@
        '<select onchange="invMusFx(\'modo\',this.value)">' +
         '<option value=""' + (musFx('modo') !== 'escuchar' ? ' selected' : '') + '>Escuchar y sugerir canciones (con el botón «Sugerir una canción»)</option>' +
         '<option value="escuchar"' + (musFx('modo') === 'escuchar' ? ' selected' : '') + '>Sólo para escuchar las canciones de los novios (sin sugerencias)</option>' +
+        '<option value="spotify"' + (musFx('modo') === 'spotify' ? ' selected' : '') + '>Agregar canciones en la misma playlist de Spotify (el botón abre Spotify, sin WhatsApp)</option>' +
        '</select>' +
+       '<div class="hint" style="margin-top:4px">Para «Agregar canciones en Spotify», los novios tienen que marcar su playlist como <b>colaborativa</b> en Spotify (en la playlist: ⋯ → Invitar colaboradores) y pasar ese link.</div>' +
+       '<label style="display:block;font-size:12px;font-weight:600;margin:10px 0 4px">Texto del botón (opcional)</label>' +
+       '<input value="' + esc(musFx('botonTexto')) + '" oninput="invMusFx(\'botonTexto\',this.value)" placeholder="Vacío = «Agregar canciones en Spotify» o «Sugerir una canción»">' +
        /* ★ 3/12 (Jazmín, cesar-helene: los novios quieren ver el reproductor de Spotify como en su captura) */
        '<label style="display:block;font-size:12px;font-weight:600;margin:10px 0 4px">Cómo se ve la playlist</label>' +
        '<select onchange="invMusFx(\'aLaVista\',this.value)">' +
