@@ -213,7 +213,11 @@
     var famF = es.fuente ? (nuevaF ? String(es.fuente).split(',')[0].replace(/["'<>;{}]/g, '').trim() : es.fuente) : '';
     if (nuevaF && famF) pedirFuente(famF);
     poner(h, 'font-family', famF ? '"' + famF + '", serif' : '');
-    if (nuevaF && key === 'dresscode') [].forEach.call(sec.querySelectorAll('.col-dc-tit'), function (el) { poner(el, 'font-family', famF ? '"' + famF + '", serif' : ''); });
+    /* ★ 3/12 (Jazmín, araceli-y-enzo): si se eligió una letra propia para esos rótulos (fuenteDcTit), manda ésa;
+       si no, sigue todo como estaba (opt-in: no cambia ninguna invitación que no la elija) */
+    var famDc = es.fuenteDcTit ? String(es.fuenteDcTit).split(',')[0].replace(/["'<>;{}]/g, '').trim() : '';
+    if (famDc) pedirFuente(famDc);
+    if (key === 'dresscode' && (famDc || nuevaF)) [].forEach.call(sec.querySelectorAll('.col-dc-tit'), function (el) { var f = famDc || famF; poner(el, 'font-family', f ? '"' + f + '", serif' : ''); });
     poner(h, 'font-size', es.tamTitulo ? es.tamTitulo + 'px' : '');
     poner(h, 'color', colorOk(es.colorTitulo));
     /* ★ 26/11 (Dalia Ivonne: «que los sobretítulos se hagan más grandes, en general»):
