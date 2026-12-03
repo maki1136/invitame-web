@@ -41,7 +41,9 @@
         ['casilla', 'Sin el botón de agendar', 'sinAgendar'],
         ['rango', 'Tamaño de la fecha y la hora (van en su renglón, en negrita)', 'tamFecha', 12, 34, 'px'],
         ['color', 'Color de la fecha y la hora', 'colorFecha']].concat(GEN()) },
-    { key: 'dresscode', tab: 'LUGAR_VEST', casa: 'vestimenta', titulo: 'Vestimenta · diseño (fondo, letra, colores, sin título)', campos: GEN() },
+    { key: 'dresscode', tab: 'LUGAR_VEST', casa: 'vestimenta', titulo: 'Vestimenta · diseño (fondo, letra, colores, sin título)',
+      /* 3/12 (Jazmín, araceli-y-enzo): «Colores sugeridos / Colores a evitar» con su propia letra */
+      campos: GEN().concat([['fuente', 'Tipografía de «Colores sugeridos / Colores a evitar» (vacío = la del título)', 'fuenteDcTit']]) },
     { key: 'galeria', tab: 'GALERIA_INSTA_VID', casa: 'estilo-galeria', lugar: { arriba: true }, titulo: 'Galería · diseño (fondo, letra, colores, sin título)', campos: GEN() },
     { key: 'video', tab: 'GALERIA_INSTA_VID', casa: 'estilo-video', lugar: { abajo: true }, titulo: 'Nuestro video · diseño (títulos, fondo, letra, colores)',
       campos: GEN([['texto', 'Frase de abajo del título (vacío = «Un ratito de nuestra historia.»)', 'bajada'],
