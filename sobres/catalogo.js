@@ -2222,6 +2222,16 @@ window.SOBRES_INVITAME = {
      nombres y el lacre dorado con el monograma, tal cual el que mandó el cliente.
      Video Flow (Veo Quality, toma 2): la solapa se levanta con el lacre y sale por
      arriba, y entra la luz. Va oculto: es de ese cliente, no se ofrece a otros. */
+  "acuarela-celeste-lacre-video": {
+    nombre:     "Acuarela celeste · sobre blanco con lacre dorado y rosa, a medida (video)",
+    oculto:     true,
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6/w_1080,h_1920,c_fill,q_auto:good,vc_h264,ac_none/invitame/sobres/gen22v/celeste-ed-1080.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6/w_1080,h_1920,c_fill,q_auto:best,f_jpg/invitame/sobres/gen22v/celeste-ed-1080.jpg",
+    color:      "#BEC6CA",
+    luz:        3.5,
+    luzColor:   "#FFFBF0",
+    luzFundido: 0.8
+  },
   "carnaval-mascara-terciopelo-video": {
     nombre:     "Baile de máscaras · terciopelo negro con antifaz de joyas, a medida (video)",
     oculto:     true,
