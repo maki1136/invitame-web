@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-03T21:57:45.543Z",
+ "cuando": "2026-12-04T16:24:14.078Z",
  "slug": "camila-y-tomas",
- "total": 956,
- "verde": 936,
- "amarillo": 5,
+ "total": 957,
+ "verde": 942,
+ "amarillo": 0,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -5295,6 +5295,17 @@
    "control": "(sin rótulo)",
    "tipo": "color",
    "guarda": true,
+   "dato": "fx.estiloSec.video.colorRotulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "casa-estilo-video",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
    "dato": "fx.estiloSec.video.botonFondo",
    "llega": true,
    "seVe": true,
@@ -6402,9 +6413,8 @@
    "guarda": true,
    "dato": "fx.muestra.cta",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7023,9 +7033,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.sinDiseno",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7046,9 +7055,8 @@
    "guarda": true,
    "dato": "c_ocultar-formulario",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7058,9 +7066,8 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7499,9 +7506,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.rotMesa",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
