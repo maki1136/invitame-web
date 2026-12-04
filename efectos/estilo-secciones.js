@@ -321,6 +321,10 @@
         if (el.textContent !== q) el.textContent = q;
         if (!rot) delete el.dataset.estRot;
       });
+      /* ★ 4/12 (Jazmín, hefzi-: «le cambio las letras de ver video a negro y no cambia»): color propio
+         del rótulo escrito sobre la tapa (.rd-txt). Sin elegir, queda como viene. */
+      var cRot = colorOk(es.colorRotulo);
+      todos(sec, '#video-embed .rd-txt, #video-embed .col-vtapa-t, #video-embed .rd-tapa > div:not(.rd-ar)').forEach(function (el) { poner(el, 'color', cRot); if (cRot) poner(el, 'text-shadow', 'none'); else poner(el, 'text-shadow', ''); });
     }
     if (key === 'pase') aplicarPase(sec, es);
     if (key === 'scratch') {
