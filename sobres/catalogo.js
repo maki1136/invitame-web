@@ -2222,6 +2222,16 @@ window.SOBRES_INVITAME = {
      nombres y el lacre dorado con el monograma, tal cual el que mandó el cliente.
      Video Flow (Veo Quality, toma 2): la solapa se levanta con el lacre y sale por
      arriba, y entra la luz. Va oculto: es de ese cliente, no se ofrece a otros. */
+  "carnaval-mascara-terciopelo-video": {
+    nombre:     "Baile de máscaras · terciopelo negro con antifaz de joyas, a medida (video)",
+    oculto:     true,
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6/w_1080,h_1920,c_fill,q_auto:good,vc_h264,ac_none/invitame/sobres/gen22v/mascara-ed-1080.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6/w_1080,h_1920,c_fill,q_auto:best,f_jpg/invitame/sobres/gen22v/mascara-ed-1080.jpg",
+    color:      "#4C2516",
+    luz:        3.4,
+    luzColor:   "#FFFBF0",
+    luzFundido: 0.6
+  },
   "ubaldo-karla-monograma-video": {
     nombre:     "Ubaldo y Karla · sobre marfil con monograma U&K y lacre dorado, a medida (video)",
     oculto:     true,
