@@ -91,9 +91,21 @@
     return t.length <= 22 && parseFloat(getComputedStyle(el).fontSize) < 14;
   }
 
+  var cssPuesto = false;
+  function ponerCss() {
+    if (cssPuesto) return; cssPuesto = true;
+    var st = document.createElement('style'); st.id = 'inv-bilingue';
+    st.textContent = '[data-bi-en][data-bi-m="c"]::after{content:" / " attr(data-bi-en);opacity:.82}' +
+      '[data-bi-en][data-bi-m="l"]::after{content:attr(data-bi-en);display:block;font-size:.82em;font-style:italic;opacity:.85;margin-top:.35em;line-height:1.35;letter-spacing:normal;text-transform:none}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function sinAfter(el) {
+    try { var c = getComputedStyle(el, '::after').content; return !c || c === 'none' || c === 'normal'; } catch (e) { return false; }
+  }
   function aplicar() {
     var activo = on();
     if (!activo) {
+      [].forEach.call(document.querySelectorAll('[data-bi-en]'), function (e) { e.removeAttribute('data-bi-en'); e.removeAttribute('data-bi-m'); });
       [].forEach.call(document.querySelectorAll('.bi-en'), function (s) { s.remove(); });
       [].forEach.call(document.querySelectorAll('[data-bi-orig]'), function (e) {
         var n = [].filter.call(e.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0];
@@ -101,6 +113,7 @@
       });
       return;
     }
+    ponerCss();
     var m = leerMapa(), claves = null;
     function buscar(t) {
       var en = m[clave(t)]; if (en) return en;
@@ -129,7 +142,17 @@
         }
       }
       var ya = el.querySelector(':scope > .bi-en');
-      if (!en) { if (ya) ya.remove(); return; }
+      /* ★ 4/12 (Jazmín, erendira-y-matthew: «algunas traducciones aparecen y desaparecen»): otros módulos
+         reescriben el texto de títulos y frases cada medio segundo y se llevaban el <span>. Si el elemento
+         no tiene ::after propio, la traducción se dibuja con ::after desde un atributo: el texto no se toca. */
+      if (!en) { if (ya) ya.remove(); if (el.hasAttribute('data-bi-en')) { el.removeAttribute('data-bi-en'); el.removeAttribute('data-bi-m'); } return; }
+      if (el.getAttribute('data-bi-m') || (!ya && sinAfter(el))) {
+        if (ya) ya.remove();
+        var mo = corto(el, t) ? 'c' : 'l';
+        if (el.getAttribute('data-bi-en') !== en) el.setAttribute('data-bi-en', en);
+        if (el.getAttribute('data-bi-m') !== mo) el.setAttribute('data-bi-m', mo);
+        return;
+      }
       if (ya && ya.getAttribute('data-t') === en) return;
       if (ya) ya.remove();
       var s = document.createElement('span');
