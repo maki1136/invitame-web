@@ -2225,6 +2225,7 @@ window.SOBRES_INVITAME = {
   "acuarela-celeste-lacre-video": {
     nombre:     "Acuarela celeste · sobre blanco con lacre dorado y rosa, a medida (video)",
     oculto:     true,
+    para:       "chris-adreily",
     video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6/w_1080,h_1920,c_fill,q_auto:good,vc_h264,ac_none/invitame/sobres/gen22v/celeste-ed-1080.mp4",
     poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6/w_1080,h_1920,c_fill,q_auto:best,f_jpg/invitame/sobres/gen22v/celeste-ed-1080.jpg",
     color:      "#BEC6CA",
