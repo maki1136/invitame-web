@@ -918,7 +918,7 @@
     '/efectos/regalos-contacto.js',     /* 24/11: botones de WhatsApp y mail en la mesa de regalos (opt-in) */
     '/efectos/desplegables-completos.js',  /* 24/11: hoteles/inspiración se abren enteros (no más tope de 560 px) */
     '/efectos/pase-al-final.js',        /* 24/11: el pase al final de la invitación (fx.estiloSec.pase.alFinal, opt-in) — any-luismi */
-    '/efectos/velo-coleccion.js', '/efectos/musica-rescate.js',       /* 30/11: si la música no arrancó al abrir, el primer toque la arranca; la bocina dice la verdad — magnolia */
+    '/efectos/velo-coleccion.js', '/efectos/musica-rescate.js', '/efectos/video-pausa-musica.js', /* 4/12: el video de la sección pausa la música y al terminar vuelve — hefzi- */       /* 30/11: si la música no arrancó al abrir, el primer toque la arranca; la bocina dice la verdad — magnolia */
     '/efectos/pase-desc.js',            /* 30/11: «2 adultos 1 niño» (Descripción personas) debajo del número del pase */
     '/efectos/textos-tipografia.js',    /* 30/11: «Tipografía de los textos largos» y la secundaria en las secciones nuevas — natalin-y-ivan */
     '/efectos/encuadre-movil.js',       /* 30/11: la barrita del encuadre mueve la portada aunque la foto no sobre; perilla para la foto del final — Abraham & Astrid */

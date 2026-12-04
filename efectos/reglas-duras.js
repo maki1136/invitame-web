@@ -324,7 +324,8 @@
         if (f && /youtube(-nocookie)?\.com\/embed\/|player\.vimeo\.com\//.test(u) && !/[?&]autoplay=1/.test(u)) {
           var al = f.getAttribute('allow') || '';
           if (al.indexOf('autoplay') < 0) f.setAttribute('allow', (al ? al + '; ' : '') + 'autoplay; encrypted-media; fullscreen');
-          f.setAttribute('src', u + (u.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1&playsinline=1');
+          /* 4/12: enablejsapi=1 en el mismo cambio, así efectos/video-pausa-musica.js sabe cuándo termina sin recargarlo otra vez */
+          f.setAttribute('src', u + (u.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1&playsinline=1' + (/youtube/.test(u) && !/enablejsapi=1/.test(u) ? '&enablejsapi=1' : ''));
         }
         var v = caja.querySelector('video');
         if (v && v.play) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
