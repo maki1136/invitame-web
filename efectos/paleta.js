@@ -122,7 +122,14 @@
     /* 12/11/2026 · Encaje y nácar (reel @thedigitalyes): lila perlado y plata. */
     { id:'lila-plata', nombre:'Lila perlado y plata', metal:'plata',
       verde:'#6d6175', verde2:'#564b5e', sage:'#9a8da3', sageCl:'#e3dbe8', oro:'#a9a7b0',
-      lino:'#f3eff5', lino2:'#faf8fb', cream:'#e9e2ed', muted:'#6f6676', seal:'#8d8796' }
+      lino:'#f3eff5', lino2:'#faf8fb', cream:'#e9e2ed', muted:'#6f6676', seal:'#8d8796' },
+    /* 6/12/2026 · Color del año Pantone 2027, «Aqua Splash» 14-4812 (#85CED1), pedido de
+       marketing (muestra marina-y-leonardo). El acento claro ES el Pantone. Medido contra
+       el papel #f5efe6: principal 10,5:1 · acento medio 4,8:1 · texto chico 6,3:1.
+       ⚠️ Sobre el aqua, letra siempre oscura (blanco no pasa). */
+    { id:'aqua-arena', nombre:'Aqua Splash (Pantone 2027) y arena', metal:'oro',
+      verde:'#1f3b40', verde2:'#14292d', sage:'#2a7477', sageCl:'#85ced1', oro:'#b89e6a',
+      lino:'#f5efe6', lino2:'#fbf8f3', cream:'#dfcbb2', muted:'#4a5a5c', seal:'#2f6e72' }
   ];
 
   /* el panel arma las tarjetas leyendo de acá */

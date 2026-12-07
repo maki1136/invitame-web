@@ -1155,6 +1155,19 @@
       paleta:  ["#fff4f2", "#f6c9d3", "#e58fa8", "#b0466c"],
       tipos:   ["xv"]
     },
+    /* 6/12/2026 · Color del año Pantone 2027 «Aqua Splash» (pedido de marketing para el
+       reel «Nuestras invitaciones tienen vida»): velo aqua flotando y luciérnagas aqua que
+       se mueven detrás de toda la invitación; sobre arena con lacre aqua. */
+    'web-aqua-splash': {
+      nombre:  "Aqua Splash · color del año",
+      bajada:  "El color Pantone 2027: un velo aqua y luciérnagas que se mueven detrás de toda la invitación.",
+      muestra: 'marina-y-leonardo',
+      foto:    '/formulario/disenos/marina-y-leonardo.webp',
+      color:   '#85ced1',
+      color2:  '#1f3b40',
+      paleta:  ["#f5efe6", "#dfcbb2", "#85ced1", "#2a7477"],
+      tipos:   ["boda"]
+    },
   };
 
   /* ★★ 19/10/2026 — UNA FILA POR TIPO DE EVENTO  ★★

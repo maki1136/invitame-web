@@ -3181,6 +3181,20 @@ window.SOBRES_INVITAME = {
     luz:        4.9,
     luzColor:   "#FFFBF0",
     luzFundido: 0.5
+  },
+
+  /* 6/12/2026 · Color del año Pantone 2027 «Aqua Splash» (muestra marina-y-leonardo).
+     Papel arena con relieve floral, lacre aqua con una rosa (genérico, sin iniciales).
+     Medido: la solapa sale a los 2,8 s, suben luciérnagas aqua de 3,4 a 5,2 s y la luz
+     llega al máximo a los 6,8 s (#FBF7F0). Color = esquina del primer cuadro. */
+  "aqua-splash-lacre-rosa": {
+    nombre:     "Aqua Splash (Pantone 2027) · papel arena, lacre aqua, salen luciérnagas y luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_7.3,w_1080,q_auto:good,vc_h264,ac_none/invitame/sobres/gen22v/aqua-splash-lacre-rosa-1.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_1080,q_auto:best,f_jpg/invitame/sobres/gen22v/aqua-splash-lacre-rosa-1.jpg",
+    color:      "#C9B79F",
+    luz:        5.0,
+    luzColor:   "#FBF7F0",
+    luzFundido: 0.8
   }
 
 };
