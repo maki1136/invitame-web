@@ -96,6 +96,7 @@
     html.classList.add('inv-papeleria');
     if (p.color) html.style.setProperty('--pap-papel', p.color);
     var lacre = sello();
+    var derechas = on(p.derechas);   /* 8/12: «Tarjetas derechas (sin inclinación)» */
     var secs = [].slice.call(document.querySelectorAll('.frame>section.sec,.frame>section.pase'));
     secs.forEach(function (s) {
       if (s.classList.contains('fraseSec') || s.classList.contains('portada')) return;
@@ -107,11 +108,14 @@
         if ((forma0 === 'blonda' || forma0 === 'ovalo') && s.offsetHeight < 520) forma0 = 'esquinas';
         s.dataset.pap = forma0;
         s.style.setProperty('--pap-giro', GIRO[i] + 'deg');
+        s.dataset.papGiro = GIRO[i];
         var h = document.createElement('div'); h.className = 'pap-hoja';
         var f = document.createElement('div'); f.className = 'pap-forma';
         h.appendChild(f);
         s.insertBefore(h, s.firstChild);
       }
+      var giro = (derechas ? 0 : (s.dataset.papGiro || 0)) + 'deg';
+      if (s.style.getPropertyValue('--pap-giro') !== giro) s.style.setProperty('--pap-giro', giro);
       /* algunas secciones traen su fondo en el style (estilo de la sección): la
          tarjeta ya es el fondo, así que el de la sección queda transparente */
       if (s.style.getPropertyValue('background-color') !== 'transparent') {

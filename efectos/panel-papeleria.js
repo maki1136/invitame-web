@@ -17,6 +17,9 @@
       return [
         S.interruptor(caja, 'Usar el diseño de tarjetas de papelería',
           function () { return S.on(p().on); }, function (v) { p().on = v; }),
+        /* 8/12 (Jazmín, carolina-y-gustavo-2: «¿se podrá modificar para que quede centrado?») */
+        S.interruptor(caja, 'Tarjetas derechas (sin inclinación)',
+          function () { return S.on(p().derechas); }, function (v) { p().derechas = v; }),
         S.interruptor(caja, 'Lacre arriba de algunas tarjetas (usa el medallón del itinerario)',
           function () { return S.on(p().sello); }, function (v) { p().sello = v; }),
         S.texto(caja, 'Color del papel de las tarjetas (vacío = marfil)', '#FAF8F3',
