@@ -3127,6 +3127,19 @@ window.SOBRES_INVITAME = {
     luzFundido: 0.8
   },
 
+  /* 8/12 (Jazmín, cinthya-y-daniel: «ese mismo sí, pero blanco y negro: mármol blanco y sello negro»):
+     la foto de «marmol-gris-lacre» recoloreada en Flow (Nano Banana 2.1) y animada con Veo 3.1 Fast.
+     Recorte arriba para que no se vean las esquinas negras que deja el video al subir la solapa. */
+  "marmol-blanco-lacre-negro": {
+    nombre:     "Mármol blanco · lacre negro con rosa, la solapa sube y sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_5.7/c_crop,w_670,h_1190,x_25,y_90/w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/marmol-blanco-negro-2.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6/c_crop,w_670,h_1190,x_25,y_90/w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/marmol-blanco-negro-2.jpg",
+    color:      "#E2E2E2",
+    luz:        3.4,
+    luzColor:   "#FFFFFF",
+    luzFundido: 0.8
+  },
+
   /* 30/11/2026 (Jazmín: «unos clientes quieren un sobre así»): azul marino con
      cascada de estrellas plateadas y lacre plateado con rama de olivo. Foto con
      Higgsfield (qwen edit sobre la referencia) y video Kling 3.0 (8 s): la solapa
