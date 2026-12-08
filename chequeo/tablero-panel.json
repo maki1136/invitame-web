@@ -1,8 +1,8 @@
 {
- "cuando": "2026-12-08T04:52:52.457Z",
+ "cuando": "2026-12-08T17:14:49.445Z",
  "slug": "camila-y-tomas",
- "total": 957,
- "verde": 941,
+ "total": 958,
+ "verde": 942,
  "amarillo": 1,
  "rojo": 15,
  "gris": 0,
@@ -1640,6 +1640,17 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.papeleria.on",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "papeleria-selector",
+   "control": "Tarjetas derechas (sin inclinación)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.papeleria.derechas",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7044,9 +7055,8 @@
    "guarda": true,
    "dato": "c_habilitar-aviso-por-mail",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7067,8 +7077,9 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
