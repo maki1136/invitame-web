@@ -1,11 +1,11 @@
 {
- "cuando": "2026-12-08T21:47:35.920Z",
+ "cuando": "2026-12-09T02:02:59.300Z",
  "slug": "camila-y-tomas",
- "total": 968,
- "verde": 946,
- "amarillo": 1,
- "rojo": 14,
- "gris": 7,
+ "total": 963,
+ "verde": 948,
+ "amarillo": 0,
+ "rojo": 15,
+ "gris": 0,
  "items": [
   {
    "tab": "PRINCIPAL",
@@ -184,16 +184,19 @@
    "dato": "",
    "llega": false,
    "seVe": false,
-   "estado": "gris",
-   "nota": "no se pudo probar: page.waitForFunction: Timeout 90000ms exceeded."
+   "estado": "rojo",
+   "nota": "lo toco y no se guarda nada"
   },
   {
    "tab": "PRINCIPAL",
    "bloque": "fondo-selector",
    "control": "Qué reemplaza el papel",
    "tipo": "lista",
-   "estado": "gris",
-   "nota": "no está"
+   "guarda": true,
+   "dato": "fx.costados",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "PRINCIPAL",
@@ -568,7 +571,7 @@
    "guarda": true,
    "dato": "fx.portadaSinFoto.muestra",
    "llega": false,
-   "seVe": true,
+   "seVe": false,
    "estado": "rojo",
    "nota": "se guarda pero no le llega a la miniatura"
   },
@@ -1896,17 +1899,6 @@
   },
   {
    "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2121,6 +2113,17 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7107,9 +7110,8 @@
    "guarda": true,
    "dato": "c_ocultar-formulario",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -9489,52 +9491,6 @@
   {
    "tab": "EFECTOS",
    "bloque": "stdg-selector",
-   "control": "Diseño",
-   "tipo": "lista",
-   "guarda": true,
-   "dato": "fx.stdg.fuentes",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "EFECTOS",
-   "bloque": "stdg-selector",
-   "control": "Diseño",
-   "tipo": "range",
-   "guarda": true,
-   "dato": "fx.stdg.luz",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "EFECTOS",
-   "bloque": "stdg-selector",
-   "control": "Diseño",
-   "tipo": "range",
-   "estado": "gris",
-   "nota": "no está"
-  },
-  {
-   "tab": "EFECTOS",
-   "bloque": "stdg-selector",
-   "control": "Diseño",
-   "tipo": "range",
-   "estado": "gris",
-   "nota": "no está"
-  },
-  {
-   "tab": "EFECTOS",
-   "bloque": "stdg-selector",
-   "control": "Diseño",
-   "tipo": "range",
-   "estado": "gris",
-   "nota": "no está"
-  },
-  {
-   "tab": "EFECTOS",
-   "bloque": "stdg-selector",
    "control": "Letra principal",
    "tipo": "color",
    "guarda": true,
@@ -9581,8 +9537,11 @@
    "bloque": "stdg-selector",
    "control": "Diseño",
    "tipo": "range",
-   "estado": "gris",
-   "nota": "no está"
+   "guarda": true,
+   "dato": "fx.stdg.luz",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "EFECTOS",
@@ -9601,7 +9560,7 @@
    "control": "Diseño",
    "tipo": "lista",
    "guarda": true,
-   "dato": "fx.stdg.fuentes.txt",
+   "dato": "fx.stdg.fuentes.nom",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -9611,8 +9570,11 @@
    "bloque": "stdg-selector",
    "control": "Diseño",
    "tipo": "lista",
-   "estado": "gris",
-   "nota": "no está"
+   "guarda": true,
+   "dato": "fx.stdg.fuentes.txt",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "EFECTOS",
