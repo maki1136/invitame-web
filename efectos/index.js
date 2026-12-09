@@ -775,6 +775,7 @@
     '/efectos/etiquetas-banco.js', /* 10/11: CLABE / Titular / Banco con palabras propias */
     '/efectos/banco-segunda.js', '/efectos/panel-banco-segunda.js', /* 8/12: segunda cuenta para transferencias (fx.banco2) — cinthya-y-daniel */
     '/efectos/trivia-aparte.js', '/efectos/panel-trivia-aparte.js', /* 8/12: la trivia sólo con link aparte (&trivia=1) — karla-estefani */
+    '/efectos/portada-brillo.js', /* 9/12: brillo y contraste de la foto/video de portada (fx.portadaFoto.brilloFoto) — sofi */
     '/efectos/video-mas-formatos.js',
     '/efectos/panel-video-subir.js',   /* 9/11: subir el video de «Nuestro video» en vez de un link de Drive */  /* 6/11: «Nuestro video» acepta Instagram, TikTok, Drive, Facebook y todo YouTube */
     '/efectos/sector-elegido.js',      /* 29/10: el fondo/color de sección elegido en el panel le gana a la colección */

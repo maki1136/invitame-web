@@ -3140,6 +3140,20 @@ window.SOBRES_INVITAME = {
     luzFundido: 0.8
   },
 
+  /* 9/12 (Jazmín: «agregar ese sobre en la plataforma»): violeta con estrellas doradas, moño de
+     satén champán y faroles de papel flotando en el cielo de noche. El lacre lleva una ESTRELLA
+     genérica (no el sol de la película de la referencia). Foto Nano Banana 2.1 + video Veo 3.1 Lite:
+     el moño se desata, la solapa sube con el lacre y sale luz. */
+  "linternas-violeta": {
+    nombre:     "Faroles en el cielo violeta · el moño se desata, la solapa sube y sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_7.6,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/linternas-violeta-3.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/linternas-violeta-3.jpg",
+    color:      "#5E3661",
+    luz:        5.3,
+    luzColor:   "#FFF6E6",
+    luzFundido: 0.6
+  },
+
   /* 30/11/2026 (Jazmín: «unos clientes quieren un sobre así»): azul marino con
      cascada de estrellas plateadas y lacre plateado con rama de olivo. Foto con
      Higgsfield (qwen edit sobre la referencia) y video Kling 3.0 (8 s): la solapa
