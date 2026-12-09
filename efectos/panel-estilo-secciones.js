@@ -276,6 +276,9 @@
           ['casilla', 'Foto de portada QUIETA, sin zoom (que no se agrande: lo que encuadrás es lo que se ve)', 'sinZoom'],
           ['casilla', 'Foto de portada ENTERA, sin recortar (para fotos horizontales; el resto se rellena con la misma foto desenfocada)', 'entera'],
           ['rango', 'Velo oscuro sobre la foto (0 = la foto con su color normal)', 'velo', 0, 100, '%'],
+          /* ★ 9/12 (Jazmín, sofi: «las bolas de la portada más plateadas para que resalten»). Lo aplica /efectos/portada-brillo.js */
+          ['rango', 'Brillo de la foto o video de portada (100 = como viene)', 'brilloFoto', 40, 220, '%'],
+          ['rango', 'Contraste de la foto o video de portada (100 = como viene)', 'contrasteFoto', 50, 200, '%'],
           /* ★ 18/11 (Jazmín, indira-y-rogelio: «baja demasiado o sube demasiado… para que
              podamos seleccionar el lugar exacto de acuerdo al fondo»). Lo aplica /efectos/ajuste-altura.js */
           ['rango', 'Subir o bajar los nombres, al lugar exacto (− sube · + baja · 0 = donde los deja Arriba/Centrado/Abajo)', 'alturaNombres', -350, 700, 'px'],
