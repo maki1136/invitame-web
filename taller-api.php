@@ -91,8 +91,23 @@ function deFirestore($v) {
 function docDe($arr) { $c = array(); foreach ($arr as $k => $v) $c[$k] = aFirestore($v); return array('fields' => (object)$c); }
 function codigo($largo) { $abc = 'abcdefghijkmnpqrstuvwxyz23456789'; $s = ''; for ($i = 0; $i < $largo; $i++) $s .= $abc[random_int(0, strlen($abc) - 1)]; return $s; }
 
-/* ---------- 1. ¿quién es? (token de Firebase verificado por Google) ---------- */
+/* ---------- 1a. ¿es Claude, la tarea programada que revisa el Taller? (10/12/2026) ----------
+   Maki: «vos entrás cada X momento, agarrás el pedido, lo arreglás y le devolvés el arreglo
+   hecho» y «lo guardás vos, con copia antes». La tarea programada entra con una clave propia
+   (en el repo sólo está su huella sha256, no la clave). Puede: leer los pedidos, leer la
+   invitación del pedido y guardar en ella SÓLO si el pedido está abierto y es de esa
+   invitación, siempre con copia antes (ver accion guardar_evento). */
+$ROBOT_HUELLA = 'a35aedd5c5d4ecb93ea6f9ea9a543218c5fb75c6c660c76173dc2484a83cdff0';
+$rk = (string)($_SERVER['HTTP_X_TALLER_ROBOT'] ?? '');
+$YO = null;
+if ($rk !== '') {
+  if (!hash_equals($ROBOT_HUELLA, hash('sha256', $rk))) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  $YO = array('mail' => 'robot', 'rol' => 'robot', 'nombre' => 'Claude');
+}
+
+/* ---------- 1b. ¿quién es? (token de Firebase verificado por Google) ---------- */
 $tok = '';
+if (!$YO) {
 $hdr = $_SERVER['HTTP_AUTHORIZATION'] ?? ($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
 if (preg_match('/Bearer\s+(\S+)/', $hdr, $m)) $tok = $m[1];
 if ($tok === '' && isset($in['token'])) $tok = (string)$in['token'];
@@ -103,6 +118,7 @@ $mail = strtolower((string)($lk['users'][0]['email'] ?? ''));
 if ($cl != 200 || $mail === '') salir(array('ok' => false, 'error' => 'sesion-vencida'), 401);
 if (!isset($EQUIPO[$mail])) salir(array('ok' => false, 'error' => 'sin-permiso', 'mail' => $mail), 403);
 $YO = array('mail' => $mail, 'rol' => $EQUIPO[$mail]['rol'], 'nombre' => $EQUIPO[$mail]['nombre']);
+}
 
 /* ---------- 2. el usuario del sistema (para leer/escribir Firestore) ---------- */
 $PANEL_USER = ''; $PANEL_PASS = '';
@@ -119,32 +135,36 @@ if ($PANEL_USER !== '' && $PANEL_PASS !== '') {
 }
 
 /* ---------- 3. dónde se guarda: Firestore, y si no deja, archivos privados ---------- */
-function carpeta() {
+function carpeta($sub = '') {
   $base = isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT'] !== '' ? dirname($_SERVER['DOCUMENT_ROOT']) : dirname(__DIR__);
-  $d = $base . '/invitame-taller';
+  $d = $base . '/invitame-taller' . ($sub !== '' ? '/' . $sub : '');
   if (!is_dir($d)) @mkdir($d, 0700, true);
   return $d;
 }
 $MODO = '';
-function guardar($id, $doc) {
+function guardar($id, $doc, $col = null) {
   global $FS, $COL, $auth, $MODO;
-  if ($auth && $MODO !== 'archivo') {
-    list($r, $c) = pedir($FS . $COL . '/' . rawurlencode($id), 'PATCH', json_encode(docDe($doc)), $auth);
-    if ($c >= 200 && $c < 300) { $MODO = 'firestore'; return true; }
+  $copia = $col !== null;
+  if ($col === null) $col = $COL;
+  if ($auth && ($MODO !== 'archivo' || $copia)) {
+    list($r, $c) = pedir($FS . $col . '/' . rawurlencode($id), 'PATCH', json_encode(docDe($doc)), $auth);
+    if ($c >= 200 && $c < 300) { if (!$copia) $MODO = 'firestore'; return true; }
     if ($c != 403 && $c != 401) return false;
   }
-  $MODO = 'archivo';
-  $f = carpeta() . '/' . preg_replace('/[^a-z0-9-]/', '', $id) . '.json';
+  if (!$copia) $MODO = 'archivo';
+  $f = carpeta($copia ? 'copias' : '') . '/' . preg_replace('/[^a-z0-9-]/', '', $id) . '.json';
   return @file_put_contents($f, json_encode($doc, JSON_UNESCAPED_UNICODE), LOCK_EX) !== false;
 }
-function leer($id) {
+function leer($id, $col = null) {
   global $FS, $COL, $auth;
+  $copia = $col !== null;
+  if ($col === null) $col = $COL;
   $id = preg_replace('/[^a-z0-9-]/', '', $id);
   if ($auth) {
-    list($r, $c) = pedir($FS . $COL . '/' . rawurlencode($id), 'GET', null, $auth);
+    list($r, $c) = pedir($FS . $col . '/' . rawurlencode($id), 'GET', null, $auth);
     if ($c == 200) { $j = json_decode($r, true); $o = array(); foreach (($j['fields'] ?? array()) as $k => $v) $o[$k] = deFirestore($v); return $o; }
   }
-  $f = carpeta() . '/' . $id . '.json';
+  $f = carpeta($copia ? 'copias' : '') . '/' . $id . '.json';
   if (is_readable($f)) return json_decode((string)file_get_contents($f), true);
   return null;
 }
@@ -284,6 +304,131 @@ if ($accion === 'actualizar') {
   $doc['actualizado'] = gmdate('Y-m-d\TH:i:s\Z');
   if (!guardar($id, $doc)) salir(array('ok' => false, 'error' => 'no-se-guardo'), 500);
   salir(array('ok' => true, 'pedido' => $doc, 'guardado' => $MODO));
+}
+
+/* ---------- la invitación: leerla entera, guardar con copia, deshacer (10/12/2026) ---------- */
+function rutaOk($p) { return is_string($p) && preg_match('/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+){0,6}$/', $p); }
+function valorEn($fields, $ruta) {
+  $segs = explode('.', $ruta); $cur = $fields;
+  foreach ($segs as $i => $s) {
+    if (!is_array($cur) || !array_key_exists($s, $cur)) return null;
+    if ($i === count($segs) - 1) return $cur[$s];
+    $cur = $cur[$s]['mapValue']['fields'] ?? null;
+  }
+  return null;
+}
+function anidar(&$fields, $ruta, $valor) {
+  $segs = explode('.', $ruta); $ref = &$fields;
+  foreach ($segs as $i => $s) {
+    if ($i === count($segs) - 1) { $ref[$s] = $valor; return; }
+    if (!isset($ref[$s]['mapValue']['fields']) || !is_array($ref[$s]['mapValue']['fields'])) $ref[$s] = array('mapValue' => array('fields' => array()));
+    $ref = &$ref[$s]['mapValue']['fields'];
+  }
+}
+/* JSON con objetos (stdClass) → Firestore: así un {} queda mapa y un [] queda lista */
+function aFsObj($v) {
+  if ($v instanceof stdClass) { $c = array(); foreach (get_object_vars($v) as $k => $x) $c[$k] = aFsObj($x); return array('mapValue' => array('fields' => (object)$c)); }
+  if (is_array($v)) { $vals = array(); foreach ($v as $x) $vals[] = aFsObj($x); return array('arrayValue' => array('values' => $vals)); }
+  return aFirestore($v);
+}
+/* deja un valor tipado listo para json_encode: mapas y listas vacías como objetos, no [] */
+function fsNorm($v) {
+  if ($v instanceof stdClass || !is_array($v)) return $v;
+  if (array_key_exists('mapValue', $v)) {
+    $f = array(); $src = $v['mapValue'] instanceof stdClass ? (array)$v['mapValue'] : (array)$v['mapValue'];
+    $flds = $src['fields'] ?? array(); if ($flds instanceof stdClass) $flds = get_object_vars($flds);
+    foreach ((array)$flds as $k => $x) $f[$k] = fsNorm($x);
+    return array('mapValue' => array('fields' => (object)$f));
+  }
+  if (array_key_exists('arrayValue', $v)) {
+    $src = (array)$v['arrayValue']; $vals = array();
+    foreach ((array)($src['values'] ?? array()) as $x) $vals[] = fsNorm($x);
+    return array('arrayValue' => $vals ? array('values' => $vals) : (object)array());
+  }
+  return $v;
+}
+function aObjetos(&$fields) { foreach ($fields as $k => $v) $fields[$k] = fsNorm($v); }
+function eventoCrudo($slug) {
+  global $FS, $auth;
+  list($r, $c) = pedir($FS . 'inv_eventos/' . rawurlencode($slug), 'GET', null, $auth);
+  if ($c != 200) return null;
+  $j = json_decode($r, true); return $j['fields'] ?? array();
+}
+function parchear($slug, $rutas, $fields) {
+  global $FS, $auth;
+  $q = array(); foreach ($rutas as $r) $q[] = 'updateMask.fieldPaths=' . rawurlencode($r);
+  aObjetos($fields);
+  list($r, $c) = pedir($FS . 'inv_eventos/' . rawurlencode($slug) . '?' . implode('&', $q), 'PATCH', json_encode(array('fields' => (object)$fields)), $auth);
+  return array($c >= 200 && $c < 300, $c, substr((string)$r, 0, 300));
+}
+
+if ($accion === 'evento_completo') {
+  if (!in_array($YO['rol'], array('robot', 'duena'), true)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  $slug = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($in['slug'] ?? '')));
+  $f = $slug !== '' ? eventoCrudo($slug) : null;
+  if ($f === null) salir(array('ok' => false, 'error' => 'no-existe'), 404);
+  $o = array(); foreach ($f as $k => $v) $o[$k] = deFirestore($v);
+  salir(array('ok' => true, 'slug' => $slug, 'evento' => $o));
+}
+
+if ($accion === 'guardar_evento') {
+  if ($YO['rol'] !== 'robot') salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  $inObj = json_decode(file_get_contents('php://input'), false);
+  $id = preg_replace('/[^a-z0-9-]/', '', (string)($in['id'] ?? ''));
+  $ped = $id !== '' ? leer($id) : null;
+  if (!$ped) salir(array('ok' => false, 'error' => 'no-existe-el-pedido'), 404);
+  if (in_array($ped['estado'] ?? '', array('terminado', 'entregado', 'cancelado'), true)) salir(array('ok' => false, 'error' => 'pedido-cerrado'), 409);
+  $slug = (string)($ped['slug'] ?? '');
+  if ($slug === '' || $slug !== (string)($in['slug'] ?? '')) salir(array('ok' => false, 'error' => 'slug-no-coincide-con-el-pedido'), 409);
+  $cambios = isset($inObj->cambios) && $inObj->cambios instanceof stdClass ? get_object_vars($inObj->cambios) : array();
+  if (!$cambios || count($cambios) > 40) salir(array('ok' => false, 'error' => 'cambios'), 400);
+  foreach (array_keys($cambios) as $r) if (!rutaOk($r) || preg_match('/^(slug|updatedAt|createdAt)$/', $r)) salir(array('ok' => false, 'error' => 'ruta-no-valida', 'ruta' => $r), 400);
+  $actual = eventoCrudo($slug);
+  /* «taller-prueba» es la invitación de prueba del Taller: si no existe, se crea (sólo esa) */
+  if ($actual === null && $slug === 'taller-prueba') $actual = array();
+  if ($actual === null) salir(array('ok' => false, 'error' => 'no-existe-la-invitacion'), 404);
+  /* 1. la copia, ANTES de tocar nada */
+  $antes = array(); foreach (array_keys($cambios) as $r) $antes[$r] = valorEn($actual, $r);
+  $cid = $id . '-' . gmdate('His') . '-' . codigo(3);
+  $copia = array('id' => $cid, 'pedido' => $id, 'slug' => $slug, 'f' => gmdate('Y-m-d\TH:i:s\Z'), 'quien' => $YO['nombre'],
+    'antes' => json_encode($antes, JSON_UNESCAPED_UNICODE), 'despues' => json_encode($inObj->cambios, JSON_UNESCAPED_UNICODE), 'motivo' => limpio($in['motivo'] ?? '', 2000));
+  if (!guardar($cid, $copia, 'inv_taller_copias')) salir(array('ok' => false, 'error' => 'no-se-pudo-hacer-la-copia'), 500);
+  /* 2. el cambio */
+  $nuevo = array(); foreach ($cambios as $r => $v) anidar($nuevo, $r, aFsObj($v));
+  list($ok, $c, $det) = parchear($slug, array_keys($cambios), $nuevo);
+  if (!$ok) salir(array('ok' => false, 'error' => 'no-se-guardo-en-la-invitacion', 'http' => $c, 'detalle' => $det), 500);
+  /* 3. el pedido queda para aprobar, con la copia anotada */
+  if (!isset($ped['copias']) || !is_array($ped['copias'])) $ped['copias'] = array();
+  $ped['copias'][] = array('f' => $copia['f'], 'copia' => $cid, 'campos' => array_keys($cambios), 'motivo' => $copia['motivo'], 'deshecha' => false);
+  hist($ped, 'Guardó en la invitación (' . implode(', ', array_keys($cambios)) . '), con copia antes');
+  $est = (string)($in['estado'] ?? 'para-aprobar');
+  if (in_array($est, $ESTADOS, true)) $ped['estado'] = $est;
+  $ped['actualizado'] = gmdate('Y-m-d\TH:i:s\Z');
+  guardar($id, $ped);
+  salir(array('ok' => true, 'pedido' => $ped, 'copia' => $cid));
+}
+
+if ($accion === 'deshacer') {
+  $id = preg_replace('/[^a-z0-9-]/', '', (string)($in['id'] ?? ''));
+  $ped = $id !== '' ? leer($id) : null;
+  if (!$ped) salir(array('ok' => false, 'error' => 'no-existe'), 404);
+  if ($YO['rol'] === 'aylen' && ($ped['tipo'] ?? '') !== 'personalizado') salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  $cs = (array)($ped['copias'] ?? array()); $i = count($cs) - 1;
+  while ($i >= 0 && !empty($cs[$i]['deshecha'])) $i--;
+  if ($i < 0) salir(array('ok' => false, 'error' => 'no-hay-nada-para-deshacer'), 409);
+  $copia = leer((string)$cs[$i]['copia'], 'inv_taller_copias');
+  if (!$copia) salir(array('ok' => false, 'error' => 'no-encuentro-la-copia'), 500);
+  $antes = json_decode((string)($copia['antes'] ?? ''), true);
+  if (!is_array($antes) || !$antes) salir(array('ok' => false, 'error' => 'copia-vacia'), 500);
+  $f = array(); foreach ($antes as $r => $raw) { if (!rutaOk($r)) continue; if ($raw !== null) anidar($f, $r, $raw); }
+  list($ok, $c, $det) = parchear((string)$copia['slug'], array_keys($antes), $f);
+  if (!$ok) salir(array('ok' => false, 'error' => 'no-se-pudo-deshacer', 'http' => $c, 'detalle' => $det), 500);
+  $ped['copias'][$i]['deshecha'] = true;
+  hist($ped, 'Deshizo el cambio en la invitación (' . implode(', ', array_keys($antes)) . ')');
+  $ped['estado'] = 'en-proceso';
+  $ped['actualizado'] = gmdate('Y-m-d\TH:i:s\Z');
+  guardar($id, $ped);
+  salir(array('ok' => true, 'pedido' => $ped));
 }
 
 salir(array('ok' => false, 'error' => 'accion'), 400);
