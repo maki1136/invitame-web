@@ -73,3 +73,9 @@ Corre en la Mac mini (prendida 24/7) y toma SOLO pedidos con `flow: "pendiente"`
 3. Elegir el sobre en la invitación del pedido con `guardar_evento` si el pedido lo pide.
 4. `actualizar` con `flow: "listo"`, `estado: "para-aprobar"` y una nota para Jazmín (de tú, español de México) con
    el nombre del sobre en el panel y el link.
+
+## Regla aprendida (10/12, Sofi)
+- **No reemplazar fotos ni videos de la invitación** (`cover`, `coverVideo`, `img_*`, fondos) para «aclarar» o «dar brillo»:
+  se usa el control que ya tiene el panel (ej. `fx.estiloSec.portadaFoto.brilloFoto` / `contrasteFoto`, en %/100).
+  Cambiar la URL de la portada hizo que Jazmín viera otro diseño y hubo que deshacerlo.
+- Si el panel no tiene el control, se arma la función (opt-in) en vez de tocar la URL.
