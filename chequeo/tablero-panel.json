@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-09T02:02:59.300Z",
+ "cuando": "2026-12-10T02:32:39.809Z",
  "slug": "camila-y-tomas",
  "total": 963,
- "verde": 948,
- "amarillo": 0,
+ "verde": 946,
+ "amarillo": 2,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -7088,8 +7088,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7121,8 +7122,9 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
