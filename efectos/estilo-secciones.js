@@ -72,6 +72,27 @@
   };
 
   function ev() { return window.INVEV || null; }
+  function videoDeFondo(sec, key, url) {
+    var v = sec.querySelector(':scope > video.est-vid-fondo');
+    if (!url) { if (v) { v.remove(); sec.classList.remove('est-con-vid'); } return; }
+    var src = url.replace('/video/upload/', '/video/upload/so_0,du_20,w_720,q_auto:good,vc_h264:main:3.1,ac_none/').replace(/\.(mov|webm|m4v)(\?.*)?$/i, '.mp4');
+    if (!/\.mp4(\?|$)/i.test(src)) src += '.mp4';
+    if (!v) {
+      v = document.createElement('video'); v.className = 'est-vid-fondo';
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.preload = 'metadata';
+      sec.insertBefore(v, sec.firstChild);
+      if (!document.getElementById('est-vid-fondo-css')) {
+        var st = document.createElement('style'); st.id = 'est-vid-fondo-css';
+        st.textContent = '.est-con-vid{position:relative;isolation:isolate}.est-con-vid>video.est-vid-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}';
+        document.head.appendChild(st);
+      }
+    }
+    sec.classList.add('est-con-vid');
+    if (v.getAttribute('data-src') !== src) { v.setAttribute('data-src', src); v.src = src; v.poster = src.replace(/\.mp4(\?.*)?$/i, '.jpg'); }
+    if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
   function colorOk(c) { c = String(c || '').trim(); return /^#[0-9a-f]{3,8}$/i.test(c) || /^rgba?\(/i.test(c) ? c : ''; }
   function poner(el, prop, v) {
     if (!el) return;
@@ -172,6 +193,12 @@
     var IMG_VIEJA = { padres: 'c_imagen-de-fondo-seccion-personas' };
     var eleg = (e.fx && e.fx.sectorElegido) || {}, iv = IMG_VIEJA[key];
     if (!pr.fondo && !pr.imagen && iv && (eleg[iv] || eleg['img_' + iv]) && /^https?:/.test(String(e['img_' + IMG_VIEJA[key]] || e[IMG_VIEJA[key]] || ''))) { bg = ''; img = ''; }
+    /* ★ 10/12 (Jazmín, Sofi): el fondo de la sección puede ser un VIDEO (se sube
+       desde «Imagen o video de fondo de la sección»). Va como capa <video> detrás
+       del contenido, en loop y sin sonido. Sólo si eligieron un video. */
+    var vidFondo = img && /res\.cloudinary\.com\/[^/]+\/video\/upload\//.test(img) ? img : '';
+    if (vidFondo) img = '';
+    videoDeFondo(sec, key, vidFondo);
     if (key !== 'footer') {
       poner(sec, 'background-color', bg);
       poner(sec, 'background-image', img ? 'url("' + img.replace(/"/g, '') + '")' : (bg ? 'none' : ''));
@@ -179,11 +206,11 @@
       poner(sec, 'background-position', img ? 'center' : '');
       var idc = 'est-sec-' + key, st = document.getElementById(idc);
       var marca = 'est-' + key; sec.setAttribute('data-est', marca);
-      var regla = (bg || img || es.sinDiseno) ? '[data-est="' + marca + '"]::before,[data-est="' + marca + '"]::after{background:none!important;background-image:none!important;opacity:0!important}' : '';
+      var regla = (bg || img || vidFondo || es.sinDiseno) ? '[data-est="' + marca + '"]::before,[data-est="' + marca + '"]::after{background:none!important;background-image:none!important;opacity:0!important}' : '';
       /* ★ 27/11 (Jazmín, dany: «los fondos predeterminados (itinerario, personas) no se modifican»): el fondo
          ANIMADO del diseño (cielo, nubes, estrellas: .ambiente) va como capa encima del color de la sección.
          Si eligen color, imagen o «sin el dibujo del diseño», esa capa se saca de esa sección. */
-      if (bg || img || es.sinDiseno) regla += '[data-est="' + marca + '"] > .ambiente,[data-est="' + marca + '"] > .amb-front{display:none!important}';
+      if (bg || img || vidFondo || es.sinDiseno) regla += '[data-est="' + marca + '"] > .ambiente,[data-est="' + marca + '"] > .amb-front{display:none!important}';
       /* ★ 19/11: «Sin el dibujo del diseño» — también las piezas decorativas que la colección cuelga adentro (las flores de la banda) y la textura del propio fondo */
       /* las colecciones pintan su dibujo con selectores largos y !important: acá se repite el atributo para ganarles */
       var F = 'html body [data-est="' + marca + '"][data-est="' + marca + '"][data-est="' + marca + '"]';
