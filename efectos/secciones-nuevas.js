@@ -544,20 +544,32 @@
       f.appendChild(s);
       syncs.push(function () { var v = es()[k] || ''; if (document.activeElement !== s && s.value !== v) s.value = v; });
     }
-    function imagen(t, k) {
+    /* ★ 10/12 (Jazmín, Sofi: «no me carga el video» para el fondo de Vestimenta,
+       Galería y Confirmación): el fondo de una sección acepta también un VIDEO
+       (tipo 'imagenVideo'). Lo pinta estilo-secciones.js como capa de video detrás
+       del contenido; sólo pasa si eligen un video (opt-in). */
+    function imagen(t, k, conVideo) {
       var f = fila(t);
       var im = document.createElement('img'); im.style.cssText = 'height:34px;max-width:60px;object-fit:cover;border-radius:4px;display:none';
-      var fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.style.display = 'none';
-      var b = boton('Subir imagen'), q = boton('Quitar');
+      var fi = document.createElement('input'); fi.type = 'file'; fi.accept = conVideo ? 'image/*,video/*' : 'image/*'; fi.style.display = 'none';
+      var etq = conVideo ? 'imagen o video' : 'imagen';
+      var b = boton('Subir ' + etq), q = boton('Quitar');
       b.onclick = function () { fi.click(); };
       q.onclick = function () { es()[k] = ''; refrescar(); sync(); };
       fi.onchange = function () {
         var x = fi.files && fi.files[0]; if (!x || !window.INV || !window.INV.uploadImage) return;
+        var esVid = conVideo && /^video\//.test(x.type || '');
+        if (esVid && x.size > 95 * 1024 * 1024) { b.textContent = 'El video pesa más de 95 MB: recortalo'; return; }
         b.textContent = 'Subiendo…'; b.disabled = true;
-        window.INV.uploadImage(x).then(function (u) { es()[k] = u; b.disabled = false; refrescar(); sync(); },
+        (esVid ? window.INV.uploadVideo(x) : window.INV.uploadImage(x)).then(function (u) { es()[k] = u; b.disabled = false; refrescar(); sync(); },
           function () { b.textContent = 'No se pudo subir'; b.disabled = false; });
       };
-      function sync() { var v = es()[k]; im.style.display = v ? '' : 'none'; if (v && im.src !== v) im.src = v; b.textContent = v ? 'Cambiar imagen' : 'Subir imagen'; q.style.display = v ? '' : 'none'; }
+      function sync() {
+        var v = es()[k], vid = /\/video\/upload\//.test(String(v || ''));
+        var muestra = vid ? String(v).replace('/video/upload/', '/video/upload/so_1,w_120/').replace(/\.(mp4|mov|webm|m4v)(\?.*)?$/i, '.jpg') : v;
+        im.style.display = v ? '' : 'none'; if (v && im.src !== muestra) im.src = muestra;
+        b.textContent = v ? 'Cambiar ' + etq : 'Subir ' + etq; q.style.display = v ? '' : 'none';
+      }
       f.appendChild(im); f.appendChild(b); f.appendChild(q); f.appendChild(fi);
       syncs.push(sync);
     }
@@ -614,7 +626,7 @@
       syncs.push(function () { var v = es()[k] || ''; if (document.activeElement !== a && a.value !== v) a.value = v; });
     }
     if (opts.campos) {
-      var TIPOS = { color: color, rango: rango, fuente: fuente, imagen: imagen, casilla: casilla, texto: textoCampo, opciones: opcionesCampo, area: areaCampo };
+      var TIPOS = { color: color, rango: rango, fuente: fuente, imagen: imagen, imagenVideo: function (t, k) { imagen(t, k, true); }, casilla: casilla, texto: textoCampo, opciones: opcionesCampo, area: areaCampo };
       opts.campos.forEach(function (c) { var fn = TIPOS[c[0]]; if (fn) fn.apply(null, c.slice(1)); });
       return function sync() { syncs.forEach(function (s) { try { s(); } catch (e) {} }); };
     }

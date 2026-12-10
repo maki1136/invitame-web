@@ -10,7 +10,7 @@
   if (window.__invPanelEstiloSec) return; window.__invPanelEstiloSec = 1;
   if (/^\/i\//.test(location.pathname)) return;
 
-  var BASE_FONDO = [['color', 'Color de fondo de la sección', 'fondo'], ['imagen', 'Imagen de fondo de la sección', 'imagen'],
+  var BASE_FONDO = [['color', 'Color de fondo de la sección', 'fondo'], ['imagenVideo', 'Imagen o video de fondo de la sección', 'imagen'],
     /* ★ 19/11 (Jazmín, ana-patricia-y-aldo: «en el fondo de familia y hospedaje se ven las imágenes predeterminadas de la muestra, no sé cómo sacarlas») */
     ['casilla', 'Sin el dibujo del diseño en el fondo (flores, texturas de la colección): queda liso', 'sinDiseno']];
   var BASE_TIT = [['fuente', 'Tipografía del título', 'fuente'], ['rango', 'Tamaño del título', 'tamTitulo', 16, 64, 'px'],
