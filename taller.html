@@ -58,6 +58,8 @@ nav.pestanas .n{display:inline-block;min-width:20px;margin-left:6px;font-size:12
 .texto{white-space:pre-wrap;background:#fff;border:1px solid var(--hilo);border-radius:10px;padding:12px;margin:10px 0;max-height:260px;overflow:auto}
 .falta{background:#FDECEC;border:1px solid #F1B9BE;border-radius:10px;padding:10px 12px;margin:10px 0;white-space:pre-wrap}
 .falta b{color:var(--rosaT)}
+.hecho{background:#E5F2EA;border:1px solid #BFDCCB;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.hecho b{color:var(--verde)}
 .adj{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .adj a img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--hilo)}
 .acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
@@ -214,6 +216,8 @@ function tarjeta(p){
   if(p.faltaInfo) h += '<div class="falta"><b>Falta:</b> '+esc(p.faltaInfo)+'</div>';
   h += '<div class="texto">'+esc(p.texto)+'</div>';
   if(p.adjuntos && p.adjuntos.length) h += '<div class="adj">'+p.adjuntos.map(function(u){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u.replace('/upload/','/upload/c_fill,w_168,h_168,q_auto,f_auto/'))+'" alt="adjunto" loading="lazy"></a>'; }).join('')+'</div>';
+  var cop = (p.copias||[]).filter(function(c){ return !c.deshecha; });
+  if(cop.length) h += '<div class="hecho"><b>Cambios guardados en la invitación</b> (con copia de cómo estaba):'+cop.map(function(c){ return '<div>'+esc(fecha(c.f))+(c.motivo?' · '+esc(c.motivo):'')+'</div>'; }).join('')+'</div>';
   if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+esc(n.texto)+'</div>'; }).join('')+'</div>';
   var puedeTipo = YO.rol !== 'aylen';
   h += '<div class="acciones">';
@@ -221,6 +225,7 @@ function tarjeta(p){
   if(puedeTipo) h += '<button class="btn sec chico" data-a="tipo">'+(p.tipo==='personalizado'?'Pasar a catálogo':'Pasar a Aylen')+'</button>';
   h += '<button class="btn sec chico" data-a="falta">'+(p.faltaInfo?'Editar lo que falta':'Falta información')+'</button>';
   h += '<button class="btn sec chico" data-a="nota">Agregar nota</button>';
+  if(cop.length) h += '<button class="btn sec chico" data-a="deshacer">Deshacer el último cambio</button>';
   h += '<button class="btn sec chico" data-a="urg">'+(p.urgente?'Quitar urgente':'Marcar urgente')+'</button>';
   h += '</div><div data-a="caja"></div>';
   if(p.historial && p.historial.length) h += '<details class="hist"><summary>Historial ('+p.historial.length+')</summary>'+p.historial.slice().reverse().map(function(x){ return '<div>'+esc(fecha(x.f))+' · <b>'+esc(x.quien)+'</b>: '+esc(x.que)+'</div>'; }).join('')+'</details>';
@@ -234,6 +239,12 @@ function enganchar(p){
   q('estado').onchange = function(){ guardar(p.id, {estado:this.value}); };
   if(q('tipo')) q('tipo').onclick = function(){ guardar(p.id, {tipo: p.tipo==='personalizado'?'catalogo':'personalizado'}); };
   q('urg').onclick = function(){ guardar(p.id, {urgente: !p.urgente}); };
+  if(q('deshacer')) q('deshacer').onclick = async function(){
+    if(!confirm('¿Volver la invitación a como estaba antes del último cambio?')) return;
+    this.disabled = true; aviso('Deshaciendo…');
+    try { var j = await llamar({accion:'deshacer', id:p.id}); PEDIDOS = PEDIDOS.map(function(x){ return x.id === p.id ? j.pedido : x; }); aviso('Listo: la invitación volvió a como estaba.'); pintar(); }
+    catch(e){ aviso('No se pudo deshacer ('+esc(e.message)+'). Avisale a Maki.', true); this.disabled = false; }
+  };
   q('nota').onclick = function(){
     caja.innerHTML = '<label>Nota</label><textarea style="min-height:80px"></textarea><div class="acciones"><button class="btn chico">Guardar nota</button><button class="btn sec chico">Cancelar</button></div>';
     var t = caja.querySelector('textarea'), b = caja.querySelectorAll('button'); t.focus();
