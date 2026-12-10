@@ -3237,6 +3237,22 @@ window.SOBRES_INVITAME = {
     luz:        4.0,
     luzColor:   "#FFFBF2",
     luzFundido: 0.8
+  },
+
+  /* 10/12/2026 (Jazmín pidió «sobres de Harry Potter»): NO se copia nada de Harry
+     Potter (escudo, nombre del colegio y lacre son marcas de Warner Bros). Es un
+     sobre PROPIO de colegio de magia: pergamino envejecido, lacre carmesí con un
+     libro abierto y una estrella, polvo dorado. Foto Nano Banana 2.1 sin referencia,
+     video Veo 3.1 Lite. Medido: la solapa sale a los 4,2 s, sale un remolino de
+     chispas doradas y el destello propio arranca a los 6,1 s → luz 5,5. */
+  "carta-magica-pergamino": {
+    nombre:     "Carta mágica · pergamino antiguo, lacre carmesí con libro y estrella, salen chispas doradas (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_7.9,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/carta-magica-2.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/carta-magica-2.jpg",
+    color:      "#653B19",
+    luz:        5.5,
+    luzColor:   "#FFF6E6",
+    luzFundido: 0.6
   }
 
 };
