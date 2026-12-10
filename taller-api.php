@@ -283,6 +283,14 @@ if ($accion === 'actualizar') {
     if ($fi !== (string)($doc['faltaInfo'] ?? '')) { $doc['faltaInfo'] = $fi; $cambios[] = $fi === '' ? 'Se completó la información que faltaba' : 'Falta información: ' . mb_substr($fi, 0, 120); }
     if ($fi !== '' && !isset($in['estado'])) $doc['estado'] = 'falta-info';
   }
+  /* 10/12: lo que necesita Flow (sobre, fondo o foto con IA) lo hace la tarea de la Mac mini */
+  if (isset($in['flow'])) {
+    $fl = (string)$in['flow'];
+    if (in_array($fl, array('', 'pendiente', 'haciendo', 'listo'), true) && $fl !== (string)($doc['flow'] ?? '')) {
+      $doc['flow'] = $fl;
+      $cambios[] = $fl === 'pendiente' ? 'Necesita Flow (sobre, fondo o foto con IA): lo toma la Mac mini' : ($fl === 'haciendo' ? 'La Mac mini lo está haciendo con Flow' : ($fl === 'listo' ? 'Lo de Flow quedó listo' : 'Sin Flow'));
+    }
+  }
   if (isset($in['urgente'])) { $u = !empty($in['urgente']); if ($u !== !empty($doc['urgente'])) { $doc['urgente'] = $u; $cambios[] = $u ? 'Marcado urgente' : 'Ya no es urgente'; } }
   if (isset($in['slug']) && $YO['rol'] !== 'aylen') {
     $s = preg_replace('/[^a-z0-9-]/', '', strtolower(limpio($in['slug'], 80)));

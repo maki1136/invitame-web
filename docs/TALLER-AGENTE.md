@@ -39,9 +39,11 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
      `gh api -X POST repos/maki1136/invitame-web/actions/workflows/publicar.yml/dispatches -f ref=main -f 'inputs[motivo]=...' -f 'inputs[urgencia]=no'`
      **sólo de lunes a viernes antes de las 20 h de Argentina** (fin de semana = fiestas). Fuera de ese horario, dejar el pedido
      `en-proceso` con la nota «Queda listo, se publica el lunes». Después usar la función en la invitación con `guardar_evento`.
-   - **Necesita algo que no se hace desde acá** (sobre o fondo nuevo con IA en Flow, diseño desde cero, fotos que la clienta
-     todavía no mandó): `actualizar` con `estado: "en-proceso"` y una nota: «Esto lo hace Maki con Claude en la sesión: …».
-     Si es diseño a medida y está en catálogo: `tipo: "personalizado"` (pasa a Aylen).
+   - **Necesita un sobre, fondo o foto nuevos hechos con IA (Flow)**: hacé todo lo demás del pedido y después
+     `actualizar` con `estado: "en-proceso"`, `flow: "pendiente"` y una nota que diga EXACTAMENTE qué hay que generar
+     (qué es, colores, referencia = qué adjunto, dónde va en la invitación). Lo toma la tarea de la Mac mini (abajo).
+   - **Necesita algo que nadie puede hacer solo** (fotos que la clienta todavía no mandó, una decisión de diseño que
+     no está en el pedido): `faltaInfo` con la pregunta exacta.
    - **No está claro o se contradice**: NO inventar. `faltaInfo` con la pregunta exacta para la clienta, en español de México, de tú.
 5. Al terminar uno: `nota` para Jazmín, corta, de tú, en español de México: qué se cambió y el link
    `https://invitameok.net/i/?e=<slug>`. El estado queda `para-aprobar`; Jazmín lo pasa a «Listo para entregar».
@@ -52,3 +54,22 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
 - Cambiar credenciales, DNS, `invitame-config.php`, ni nada de Cloudinary/Firebase/Hostinger.
 - Pedidos en `falta-info`, `para-aprobar`, `terminado`, `entregado`, `cancelado`: no se tocan.
 - Más de 5 pedidos por vuelta, o seguir si algo falla dos veces: dejar nota y parar.
+
+## La tarea de la Mac mini (Flow) — «Taller Invítame: sobres y fondos con Flow»
+Corre en la Mac mini (prendida 24/7) y toma SOLO pedidos con `flow: "pendiente"`, de a uno, el más viejo primero.
+1. `actualizar` con `flow: "haciendo"` y nota «Claude lo está haciendo con Flow».
+2. Flow con las herramientas gflow de la Mac (`gflow_auth_status` primero; si la sesión de Flow está vencida: nota
+   «Flow pide volver a entrar con la cuenta de Google en la Mac mini», `flow: "pendiente"`, y terminar).
+   - **Sobre**: seguir la skill `invitame-sobre-video-flow` (foto 9:16 x4 con Nano Banana 2.1 a partir de la referencia,
+     elegir la mejor; video 9:16 8 s x2 con Veo 3.1 Lite desde esa foto, elegir el mejor mirando cuadros cada 0,5 s;
+     subir el elegido a Cloudinary `invitame/sobres/gen22v/<id>` con el preset unsigned `invitame_unsigned`, cloud `oc8cgqt4`;
+     medir solapa/luz/color; agregar la entrada AL FINAL de `sobres/catalogo.js` con su comentario; rama prueba; probar
+     `prueba.invitameok.net/sobres/ver.html?s=<id>` cuadro por cuadro; publicar en horario permitido).
+   - **Fondo o foto**: Nano Banana 2.1 (o Veo si es fondo en video), subir a Cloudinary `invitame/<slug>/` y ponerlo en
+     la invitación con `guardar_evento` (el campo que use el panel para eso; mirarlo en `evento_completo` de otra
+     invitación que lo tenga).
+   - Gasto: como mucho 2 tandas de video por pedido (≈ 40 créditos). Si no sale bien en 2, nota con lo que pasó y
+     `flow: "pendiente"` + `faltaInfo` para que lo vea Maki.
+3. Elegir el sobre en la invitación del pedido con `guardar_evento` si el pedido lo pide.
+4. `actualizar` con `flow: "listo"`, `estado: "para-aprobar"` y una nota para Jazmín (de tú, español de México) con
+   el nombre del sobre en el panel y el link.
