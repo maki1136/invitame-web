@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-10T18:26:15.652Z",
+ "cuando": "2026-12-10T19:22:43.876Z",
  "slug": "camila-y-tomas",
  "total": 963,
- "verde": 947,
- "amarillo": 1,
+ "verde": 948,
+ "amarillo": 0,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -7110,9 +7110,8 @@
    "guarda": true,
    "dato": "c_ocultar-formulario",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",

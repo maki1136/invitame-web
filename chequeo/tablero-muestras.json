@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-10T18:48:50.593Z",
+ "cuando": "2026-12-10T19:37:36.282Z",
  "total": 55,
  "verde": 47,
- "rojo": 7,
- "gris": 1,
+ "rojo": 8,
+ "gris": 0,
  "items": [
   {
    "slug": "abril-mis15",
@@ -98,10 +98,10 @@
   },
   {
    "slug": "daniela-y-rodrigo",
-   "ver": "",
-   "estado": "gris",
+   "ver": "2026-09-14",
+   "estado": "verde",
    "dif": [],
-   "error": "page.waitForFunction: Timeout 90000ms exceeded."
+   "error": ""
   },
   {
    "slug": "danna-mis15",
@@ -397,8 +397,10 @@
   {
    "slug": "valentina-y-emiliano",
    "ver": "2026-09-14",
-   "estado": "verde",
-   "dif": [],
+   "estado": "rojo",
+   "dif": [
+    "sección clima: previa «oculta» · publicada «rgba(238, 230, 214, 0.2)/rgb(58, 69, 61)»"
+   ],
    "error": ""
   },
   {
