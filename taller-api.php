@@ -416,6 +416,39 @@ if ($accion === 'guardar_evento') {
   salir(array('ok' => true, 'pedido' => $ped, 'copia' => $cid));
 }
 
+/* ---------- volver una invitación ENTERA a como estaba en un momento (10/12, Sofi) ----------
+   Firestore guarda las versiones de los últimos 7 días (lectura con readTime).
+   Robot o Maki. Hace copia de la versión actual entera antes, y se deshace con «Deshacer». */
+if ($accion === 'restaurar_version') {
+  if (!in_array($YO['rol'], array('robot', 'duena'), true)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  $id = preg_replace('/[^a-z0-9-]/', '', (string)($in['id'] ?? ''));
+  $ped = $id !== '' ? leer($id) : null;
+  if (!$ped) salir(array('ok' => false, 'error' => 'no-existe-el-pedido'), 404);
+  $slug = (string)($ped['slug'] ?? '');
+  if ($slug === '' || $slug !== (string)($in['slug'] ?? '')) salir(array('ok' => false, 'error' => 'slug-no-coincide-con-el-pedido'), 409);
+  $rt = (string)($in['readTime'] ?? '');
+  if (!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/', $rt)) salir(array('ok' => false, 'error' => 'readTime'), 400);
+  list($r, $c) = pedir($FS . 'inv_eventos/' . rawurlencode($slug) . '?readTime=' . rawurlencode($rt), 'GET', null, $auth);
+  if ($c != 200) salir(array('ok' => false, 'error' => 'no-hay-version', 'http' => $c, 'detalle' => substr((string)$r, 0, 300)), 404);
+  $viejo = json_decode($r, true); $vf = $viejo['fields'] ?? array();
+  if (!$vf) salir(array('ok' => false, 'error' => 'version-vacia'), 500);
+  $actual = eventoCrudo($slug);
+  if ($actual === null) salir(array('ok' => false, 'error' => 'no-existe-la-invitacion'), 404);
+  $cid = $id . '-' . gmdate('His') . '-' . codigo(3);
+  $copia = array('id' => $cid, 'pedido' => $id, 'slug' => $slug, 'f' => gmdate('Y-m-d\TH:i:s\Z'), 'quien' => $YO['nombre'],
+    'todo' => json_encode($actual, JSON_UNESCAPED_UNICODE), 'antes' => '', 'motivo' => 'Volvió la invitación entera a ' . $rt);
+  if (!guardar($cid, $copia, 'inv_taller_copias')) salir(array('ok' => false, 'error' => 'no-se-pudo-hacer-la-copia'), 500);
+  aObjetos($vf);
+  list($r2, $c2) = pedir($FS . 'inv_eventos/' . rawurlencode($slug), 'PATCH', json_encode(array('fields' => (object)$vf)), $auth);
+  if ($c2 < 200 || $c2 >= 300) salir(array('ok' => false, 'error' => 'no-se-guardo', 'http' => $c2, 'detalle' => substr((string)$r2, 0, 300)), 500);
+  if (!isset($ped['copias']) || !is_array($ped['copias'])) $ped['copias'] = array();
+  $ped['copias'][] = array('f' => $copia['f'], 'copia' => $cid, 'campos' => array('(invitación entera)'), 'motivo' => $copia['motivo'], 'deshecha' => false);
+  hist($ped, 'Volvió la invitación entera a como estaba el ' . $rt . ' (con copia de la versión de antes)');
+  $ped['estado'] = 'para-aprobar'; $ped['actualizado'] = gmdate('Y-m-d\TH:i:s\Z');
+  guardar($id, $ped);
+  salir(array('ok' => true, 'pedido' => $ped, 'version' => $viejo['updateTime'] ?? ''));
+}
+
 if ($accion === 'deshacer') {
   $id = preg_replace('/[^a-z0-9-]/', '', (string)($in['id'] ?? ''));
   $ped = $id !== '' ? leer($id) : null;
@@ -426,6 +459,18 @@ if ($accion === 'deshacer') {
   if ($i < 0) salir(array('ok' => false, 'error' => 'no-hay-nada-para-deshacer'), 409);
   $copia = leer((string)$cs[$i]['copia'], 'inv_taller_copias');
   if (!$copia) salir(array('ok' => false, 'error' => 'no-encuentro-la-copia'), 500);
+  if (!empty($copia['todo'])) {
+    $todo = json_decode((string)$copia['todo'], true);
+    if (!is_array($todo) || !$todo) salir(array('ok' => false, 'error' => 'copia-vacia'), 500);
+    aObjetos($todo);
+    list($r3, $c3) = pedir($FS . 'inv_eventos/' . rawurlencode((string)$copia['slug']), 'PATCH', json_encode(array('fields' => (object)$todo)), $auth);
+    if ($c3 < 200 || $c3 >= 300) salir(array('ok' => false, 'error' => 'no-se-pudo-deshacer', 'http' => $c3), 500);
+    $ped['copias'][$i]['deshecha'] = true;
+    hist($ped, 'Deshizo: la invitación volvió entera a la versión de antes de restaurarla');
+    $ped['estado'] = 'en-proceso'; $ped['actualizado'] = gmdate('Y-m-d\TH:i:s\Z');
+    guardar($id, $ped);
+    salir(array('ok' => true, 'pedido' => $ped));
+  }
   $antes = json_decode((string)($copia['antes'] ?? ''), true);
   if (!is_array($antes) || !$antes) salir(array('ok' => false, 'error' => 'copia-vacia'), 500);
   $f = array(); foreach ($antes as $r => $raw) { if (!rutaOk($r)) continue; if ($raw !== null) anidar($f, $r, $raw); }
