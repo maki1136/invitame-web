@@ -212,6 +212,7 @@ function tarjeta(p){
   h += '<span class="etq '+esc(p.estado)+'">'+esc(ESTADOS[p.estado]||p.estado)+'</span>';
   h += '<span class="etq'+(p.tipo==='personalizado'?' pers':'')+'">'+(p.tipo==='personalizado'?'Diseño personalizado · Aylen':'Catálogo · Plataforma')+'</span>';
   if(p.urgente) h += '<span class="etq falta-info">Urgente</span>';
+  if(p.flow && p.flow !== '') h += '<span class="etq para-aprobar">'+({pendiente:'Sobre/fondo con IA: en cola',haciendo:'Sobre/fondo con IA: haciéndose',listo:'Sobre/fondo con IA: listo'}[p.flow]||'')+'</span>';
   h += '</div></div>';
   if(p.faltaInfo) h += '<div class="falta"><b>Falta:</b> '+esc(p.faltaInfo)+'</div>';
   h += '<div class="texto">'+esc(p.texto)+'</div>';
