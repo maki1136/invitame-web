@@ -3222,6 +3222,21 @@ window.SOBRES_INVITAME = {
     luz:        5.0,
     luzColor:   "#FBF7F0",
     luzFundido: 0.8
+  },
+
+  /* 10/12/2026 (Jazmín: «Ese sobre hay que agregarlo en la plataforma»): papel de
+     algodón marfil con peonías pintadas al óleo en bordó y hojas de oro, lacre dorado
+     con ramita. Foto con Nano Banana 2.1 sobre la referencia, video Veo 3.1 Lite.
+     Medido: la solapa sale del cuadro a los 4,1 s → luz 4,0; la luz propia del video
+     arranca a los 5,3 s. Color = esquina del primer cuadro. */
+  "flores-bordo-lacre-oro": {
+    nombre:     "Peonías bordó al óleo · papel de algodón marfil, lacre dorado, la solapa sube y sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_6.6,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/flores-bordo-oro-2.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/flores-bordo-oro-2.jpg",
+    color:      "#DFD9CF",
+    luz:        4.0,
+    luzColor:   "#FFFBF2",
+    luzFundido: 0.8
   }
 
 };
