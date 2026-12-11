@@ -38,7 +38,12 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
      - Audio (`.mp3`, `.m4a`, `.ogg`, `.opus`): si no se puede transcribir, marcar falta-info pidiendo el texto.
      - Si un archivo no se puede abrir, no adivinar: falta-info diciendo cuál.
    - Los de `res.cloudinary.com` son capturas o fotos: mirarlas con Read.
-4. Decidir:
+4. Decidir (alcance, Maki 11/12: se hacen arreglos de invitaciones y **invitaciones nuevas desde cero** que pida el
+   equipo, con sus imágenes; las **muestras** para redes o la web quedan afuera por ahora: si un pedido es una muestra,
+   nota «Las muestras las armamos aparte con Maki» y estado `en-proceso`):
+   - **Invitación nueva desde cero**: se arma desde el panel con la colección y el sobre más parecidos al pedido, con
+     los datos que mandó la clienta (adjuntos incluidos). Si faltan datos esenciales (nombres, fecha, lugar), falta-info.
+     Si necesita sobre/fondo/foto con IA, `flow: "pendiente"` como abajo.
    - **Cambio de datos de esa invitación** (textos, horas, colores, tipografías, fotos ya subidas, mostrar/ocultar):
      `guardar_evento` con sólo las rutas necesarias y un `motivo` claro.
      Después abrir `https://invitameok.net/i/?e=<slug>` con Playwright (teléfono 393×852) y **mirar que se vea bien**.
@@ -47,7 +52,13 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
      opt-in con su marca en `fx` (REGLA #1: nunca cambia invitaciones entregadas ni viejas), con su control en el panel.
      Repo `maki1136/invitame-web`, se sube SOLO a `prueba`:
      `git pull -q --no-rebase origin prueba && git push -q origin HEAD:prueba`. **Nunca a main.**
-     Esperar «Sitio de prueba» y probar en `prueba.invitameok.net`. Publicar con
+     Esperar «Sitio de prueba» y probar en `prueba.invitameok.net`.
+     **Antes de publicar, SIEMPRE, el control de las entregadas** (Maki, 11/12: «que no rompa las invitaciones que ya están hechas»):
+     `TALLER_ROBOT=<clave> SALIDA=/tmp/control node herramientas/control-entregadas.cjs 20`
+     Abre las 20 entregadas con fiesta más próxima en el sitio de verdad y en el de prueba y las compara sección por sección.
+     Si dice «NO PUBLICAR»: mirá las capturas de las secciones que cambiaron; si el cambio es tuyo, arreglalo (tiene que ser
+     opt-in) y volvé a correrlo. **Con «NO PUBLICAR» no se publica nunca**: nota en el pedido con qué invitación y qué sección
+     cambió, y estado `en-proceso`. Solo con «Todo igual: se puede publicar.» se publica con
      `gh api -X POST repos/maki1136/invitame-web/actions/workflows/publicar.yml/dispatches -f ref=main -f 'inputs[motivo]=...' -f 'inputs[urgencia]=no'`
      **sólo de lunes a viernes antes de las 20 h de Argentina** (fin de semana = fiestas). Fuera de ese horario, dejar el pedido
      `en-proceso` con la nota «Queda listo, se publica el lunes». Después usar la función en la invitación con `guardar_evento`.

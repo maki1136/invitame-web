@@ -415,6 +415,30 @@ function parchear($slug, $rutas, $fields) {
   return array($c >= 200 && $c < 300, $c, substr((string)$r, 0, 300));
 }
 
+/* Las invitaciones entregadas con fiesta por delante: el control de antes de publicar
+   (herramientas/control-entregadas.cjs) las abre en el sitio de verdad y en el de prueba y
+   compara. Maki, 11/12: «que no rompa las invitaciones que ya están hechas». */
+if ($accion === 'entregadas') {
+  if (!in_array($YO['rol'], array('robot', 'duena'), true)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  $hoy = gmdate('Y-m-d', time() - 86400); $lista = array(); $pt = '';
+  for ($i = 0; $i < 40; $i++) {
+    $u = $FS . 'inv_eventos?pageSize=300&mask.fieldPaths=fecha&mask.fieldPaths=estado&mask.fieldPaths=n1&mask.fieldPaths=n2&mask.fieldPaths=guardadoPanel' . ($pt !== '' ? '&pageToken=' . rawurlencode($pt) : '');
+    list($r, $c) = pedir($u, 'GET', null, $auth);
+    if ($c != 200) salir(array('ok' => false, 'error' => 'no-se-pudo-listar', 'cod' => $c), 500);
+    $j = json_decode($r, true);
+    foreach (($j['documents'] ?? array()) as $d) {
+      $f = $d['fields'] ?? array(); $g = function ($k) use ($f) { return isset($f[$k]) ? (string)deFirestore($f[$k]) : ''; };
+      if ($g('estado') === 'por-revisar') continue;
+      $fe = substr($g('fecha'), 0, 10);
+      if ($fe === '' || $fe < $hoy) continue;
+      $lista[] = array('slug' => basename($d['name']), 'fecha' => $fe, 'n1' => $g('n1'), 'n2' => $g('n2'), 'guardado' => $g('guardadoPanel'));
+    }
+    $pt = (string)($j['nextPageToken'] ?? ''); if ($pt === '') break;
+  }
+  usort($lista, function ($a, $b) { return strcmp($a['fecha'], $b['fecha']); });
+  salir(array('ok' => true, 'total' => count($lista), 'entregadas' => array_slice($lista, 0, max(1, min(200, (int)($in['max'] ?? 40))))));
+}
+
 if ($accion === 'evento_completo') {
   if (!in_array($YO['rol'], array('robot', 'duena'), true)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
   $slug = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($in['slug'] ?? '')));
