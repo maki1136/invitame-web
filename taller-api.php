@@ -35,6 +35,7 @@ $EQUIPO = array(
   'info@invitameok.com'       => array('rol' => 'jazmin', 'nombre' => 'Jazmín'),
   'aylen.invitame@gmail.com'  => array('rol' => 'aylen',  'nombre' => 'Aylen'),
   'ppau.lopez222@gmail.com'   => array('rol' => 'paula',  'nombre' => 'Paula'),
+  'acunavaleria610@gmail.com' => array('rol' => 'valeria', 'nombre' => 'Valeria'),
 );
 $ESTADOS = array('nuevo', 'en-proceso', 'falta-info', 'para-aprobar', 'terminado', 'entregado', 'cancelado');
 $TIPOS   = array('catalogo', 'personalizado');
