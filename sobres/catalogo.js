@@ -3253,6 +3253,20 @@ window.SOBRES_INVITAME = {
     luz:        5.5,
     luzColor:   "#FFF6E6",
     luzFundido: 0.6
+  },
+
+  /* 11/12/2026 (Taller, pedido de Cata): el mismo celeste perlado de d34-celeste-b
+     pero con el lacre azul acero con un corazón dibujado a mano que mandó la clienta.
+     Lo hizo la tarea de la Mac mini con Flow (Veo 3.1 Lite, 1080p). Medido: quieto
+     1,6 s, la solapa sale por arriba con el lacre a los 3 s → luz 2,9. */
+  "d34-celeste-corazon-video": {
+    nombre:     "Celeste perlado · lacre azul con corazón, la solapa se levanta y entra la luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_5.2,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/d34-celeste-corazon-1080.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/d34-celeste-corazon-1080.jpg",
+    color:      "#C4CED7",
+    luz:        2.9,
+    luzColor:   "#FFFBF0",
+    luzFundido: 0.8
   }
 
 };
