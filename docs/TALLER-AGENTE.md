@@ -100,6 +100,18 @@ Corre en la Mac mini (prendida 24/7) y toma SOLO pedidos con `flow: "pendiente"`
 4. `actualizar` con `flow: "listo"`, `estado: "para-aprobar"` y una nota para Jazmín (de tú, español de México) con
    el nombre del sobre en el panel y el link.
 
+### Si la Mac mini no puede tocar el código (pasó el 11/12 con Cata)
+La tarea de la Mac mini no tiene acceso al repositorio. Entonces hace el sobre en Flow, lo sube a Cloudinary y deja en
+la nota la ficha completa («LO QUE FALTA: sumarlo al catálogo de sobres como «<id>» … color, luz, luzColor, luzFundido»).
+**La tarea de cada hora (la de la nube) lo termina:** en cada vuelta, además de los pedidos «nuevo», buscar pedidos con
+una nota que diga «sumarlo al catálogo» y cuyo `<id>` todavía NO esté en `sobres/catalogo.js`. Para cada uno:
+1. Bajar el video de la nota y mirar cuadros cada 0,5 s (que el sobre abra bien; si no, nota y dejarlo para Maki).
+2. Agregar la entrada AL FINAL de `sobres/catalogo.js` con su comentario, rama prueba, esperar el sitio de prueba.
+3. Control de las entregadas (`herramientas/control-entregadas.cjs`) y publicar en horario permitido.
+4. Elegir el sobre en la invitación del pedido con `guardar_evento` (`fx.sobre.modelo` = `<id>`).
+5. `actualizar` con `flow: "listo"`, `faltaInfo: ""`, `estado: "para-aprobar"` y nota para Jazmín con el nombre del
+   sobre en el panel y el link de la invitación.
+
 ## Regla aprendida (10/12, Sofi)
 - **No reemplazar fotos ni videos de la invitación** (`cover`, `coverVideo`, `img_*`, fondos) para «aclarar» o «dar brillo»:
   se usa el control que ya tiene el panel (ej. `fx.estiloSec.portadaFoto.brilloFoto` / `contrasteFoto`, en %/100).
