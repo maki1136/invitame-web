@@ -39,9 +39,18 @@ $EQUIPO = array(
 $ESTADOS = array('nuevo', 'en-proceso', 'falta-info', 'para-aprobar', 'terminado', 'entregado', 'cancelado');
 $TIPOS   = array('catalogo', 'personalizado');
 
-if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 60000) { http_response_code(413); echo json_encode(array('ok' => false, 'error' => 'muy-grande')); exit; }
-$in = json_decode(file_get_contents('php://input'), true);
+/* Archivos que mandan las clientas (Word, PDF, audios…): llegan como multipart, hasta 40 MB
+   (Jazmín, 11/12/2026: «hay clientes que envían archivos con los ajustes… estaría bueno que
+   también lo lea»). Todo lo demás sigue siendo JSON chico. */
+$MULTI = stripos((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'multipart/form-data') === 0;
+$MAXARCH = 40 * 1024 * 1024;
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > ($MULTI ? $MAXARCH + 200000 : 60000)) { http_response_code(413); echo json_encode(array('ok' => false, 'error' => 'muy-grande')); exit; }
+if ($MULTI) { $in = $_POST; if (!$in && !$_FILES) { http_response_code(413); echo json_encode(array('ok' => false, 'error' => 'muy-grande-servidor')); exit; } }
+else $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) $in = array();
+$EXT_OK = array('docx','doc','pdf','txt','rtf','odt','pages','xlsx','xls','csv','pptx','ppt','key','jpg','jpeg','png','heic','heif','webp','gif','mp3','m4a','ogg','opus','wav','aac','mp4','mov','m4v','webm','zip');
+function refArchivoOk($u) { return (bool)preg_match('#^archivo:[a-z0-9-]{8,40}__[A-Za-z0-9._-]{1,120}$#', $u); }
+function adjuntoOk($u) { return refArchivoOk($u) || (bool)preg_match('#^https://res\.cloudinary\.com/oc8cgqt4/(image|video|raw)/upload/[A-Za-z0-9_./,:-]+$#', $u); }
 
 function salir($arr, $code = 200) { http_response_code($code); echo json_encode($arr, JSON_UNESCAPED_UNICODE); exit; }
 function limpio($v, $max = 200) {
@@ -221,6 +230,42 @@ $accion = (string)($in['accion'] ?? '');
 
 if ($accion === 'yo') salir(array('ok' => true, 'yo' => $YO, 'sistema' => $auth ? 'ok' : 'sin-usuario-del-sistema'));
 
+/* Subir un archivo de la clienta: queda en la carpeta privada (fuera de public_html) y
+   devuelve una referencia «archivo:…» para poner en los adjuntos del pedido. */
+if ($accion === 'subir') {
+  $f = $_FILES['archivo'] ?? null;
+  if (!$f || !is_array($f) || ($f['error'] ?? 1) !== UPLOAD_ERR_OK) {
+    $err = (int)($f['error'] ?? 4);
+    salir(array('ok' => false, 'error' => ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) ? 'muy-grande-servidor' : 'sin-archivo', 'cod' => $err), 400);
+  }
+  if ((int)$f['size'] > $MAXARCH) salir(array('ok' => false, 'error' => 'muy-grande'), 413);
+  $orig = (string)($f['name'] ?? 'archivo');
+  $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+  if (!in_array($ext, $EXT_OK, true)) salir(array('ok' => false, 'error' => 'tipo-no-permitido', 'ext' => $ext), 400);
+  $base = pathinfo($orig, PATHINFO_FILENAME);
+  if (function_exists('iconv')) { $t = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $base); if ($t !== false) $base = $t; }
+  $base = trim(preg_replace('/[^A-Za-z0-9._-]+/', '-', $base), '-.');
+  if ($base === '') $base = 'archivo';
+  $nombre = gmdate('ymd-His') . '-' . codigo(6) . '__' . substr($base, 0, 100) . '.' . $ext;
+  if (!@move_uploaded_file($f['tmp_name'], carpeta('archivos') . '/' . $nombre)) salir(array('ok' => false, 'error' => 'no-se-guardo'), 500);
+  salir(array('ok' => true, 'ref' => 'archivo:' . $nombre, 'nombre' => $orig, 'tamano' => (int)$f['size']));
+}
+/* Bajar un archivo adjunto (equipo y robot). */
+if ($accion === 'archivo') {
+  $ref = (string)($in['ref'] ?? '');
+  if (!refArchivoOk($ref)) salir(array('ok' => false, 'error' => 'ref-invalida'), 400);
+  $ruta = carpeta('archivos') . '/' . substr($ref, 8);
+  if (!is_readable($ruta)) salir(array('ok' => false, 'error' => 'no-existe'), 404);
+  $ext = strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
+  $tipos = array('pdf' => 'application/pdf', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'mp3' => 'audio/mpeg', 'mp4' => 'video/mp4', 'txt' => 'text/plain; charset=utf-8');
+  $limpio = preg_replace('/^[a-z0-9-]+__/', '', basename($ruta));
+  header('Content-Type: ' . ($tipos[$ext] ?? 'application/octet-stream'));
+  header('Content-Disposition: attachment; filename="' . $limpio . '"');
+  header('Content-Length: ' . filesize($ruta));
+  header('X-Content-Type-Options: nosniff');
+  readfile($ruta); exit;
+}
+
 if ($accion === 'listar') {
   $l = todos();
   if ($YO['rol'] === 'aylen') $l = array_values(array_filter($l, function ($p) { return ($p['tipo'] ?? '') === 'personalizado'; }));
@@ -240,7 +285,7 @@ if ($accion === 'crear') {
   $adj = array();
   foreach ((array)($in['adjuntos'] ?? array()) as $u) {
     $u = (string)$u;
-    if (preg_match('#^https://res\.cloudinary\.com/oc8cgqt4/(image|video|raw)/upload/[A-Za-z0-9_./,:-]+$#', $u)) $adj[] = $u;
+    if (adjuntoOk($u)) $adj[] = $u;
     if (count($adj) >= 12) break;
   }
   $tipo = (string)($in['tipo'] ?? '');
@@ -304,7 +349,7 @@ if ($accion === 'actualizar') {
   if (isset($in['adjuntos']) && is_array($in['adjuntos'])) {
     $adj = (array)($doc['adjuntos'] ?? array());
     foreach ($in['adjuntos'] as $u) { $u = (string)$u;
-      if (preg_match('#^https://res\.cloudinary\.com/oc8cgqt4/(image|video|raw)/upload/[A-Za-z0-9_./,:-]+$#', $u) && !in_array($u, $adj, true)) $adj[] = $u; }
+      if (adjuntoOk($u) && !in_array($u, $adj, true)) $adj[] = $u; }
     if (count($adj) !== count((array)($doc['adjuntos'] ?? array()))) { $doc['adjuntos'] = array_slice($adj, 0, 30); $cambios[] = 'Adjuntos agregados'; }
   }
   if (!$cambios) salir(array('ok' => true, 'pedido' => $doc, 'sinCambios' => true));

@@ -61,6 +61,7 @@ nav.pestanas .n{display:inline-block;min-width:20px;margin-left:6px;font-size:12
 .hecho{background:#E5F2EA;border:1px solid #BFDCCB;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
 .hecho b{color:var(--verde)}
 .adj{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.adj a.doc,.prev a.doc{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--hilo);border-radius:8px;background:#fff;font-size:14px;text-decoration:none;color:inherit;max-width:100%;overflow-wrap:anywhere}
 .adj a img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--hilo)}
 .acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .acciones select{width:auto}
@@ -123,6 +124,39 @@ async function llamar(cuerpo){
   if(!r.ok || !j.ok){ var e = new Error(j.error || ('http-'+r.status)); e.datos = j; throw e; }
   return j;
 }
+
+/* ---------- adjuntos: fotos a Cloudinary, documentos al servidor (privados) ---------- */
+var ACEPTA = 'image/*,.pdf,.doc,.docx,.txt,.rtf,.odt,.pages,.xlsx,.xls,.csv,.pptx,.ppt,.key,.heic,.mp3,.m4a,.ogg,.opus,.wav,.aac,.mp4,.mov,.m4v,.webm,.zip';
+function esFotoWeb(f){ return /^image\/(jpeg|png|webp|gif)$/.test(f.type||'') && f.size < 9*1024*1024; }
+async function subirAdjunto(f){
+  if(f.size > 40*1024*1024){ var e0 = new Error('muy-grande'); throw e0; }
+  if(esFotoWeb(f)) return await INV.uploadImage(f);
+  var tok = await INV.user.getIdToken();
+  var fd = new FormData(); fd.append('accion','subir'); fd.append('archivo', f, f.name);
+  var r = await fetch(API, { method:'POST', headers:{'Authorization':'Bearer '+tok}, body: fd });
+  var j = {}; try { j = await r.json(); } catch(e){}
+  if(!r.ok || !j.ok) throw new Error(j.error || ('http-'+r.status));
+  return j.ref;
+}
+function motivoSubida(e){ var m = (e && e.message) || ''; return m.indexOf('muy-grande')===0 ? 'pesa más de lo que se puede subir' : m==='tipo-no-permitido' ? 'ese tipo de archivo no se acepta' : m; }
+function nombreArchivo(ref){ return ref.slice(8).replace(/^[a-z0-9-]+__/, ''); }
+function miniAdjunto(u, nombre){
+  if(u.indexOf('archivo:')===0) return '<a href="#" class="doc" data-ref="'+esc(u)+'">📄 '+esc(nombre || nombreArchivo(u))+'</a>';
+  if(u.indexOf('/image/upload/')<0) return '<a href="'+esc(u)+'" target="_blank" rel="noopener" class="doc">📎 '+esc(u.split('/').pop())+'</a>';
+  return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u.replace('/upload/','/upload/c_fill,w_168,h_168,q_auto,f_auto/'))+'" alt="adjunto" loading="lazy"></a>';
+}
+document.addEventListener('click', async function(ev){
+  var a = ev.target.closest && ev.target.closest('a.doc[data-ref]'); if(!a) return;
+  ev.preventDefault();
+  try {
+    var tok = await INV.user.getIdToken();
+    var r = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok}, body: JSON.stringify({accion:'archivo', ref:a.dataset.ref}) });
+    if(!r.ok) throw new Error('http-'+r.status);
+    var b = await r.blob(); var url = URL.createObjectURL(b);
+    var x = document.createElement('a'); x.href = url; x.download = nombreArchivo(a.dataset.ref); document.body.appendChild(x); x.click(); x.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 30000);
+  } catch(e){ aviso('No se pudo bajar el archivo ('+esc(e.message)+').', true); }
+});
 
 /* ---------- arranque ---------- */
 function arrancar(){
@@ -218,7 +252,7 @@ function tarjeta(p){
   h += '</div></div>';
   if(p.faltaInfo) h += '<div class="falta"><b>Falta:</b> '+esc(p.faltaInfo)+'</div>';
   h += '<div class="texto">'+esc(p.texto)+'</div>';
-  if(p.adjuntos && p.adjuntos.length) h += '<div class="adj">'+p.adjuntos.map(function(u){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u.replace('/upload/','/upload/c_fill,w_168,h_168,q_auto,f_auto/'))+'" alt="adjunto" loading="lazy"></a>'; }).join('')+'</div>';
+  if(p.adjuntos && p.adjuntos.length) h += '<div class="adj">'+p.adjuntos.map(function(u){ return miniAdjunto(u); }).join('')+'</div>';
   var cop = (p.copias||[]).filter(function(c){ return !c.deshecha; });
   if(cop.length) h += '<div class="hecho"><b>Cambios guardados en la invitación</b> (con copia de cómo estaba):'+cop.map(function(c){ return '<div>'+esc(fecha(c.f))+(c.motivo?' · '+esc(c.motivo):'')+'</div>'; }).join('')+'</div>';
   if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+esc(n.texto)+'</div>'; }).join('')+'</div>';
@@ -229,6 +263,7 @@ function tarjeta(p){
   if(puedeTipo) h += '<button class="btn sec chico" data-a="tipo">'+(p.tipo==='personalizado'?'Pasar a catálogo':'Pasar a Aylen')+'</button>';
   h += '<button class="btn sec chico" data-a="falta">'+(p.faltaInfo?'Editar lo que falta':'Falta información')+'</button>';
   h += '<button class="btn sec chico" data-a="nota">Agregar nota</button>';
+  h += '<label class="btn sec chico" style="cursor:pointer">Adjuntar archivo<input type="file" data-a="adjuntar" accept="'+ACEPTA+'" multiple hidden></label>';
   if(cop.length) h += '<button class="btn sec chico" data-a="deshacer">Deshacer el último cambio</button>';
   h += '<button class="btn sec chico" data-a="urg">'+(p.urgente?'Quitar urgente':'Marcar urgente')+'</button>';
   h += '</div><div data-a="caja"></div>';
@@ -241,6 +276,16 @@ function enganchar(p){
   var q = function(a){ return el.querySelector('[data-a="'+a+'"]'); };
   var caja = q('caja');
   q('estado').onchange = function(){ guardar(p.id, {estado:this.value}); };
+  q('adjuntar').onchange = async function(){
+    var fs = Array.prototype.slice.call(this.files||[]); this.value=''; var nuevos = [];
+    for(var i=0;i<fs.length;i++){
+      caja.innerHTML = '<div class="meta">Subiendo «'+esc(fs[i].name)+'»…</div>';
+      try { nuevos.push(await subirAdjunto(fs[i])); }
+      catch(e){ aviso('No se pudo subir «'+esc(fs[i].name)+'» ('+esc(motivoSubida(e))+').', true); }
+    }
+    caja.innerHTML = '';
+    if(nuevos.length) guardar(p.id, {adjuntos:nuevos});
+  };
   if(q('aprobar')) q('aprobar').onclick = function(){ this.disabled = true; guardar(p.id, {estado:'terminado'}); };
   if(q('tipo')) q('tipo').onclick = function(){ guardar(p.id, {tipo: p.tipo==='personalizado'?'catalogo':'personalizado'}); };
   q('urg').onclick = function(){ guardar(p.id, {urgente: !p.urgente}); };
@@ -282,10 +327,9 @@ function pintarNuevo(){
   $('vista').innerHTML =
     '<div class="caja"><h2 style="font-size:20px">Nuevo pedido de ajustes</h2>'+
     '<p class="meta">Pegá tal cual lo que mandó la clienta. Este paso no cambia la invitación: sólo deja el pedido en la cola.</p>'+
-    '<div class="fila"><div><label for="nslug">Invitación (el código del link, ej. 1-arya)</label><input id="nslug" placeholder="ej. karla-estefani"><div class="evinfo" id="nev"></div></div>'+
-    '<div><label for="ncli">Clienta (opcional)</label><input id="ncli" placeholder="Nombre o teléfono"></div></div>'+
+    '<label for="nslug">Invitación (el código del link, ej. 1-arya)</label><input id="nslug" placeholder="ej. karla-estefani"><div class="evinfo" id="nev"></div>'+
     '<label for="ntxt">Qué pide</label><textarea id="ntxt" placeholder="Pegá acá el mensaje de la clienta"></textarea>'+
-    '<label>Capturas o fotos (opcional)</label><input type="file" id="nfile" accept="image/*" multiple><div class="prev" id="nprev"></div>'+
+    '<label>Capturas, fotos o archivos de la clienta (Word, PDF, audios… opcional)</label><input type="file" id="nfile" accept="'+ACEPTA+'" multiple><div class="prev" id="nprev"></div>'+
     '<label for="ntipo">Tipo de diseño</label><select id="ntipo"><option value="catalogo">Diseño de catálogo · lo procesa la plataforma</option><option value="personalizado">Diseño personalizado · va a Aylen</option></select>'+
     '<div class="sug" id="nsug"></div>'+
     '<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="nurg" style="width:auto"> Es urgente</label>'+
@@ -313,9 +357,9 @@ function pintarNuevo(){
   $('nfile').onchange = async function(){
     var fs = Array.prototype.slice.call(this.files||[]); this.value='';
     for(var i=0;i<fs.length;i++){
-      var ph = document.createElement('span'); ph.className='meta'; ph.textContent=' subiendo…'; $('nprev').appendChild(ph);
-      try { var u = await INV.uploadImage(fs[i]); ADJ.push(u); ph.outerHTML = '<img src="'+esc(u.replace('/upload/','/upload/c_fill,w_128,h_128,q_auto,f_auto/'))+'" alt="">'; }
-      catch(e){ ph.textContent = ' no se pudo subir una imagen'; }
+      var ph = document.createElement('span'); ph.className='meta'; ph.textContent=' subiendo '+fs[i].name+'…'; $('nprev').appendChild(ph);
+      try { var u = await subirAdjunto(fs[i]); ADJ.push(u); ph.outerHTML = miniAdjunto(u, fs[i].name); }
+      catch(e){ ph.textContent = ' no se pudo subir «'+fs[i].name+'» ('+motivoSubida(e)+')'; }
     }
   };
   $('ncrear').onclick = async function(){
@@ -323,7 +367,7 @@ function pintarNuevo(){
     if(!txt){ aviso('Falta pegar qué pide la clienta.', true); return; }
     this.disabled = true;
     try {
-      var j = await llamar({accion:'crear', slug:$('nslug').value.trim(), cliente:$('ncli').value.trim(), texto:txt, adjuntos:ADJ, tipo:$('ntipo').value, urgente:$('nurg').checked});
+      var j = await llamar({accion:'crear', slug:$('nslug').value.trim(), texto:txt, adjuntos:ADJ, tipo:$('ntipo').value, urgente:$('nurg').checked});
       PEDIDOS.unshift(j.pedido);
       aviso('Pedido cargado. Quedó en «'+(j.pedido.tipo==='personalizado'?'Personalizados (Aylen)':'Catálogo (plataforma)')+'».');
       PESTANA = j.pedido.tipo === 'personalizado' ? 'aylen' : 'plataforma';

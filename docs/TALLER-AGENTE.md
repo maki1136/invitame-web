@@ -26,6 +26,18 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
 2. Antes de empezar uno: `actualizar` con `estado: "en-proceso"` y `nota: "Claude lo está haciendo."`
    (así la vuelta siguiente no lo agarra dos veces).
 3. Leer el pedido entero: texto, capturas (`adjuntos`), notas. Leer la invitación con `evento_completo`.
+   - Los adjuntos que empiezan con `archivo:` son archivos que mandó la clienta (Word, PDF, audio, etc.),
+     guardados en privado en el servidor. Se bajan con `{"accion":"archivo","ref":"archivo:…"}` (misma
+     cabecera del robot; la respuesta es el archivo, no JSON). **Hay que leerlos enteros**: muchas veces
+     el pedido real está ahí y el texto sólo dice «te mando los cambios».
+     - `.docx`: `python3 -c "import docx; d=docx.Document('f.docx'); print('\n'.join(p.text for p in d.paragraphs)); [print(' | '.join(c.text for c in r.cells)) for t in d.tables for r in t.rows]"`
+       (instalar con `pip install --break-system-packages python-docx` si falta). Las fotos que trae van en
+       `word/media/` del zip (`unzip -o f.docx 'word/media/*'`): mirarlas con Read; si son fotos para la
+       invitación, se suben a Cloudinary (preset `invitame_unsigned`) y se usan como cualquier foto.
+     - `.pdf`: leerlo con Read (páginas) o `pdftotext`.
+     - Audio (`.mp3`, `.m4a`, `.ogg`, `.opus`): si no se puede transcribir, marcar falta-info pidiendo el texto.
+     - Si un archivo no se puede abrir, no adivinar: falta-info diciendo cuál.
+   - Los de `res.cloudinary.com` son capturas o fotos: mirarlas con Read.
 4. Decidir:
    - **Cambio de datos de esa invitación** (textos, horas, colores, tipografías, fotos ya subidas, mostrar/ocultar):
      `guardar_evento` con sólo las rutas necesarias y un `motivo` claro.
