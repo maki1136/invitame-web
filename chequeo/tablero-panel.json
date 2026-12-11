@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-10T23:43:37.058Z",
+ "cuando": "2026-12-10T23:07:54.412Z",
  "slug": "camila-y-tomas",
  "total": 963,
- "verde": 946,
- "amarillo": 2,
+ "verde": 947,
+ "amarillo": 1,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -6934,8 +6934,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.tamSub",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7099,9 +7100,8 @@
    "guarda": true,
    "dato": "c_habilitar-aviso-por-mail",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7111,9 +7111,8 @@
    "guarda": true,
    "dato": "c_ocultar-formulario",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
