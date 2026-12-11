@@ -139,6 +139,7 @@ async function subirAdjunto(f){
   return j.ref;
 }
 function motivoSubida(e){ var m = (e && e.message) || ''; return m.indexOf('muy-grande')===0 ? 'pesa más de lo que se puede subir' : m==='tipo-no-permitido' ? 'ese tipo de archivo no se acepta' : m; }
+function linkear(h){ return h.replace(/(https:\/\/[^\s<]+[^\s<.,;:!?»)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
 function nombreArchivo(ref){ return ref.slice(8).replace(/^[a-z0-9-]+__/, '').replace(/-/g, ' '); }
 function miniAdjunto(u, nombre){
   if(u.indexOf('archivo:')===0) return '<a href="#" class="doc" data-ref="'+esc(u)+'">📄 '+esc(nombre || nombreArchivo(u))+'</a>';
@@ -255,7 +256,7 @@ function tarjeta(p){
   if(p.adjuntos && p.adjuntos.length) h += '<div class="adj">'+p.adjuntos.map(function(u){ return miniAdjunto(u); }).join('')+'</div>';
   var cop = (p.copias||[]).filter(function(c){ return !c.deshecha; });
   if(cop.length) h += '<div class="hecho"><b>Cambios guardados en la invitación</b> (con copia de cómo estaba):'+cop.map(function(c){ return '<div>'+esc(fecha(c.f))+(c.motivo?' · '+esc(c.motivo):'')+'</div>'; }).join('')+'</div>';
-  if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+esc(n.texto)+'</div>'; }).join('')+'</div>';
+  if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+linkear(esc(n.texto))+'</div>'; }).join('')+'</div>';
   var puedeTipo = YO.rol !== 'aylen';
   h += '<div class="acciones">';
   if(p.estado === 'para-aprobar') h += '<button class="btn chico" data-a="aprobar">Aprobar · listo para entregar</button>';
@@ -293,7 +294,7 @@ function enganchar(p){
     if(!confirm('¿Volver la invitación a como estaba antes del último cambio?')) return;
     this.disabled = true; aviso('Deshaciendo…');
     try { var j = await llamar({accion:'deshacer', id:p.id}); PEDIDOS = PEDIDOS.map(function(x){ return x.id === p.id ? j.pedido : x; }); aviso('Listo: la invitación volvió a como estaba.'); pintar(); }
-    catch(e){ aviso('No se pudo deshacer ('+esc(e.message)+'). Avisale a Maki.', true); this.disabled = false; }
+    catch(e){ aviso('No se pudo deshacer ('+esc(e.message)+'). Avísale a Maki.', true); this.disabled = false; }
   };
   q('nota').onclick = function(){
     caja.innerHTML = '<label>Nota</label><textarea style="min-height:80px"></textarea><div class="acciones"><button class="btn chico">Guardar nota</button><button class="btn sec chico">Cancelar</button></div>';
@@ -302,11 +303,17 @@ function enganchar(p){
     b[1].onclick = function(){ caja.innerHTML=''; };
   };
   q('falta').onclick = function(){
-    caja.innerHTML = '<label>¿Qué falta o qué no está claro? (se le pregunta a la clienta)</label><textarea style="min-height:80px">'+esc(p.faltaInfo||'')+'</textarea><div class="acciones"><button class="btn chico">Guardar</button><button class="btn sec chico">Ya está completo</button><button class="btn sec chico">Cancelar</button></div>';
-    var t = caja.querySelector('textarea'), b = caja.querySelectorAll('button'); t.focus();
+    var conRespuesta = !!p.faltaInfo;
+    caja.innerHTML = '<label>¿Qué falta o qué no está claro? (se le pregunta a la clienta)</label><textarea style="min-height:80px">'+esc(p.faltaInfo||'')+'</textarea>'+
+      (conRespuesta ? '<label>Lo que respondió la clienta (pégalo aquí y Claude lo retoma; si mandó archivos, súbelos con «Adjuntar archivo»)</label><textarea class="resp" style="min-height:80px" placeholder="Pega aquí la respuesta"></textarea>' : '')+
+      '<div class="acciones"><button class="btn chico">Guardar la pregunta</button>'+(conRespuesta ? '<button class="btn chico">Mandar la respuesta a Claude</button>' : '')+'<button class="btn sec chico">Cancelar</button></div>';
+    var t = caja.querySelector('textarea'), r = caja.querySelector('textarea.resp'), b = caja.querySelectorAll('button'); (r || t).focus();
     b[0].onclick = function(){ guardar(p.id, {faltaInfo:t.value}); };
-    b[1].onclick = function(){ guardar(p.id, {faltaInfo:'', estado: p.estado==='falta-info' ? 'nuevo' : p.estado}); };
-    b[2].onclick = function(){ caja.innerHTML=''; };
+    if(conRespuesta) b[1].onclick = function(){
+      var v = r.value.trim(); if(!v){ aviso('Pega primero lo que respondió la clienta.', true); r.focus(); return; }
+      guardar(p.id, {nota:'Respuesta de la clienta: '+v, faltaInfo:'', estado:'nuevo'});
+    };
+    b[b.length-1].onclick = function(){ caja.innerHTML=''; };
   };
 }
 async function guardar(id, cambios){

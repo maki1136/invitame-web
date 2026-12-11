@@ -38,6 +38,8 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
      - Audio (`.mp3`, `.m4a`, `.ogg`, `.opus`): si no se puede transcribir, marcar falta-info pidiendo el texto.
      - Si un archivo no se puede abrir, no adivinar: falta-info diciendo cuál.
    - Los de `res.cloudinary.com` son capturas o fotos: mirarlas con Read.
+   - Si el pedido vuelve a «nuevo» con una nota «Respuesta de la clienta: …», es un pedido que ya se trabajó y quedó en
+     falta-info: retomarlo desde donde quedó con esa respuesta (no rehacer ni volver a guardar lo que ya está hecho).
 4. Decidir (alcance, Maki 11/12: se hacen arreglos de invitaciones y **invitaciones nuevas desde cero** que pida el
    equipo, con sus imágenes; las **muestras** para redes o la web quedan afuera por ahora: si un pedido es una muestra,
    nota «Las muestras las armamos aparte con Maki» y estado `en-proceso`):
