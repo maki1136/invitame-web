@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-11T08:20:29.896Z",
+ "cuando": "2026-12-11T16:58:37.047Z",
  "slug": "camila-y-tomas",
- "total": 963,
- "verde": 948,
- "amarillo": 0,
+ "total": 976,
+ "verde": 960,
+ "amarillo": 1,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -5036,6 +5036,138 @@
   },
   {
    "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "Mostrar la segunda galería",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.galeria2.kick",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "Mostrar la segunda galería",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.galeria2.titulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.fondo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "lista",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.fuente",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "range",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.tamTitulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.colorTitulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.colorSub",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.colorTexto",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "lista",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.fuenteTexto",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "range",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.tamTexto",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.tarjeta",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "(sin rótulo)",
+   "tipo": "range",
+   "guarda": true,
+   "dato": "fx.galeria2.estilo.tarjetaOpaca",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
    "bloque": "Hashtag de Instagram",
    "control": "#MariaYDiego2026",
    "tipo": "text",
@@ -5417,6 +5549,17 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.estiloSec.galeria.sinDiseno",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "GALERIA_INSTA_VID",
+   "bloque": "galeria2-selector",
+   "control": "Mostrar la segunda galería",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.galeria2.encendido",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7099,8 +7242,9 @@
    "guarda": true,
    "dato": "c_habilitar-aviso-por-mail",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
