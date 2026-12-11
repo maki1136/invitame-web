@@ -56,7 +56,8 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
      **Antes de publicar, SIEMPRE, el control de las entregadas** (Maki, 11/12: «que no rompa las invitaciones que ya están hechas»):
      `TALLER_ROBOT=<clave> SALIDA=/tmp/control node herramientas/control-entregadas.cjs 20`
      Abre las 20 entregadas con fiesta más próxima en el sitio de verdad y en el de prueba y las compara sección por sección.
-     Si dice «NO PUBLICAR»: mirá las capturas de las secciones que cambiaron; si el cambio es tuyo, arreglalo (tiene que ser
+     Si dice «NO PUBLICAR»: primero repetí sólo esas con `SLUGS=a,b node herramientas/control-entregadas.cjs` (con muchas
+     juntas a veces una foto o una fuente carga tarde); si vuelven a cambiar, mirá las capturas de las secciones que cambiaron; si el cambio es tuyo, arreglalo (tiene que ser
      opt-in) y volvé a correrlo. **Con «NO PUBLICAR» no se publica nunca**: nota en el pedido con qué invitación y qué sección
      cambió, y estado `en-proceso`. Solo con «Todo igual: se puede publicar.» se publica con
      `gh api -X POST repos/maki1136/invitame-web/actions/workflows/publicar.yml/dispatches -f ref=main -f 'inputs[motivo]=...' -f 'inputs[urgencia]=no'`
