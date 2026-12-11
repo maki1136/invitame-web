@@ -139,7 +139,8 @@ async function subirAdjunto(f){
   return j.ref;
 }
 function motivoSubida(e){ var m = (e && e.message) || ''; return m.indexOf('muy-grande')===0 ? 'pesa más de lo que se puede subir' : m==='tipo-no-permitido' ? 'ese tipo de archivo no se acepta' : m; }
-function nombreArchivo(ref){ return ref.slice(8).replace(/^[a-z0-9-]+__/, ''); }
+function linkear(h){ return h.replace(/(https:\/\/[^\s<]+[^\s<.,;:!?»)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+function nombreArchivo(ref){ return ref.slice(8).replace(/^[a-z0-9-]+__/, '').replace(/-/g, ' '); }
 function miniAdjunto(u, nombre){
   if(u.indexOf('archivo:')===0) return '<a href="#" class="doc" data-ref="'+esc(u)+'">📄 '+esc(nombre || nombreArchivo(u))+'</a>';
   if(u.indexOf('/image/upload/')<0) return '<a href="'+esc(u)+'" target="_blank" rel="noopener" class="doc">📎 '+esc(u.split('/').pop())+'</a>';
@@ -170,13 +171,13 @@ function arrancar(){
       $('yo').innerHTML = esc(YO.nombre) + ' · <a href="#" id="salir" style="color:#F4EFE6">salir</a>';
       $('salir').onclick = function(e){ e.preventDefault(); INV.logout(); };
       $('app').hidden = false;
-      if(j.guardado === 'archivo') aviso('Los pedidos se están guardando en el servidor (no en la base). Funciona igual; Maki ya lo sabe.');
+      if(j.guardado === 'archivo' && YO.rol === 'duena') aviso('Los pedidos se están guardando en el servidor (no en la base). Funciona igual; Maki ya lo sabe.');
       if(!PESTANA) PESTANA = PEDIDOS.some(function(p){ return p.estado === 'para-aprobar'; }) ? 'aprobar' : (YO.rol === 'aylen' ? 'aylen' : 'nuevo');
       pintar();
     } catch(e){
       $('app').hidden = false;
       if(e.message === 'sin-permiso') aviso('Este correo ('+esc((e.datos||{}).mail||u.email)+') no tiene acceso al Taller. Pedile a Maki que lo agregue.', true);
-      else aviso('No se pudo cargar el Taller ('+esc(e.message)+'). Probá recargar la página.', true);
+      else aviso('No se pudo cargar el Taller ('+esc(e.message)+'). Intenta recargar la página.', true);
     }
   });
 }
@@ -186,7 +187,7 @@ if(window.INV) arrancar();
 $('lbtn').onclick = async function(){
   $('lerr').innerHTML = '';
   try { await INV.login($('lmail').value.trim(), $('lpass').value); }
-  catch(e){ $('lerr').innerHTML = '<div class="aviso mal">No se pudo entrar. Revisá el correo y la contraseña.</div>'; }
+  catch(e){ $('lerr').innerHTML = '<div class="aviso mal">No se pudo entrar. Revisa el correo y la contraseña.</div>'; }
 };
 $('lpass').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('lbtn').click(); });
 
@@ -229,7 +230,7 @@ function pintar(){
   lista = lista.slice().sort(function(a,b){ return (b.urgente?1:0)-(a.urgente?1:0) || String(a.creado).localeCompare(String(b.creado)); });
   if(PESTANA === 'todos' || PESTANA === 'listos') lista.reverse();
   var h = '<div class="fila" style="margin-bottom:12px;align-items:center"><input class="buscar" id="busca" placeholder="Buscar por invitación, cliente o texto" value="'+esc(BUSCA)+'"><div style="flex:0 0 auto"><button class="btn sec chico" id="refrescar">Actualizar</button></div></div>';
-  h += lista.length ? lista.map(tarjeta).join('') : '<div class="vacio">No hay pedidos acá.</div>';
+  h += lista.length ? lista.map(tarjeta).join('') : '<div class="vacio">No hay pedidos aquí.</div>';
   $('vista').innerHTML = h;
   $('busca').oninput = function(){ BUSCA = this.value; var pos = this.selectionStart; pintar(); var b = $('busca'); b.focus(); try{ b.setSelectionRange(pos,pos); }catch(e){} };
   $('refrescar').onclick = recargar;
@@ -255,7 +256,7 @@ function tarjeta(p){
   if(p.adjuntos && p.adjuntos.length) h += '<div class="adj">'+p.adjuntos.map(function(u){ return miniAdjunto(u); }).join('')+'</div>';
   var cop = (p.copias||[]).filter(function(c){ return !c.deshecha; });
   if(cop.length) h += '<div class="hecho"><b>Cambios guardados en la invitación</b> (con copia de cómo estaba):'+cop.map(function(c){ return '<div>'+esc(fecha(c.f))+(c.motivo?' · '+esc(c.motivo):'')+'</div>'; }).join('')+'</div>';
-  if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+esc(n.texto)+'</div>'; }).join('')+'</div>';
+  if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+linkear(esc(n.texto))+'</div>'; }).join('')+'</div>';
   var puedeTipo = YO.rol !== 'aylen';
   h += '<div class="acciones">';
   if(p.estado === 'para-aprobar') h += '<button class="btn chico" data-a="aprobar">Aprobar · listo para entregar</button>';
@@ -293,7 +294,7 @@ function enganchar(p){
     if(!confirm('¿Volver la invitación a como estaba antes del último cambio?')) return;
     this.disabled = true; aviso('Deshaciendo…');
     try { var j = await llamar({accion:'deshacer', id:p.id}); PEDIDOS = PEDIDOS.map(function(x){ return x.id === p.id ? j.pedido : x; }); aviso('Listo: la invitación volvió a como estaba.'); pintar(); }
-    catch(e){ aviso('No se pudo deshacer ('+esc(e.message)+'). Avisale a Maki.', true); this.disabled = false; }
+    catch(e){ aviso('No se pudo deshacer ('+esc(e.message)+'). Avísale a Maki.', true); this.disabled = false; }
   };
   q('nota').onclick = function(){
     caja.innerHTML = '<label>Nota</label><textarea style="min-height:80px"></textarea><div class="acciones"><button class="btn chico">Guardar nota</button><button class="btn sec chico">Cancelar</button></div>';
@@ -302,11 +303,17 @@ function enganchar(p){
     b[1].onclick = function(){ caja.innerHTML=''; };
   };
   q('falta').onclick = function(){
-    caja.innerHTML = '<label>¿Qué falta o qué no está claro? (se le pregunta a la clienta)</label><textarea style="min-height:80px">'+esc(p.faltaInfo||'')+'</textarea><div class="acciones"><button class="btn chico">Guardar</button><button class="btn sec chico">Ya está completo</button><button class="btn sec chico">Cancelar</button></div>';
-    var t = caja.querySelector('textarea'), b = caja.querySelectorAll('button'); t.focus();
+    var conRespuesta = !!p.faltaInfo;
+    caja.innerHTML = '<label>¿Qué falta o qué no está claro? (se le pregunta a la clienta)</label><textarea style="min-height:80px">'+esc(p.faltaInfo||'')+'</textarea>'+
+      (conRespuesta ? '<label>Lo que respondió la clienta (pégalo aquí y Claude lo retoma; si mandó archivos, súbelos con «Adjuntar archivo»)</label><textarea class="resp" style="min-height:80px" placeholder="Pega aquí la respuesta"></textarea>' : '')+
+      '<div class="acciones"><button class="btn chico">Guardar la pregunta</button>'+(conRespuesta ? '<button class="btn chico">Mandar la respuesta a Claude</button>' : '')+'<button class="btn sec chico">Cancelar</button></div>';
+    var t = caja.querySelector('textarea'), r = caja.querySelector('textarea.resp'), b = caja.querySelectorAll('button'); (r || t).focus();
     b[0].onclick = function(){ guardar(p.id, {faltaInfo:t.value}); };
-    b[1].onclick = function(){ guardar(p.id, {faltaInfo:'', estado: p.estado==='falta-info' ? 'nuevo' : p.estado}); };
-    b[2].onclick = function(){ caja.innerHTML=''; };
+    if(conRespuesta) b[1].onclick = function(){
+      var v = r.value.trim(); if(!v){ aviso('Pega primero lo que respondió la clienta.', true); r.focus(); return; }
+      guardar(p.id, {nota:'Respuesta de la clienta: '+v, faltaInfo:'', estado:'nuevo'});
+    };
+    b[b.length-1].onclick = function(){ caja.innerHTML=''; };
   };
 }
 async function guardar(id, cambios){
@@ -315,7 +322,7 @@ async function guardar(id, cambios){
     var j = await llamar(Object.assign({accion:'actualizar', id:id}, cambios));
     PEDIDOS = PEDIDOS.map(function(p){ return p.id === id ? j.pedido : p; });
     aviso(''); pintar();
-  } catch(e){ aviso('No se guardó ('+esc(e.message)+'). Probá de nuevo.', true); }
+  } catch(e){ aviso('No se guardó ('+esc(e.message)+'). Intenta de nuevo.', true); }
 }
 
 /* ---------- nuevo pedido ---------- */
@@ -326,9 +333,9 @@ function pintarNuevo(){
   ADJ = [];
   $('vista').innerHTML =
     '<div class="caja"><h2 style="font-size:20px">Nuevo pedido de ajustes</h2>'+
-    '<p class="meta">Pegá tal cual lo que mandó la clienta. Este paso no cambia la invitación: sólo deja el pedido en la cola.</p>'+
+    '<p class="meta">Pega tal cual lo que mandó la clienta. Este paso no cambia la invitación: sólo deja el pedido en la cola.</p>'+
     '<label for="nslug">Invitación (el código del link, ej. 1-arya)</label><input id="nslug" placeholder="ej. karla-estefani"><div class="evinfo" id="nev"></div>'+
-    '<label for="ntxt">Qué pide</label><textarea id="ntxt" placeholder="Pegá acá el mensaje de la clienta"></textarea>'+
+    '<label for="ntxt">Qué pide</label><textarea id="ntxt" placeholder="Pega aquí el mensaje de la clienta"></textarea>'+
     '<label>Capturas, fotos o archivos de la clienta (Word, PDF, audios… opcional)</label><input type="file" id="nfile" accept="'+ACEPTA+'" multiple><div class="prev" id="nprev"></div>'+
     '<label for="ntipo">Tipo de diseño</label><select id="ntipo"><option value="catalogo">Diseño de catálogo · lo procesa la plataforma</option><option value="personalizado">Diseño personalizado · va a Aylen</option></select>'+
     '<div class="sug" id="nsug"></div>'+
@@ -339,7 +346,7 @@ function pintarNuevo(){
   $('ntxt').oninput = function(){
     var s = sugerir(this.value);
     if(!tocoTipo) $('ntipo').value = s;
-    $('nsug').textContent = this.value.trim() ? (s==='personalizado' ? 'Por lo que dice, parece un diseño personalizado (va a Aylen). Si no, cambialo.' : 'Por lo que dice, parece un ajuste de catálogo. Si es un diseño a medida, cambialo.') : '';
+    $('nsug').textContent = this.value.trim() ? (s==='personalizado' ? 'Por lo que dice, parece un diseño personalizado (va a Aylen). Si no, cámbialo.' : 'Por lo que dice, parece un ajuste de catálogo. Si es un diseño a medida, cámbialo.') : '';
   };
   var tEv = null;
   $('nslug').oninput = function(){
@@ -350,7 +357,7 @@ function pintarNuevo(){
     tEv = setTimeout(async function(){
       try { var j = await llamar({accion:'evento', slug:v}); var e = j.evento||{};
         if(e.existe){ $('nev').className='evinfo ok'; $('nev').textContent = '✓ '+[e.n1,e.n2].filter(Boolean).join(' y ')+(e.coleccion?' · '+e.coleccion:''); }
-        else { $('nev').className='evinfo mal'; $('nev').textContent = 'No encuentro esa invitación. Revisá el código.'; }
+        else { $('nev').className='evinfo mal'; $('nev').textContent = 'No encuentro esa invitación. Revisa el código.'; }
       } catch(err){}
     }, 500);
   };
@@ -372,7 +379,7 @@ function pintarNuevo(){
       aviso('Pedido cargado. Quedó en «'+(j.pedido.tipo==='personalizado'?'Personalizados (Aylen)':'Catálogo (plataforma)')+'».');
       PESTANA = j.pedido.tipo === 'personalizado' ? 'aylen' : 'plataforma';
       pintar();
-    } catch(e){ aviso('No se cargó ('+esc(e.message)+'). Probá de nuevo.', true); this.disabled = false; }
+    } catch(e){ aviso('No se cargó ('+esc(e.message)+'). Intenta de nuevo.', true); this.disabled = false; }
   };
 }
 })();
