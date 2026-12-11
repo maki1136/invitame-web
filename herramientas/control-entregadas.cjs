@@ -32,8 +32,12 @@ const RELOJ = new Date('2026-12-11T15:00:00Z');
 async function entregadas() {
   if (process.env.SLUGS) return process.env.SLUGS.split(',').map(s => ({ slug: s.trim() })).filter(x => x.slug);
   if (!KEY) throw new Error('Falta TALLER_ROBOT (o SLUGS=a,b,c).');
-  const r = await fetch(VIVO + '/taller-api.php', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Taller-Robot': KEY }, body: JSON.stringify({ accion: 'entregadas', max: CANT }) });
-  const j = await r.json();
+  let j = {};
+  for (const base of [VIVO, PRUEBA]) {          // la primera vez la acción existe sólo en prueba
+    const r = await fetch(base + '/taller-api.php', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Taller-Robot': KEY }, body: JSON.stringify({ accion: 'entregadas', max: CANT }) });
+    try { j = await r.json(); } catch (e) { j = {}; }
+    if (j.ok) break;
+  }
   if (!j.ok) throw new Error('La lista de entregadas falló: ' + JSON.stringify(j));
   return j.entregadas;
 }
