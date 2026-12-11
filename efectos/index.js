@@ -773,7 +773,8 @@
     '/efectos/portada-foto-propia.js', /* 11/11: la foto de portada subida gana al video de la muestra */
     '/efectos/textura-propia.js', /* 12/11: textura de fondo subida por el equipo */
     '/efectos/etiquetas-banco.js', /* 10/11: CLABE / Titular / Banco con palabras propias */
-    '/efectos/banco-segunda.js', '/efectos/panel-banco-segunda.js', /* 8/12: segunda cuenta para transferencias (fx.banco2) — cinthya-y-daniel */
+    '/efectos/banco-segunda.js', '/efectos/panel-banco-segunda.js',
+    '/efectos/galeria-segunda.js', '/efectos/panel-galeria-segunda.js', /* 11/12: segunda galería de fotos (fx.galeria2) — dinorah-naomi */ /* 8/12: segunda cuenta para transferencias (fx.banco2) — cinthya-y-daniel */
     '/efectos/trivia-aparte.js', '/efectos/panel-trivia-aparte.js', /* 8/12: la trivia sólo con link aparte (&trivia=1) — karla-estefani */
     '/efectos/portada-brillo.js', /* 9/12: brillo y contraste de la foto/video de portada (fx.portadaFoto.brilloFoto) — sofi */
     '/efectos/video-mas-formatos.js',
