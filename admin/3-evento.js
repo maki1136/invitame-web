@@ -613,7 +613,7 @@
   // encima ignoraba la columna de restricción alimentaria. Ahora los dos caminos
   // pasan por _cargarFilas (anti-duplicados + aviso + restricción).
   function impcsv(){
-    const filas=el('csv').value.split(/\r?\n/).filter(l=>l.trim()!=='').map(_parseCSVline);
+    const _ls=el('csv').value.split(/\r?\n/).filter(l=>l.trim()!=='');const _sp=_sepDe(_ls);const filas=_ls.map(l=>_parseCSVline(l,_sp));
     el('csv').value='';
     if(!filas.length){ alert('Pegá la lista primero: un invitado por renglón, separando con comas (Nombre, Personas, Mesa).'); return; }
     _cargarFilas(filas);
@@ -627,7 +627,13 @@
       ['Abuela Rosa','1','1','Menú vegetariano']];
     _bajar('plantilla-invitados.csv', filas.map(f=>f.map(x=>/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x).join(',')).join('\n'));
   }
-  function _parseCSVline(line){const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else{if(ch==='"')q=true;else if(ch===',' ){out.push(cur);cur='';}else cur+=ch;}}out.push(cur);return out;}
+  /* 11/12 (Jazmín, isabela): el Excel en español guarda el CSV con «;» (y al pegar
+     desde Excel vienen tabulaciones). Se leía sólo la coma: el nombre quedaba
+     «AMAIRANY ;1» y las personas en 1. Ahora se detecta el separador del archivo. */
+  function _sepDe(lineas){let c=0,pc=0,t=0;(lineas||[]).slice(0,30).forEach(l=>{l=String(l||'');c+=(l.match(/,/g)||[]).length;pc+=(l.match(/;/g)||[]).length;t+=(l.match(/\t/g)||[]).length;});return t>c&&t>=pc?'\t':(pc>c?';':',');}
+  function _parseCSVline(line,sep){sep=sep||_sepDe([line]);const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else{if(ch==='"')q=true;else if(ch===sep){out.push(cur);cur='';}else cur+=ch;}}out.push(cur);return out;}
+  /* y arregla los que ya quedaron mal cargados así («NOMBRE ;personas;mesa»), sin tocarles el link */
+  function _repararSeparador(){let n=0;(D.invitados||[]).forEach(g=>{const nom=String(g.n||'');if(nom.indexOf(';')<0)return;const pz=nom.split(';').map(x=>x.trim());if(!pz[0])return;g.n=pz[0];if(pz[1]&&!isNaN(parseInt(pz[1],10)))g.p=String(parseInt(pz[1],10));if(pz[2]&&(!g.m||g.m==='-'))g.m=pz[2];n++;});return n;}
   /* ★ 18/11/2026 (Jazmín, Chris & Adreily: «hay que pedirle a Claude que suba ese
      listado… ya probamos y no se sube»). Se leía SÓLO la plantilla exacta: nombres en
      la columna A y el encabezado en la fila 1. La lista que manda el cliente casi
@@ -655,6 +661,7 @@
     return {ini:0,n:cN,p:cP,m:(cP!=null?cP+1:cN+2),r:null};
   }
   function _cargarFilas(filas){
+    const _arr=_repararSeparador();
     const C=_detectarColumnas(filas||[]);
     let ini=C.ini;
     const _esTotal=s=>/^(total|totales|suma|subtotal)\b/i.test(s);
@@ -673,6 +680,7 @@
       D.invitados.push({n:nom,p:per,m:((vM!=null&&vM!=='')?vM:'-').toString().trim(),restriccion:(vR||'').toString().trim(),t:nuevoTokenSeguro()});n++;}
     renderGuests();
     let msg;
+    if(_arr) setTimeout(()=>alert('Además arreglé '+_arr+' invitados que estaban cargados con «;» en el nombre (nombre, personas y mesa). Sus links siguen siendo los mismos. Tocá "Guardar y publicar".'),50);
     if(n>0){ msg='Se cargaron '+n+' invitados.';
       if(repes.length) msg+='\n\nSalteé '+repes.length+' que ya estaban en la lista:\n· '+repes.slice(0,8).join('\n· ')+(repes.length>8?'\n…y más':'');
       msg+='\n\nRevisá la lista y tocá "Guardar y publicar" para activar todos los links.';
@@ -686,7 +694,7 @@
     if(nom.endsWith('.xlsx')||nom.endsWith('.xls')){
       _cargarSheetJS(function(){const rd=new FileReader();rd.onload=function(e){try{const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];const filas=XLSX.utils.sheet_to_json(ws,{header:1});_cargarFilas(filas);}catch(err){alert('No pude leer el Excel. Probá guardarlo como CSV.');}inp.value='';};rd.readAsArrayBuffer(f);});
     }else{
-      const rd=new FileReader();rd.onload=function(e){const txt=e.target.result.replace(/\r/g,'');const filas=txt.split('\n').filter(l=>l.trim()!=='').map(_parseCSVline);_cargarFilas(filas);inp.value='';};rd.readAsText(f);
+      const rd=new FileReader();rd.onload=function(e){const txt=e.target.result.replace(/\r/g,'');const _ls=txt.split('\n').filter(l=>l.trim()!=='');const _sp=_sepDe(_ls);const filas=_ls.map(l=>_parseCSVline(l,_sp));_cargarFilas(filas);inp.value='';};rd.readAsText(f);
     }
   }
   function exportarLinks(){
