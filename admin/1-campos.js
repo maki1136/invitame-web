@@ -347,7 +347,7 @@
       '<div class="grp"><label>Usuario asignado</label><select onchange="setB(\'c_usuario-asignado\',this.value)">'+_usuarios.map(function(u){return '<option'+((D['c_usuario-asignado']===u)?' selected':'')+'>'+u+'</option>';}).join('')+'</select></div></div>'+
       '<div class="two"><div class="grp"><label>Protagonista 1 (nombre)</label><input type="text" value="'+String(D.n1||'').replace(/"/g,'&quot;')+'" oninput="setB(\'n1\',this.value)" placeholder="María"></div>'+
       '<div class="grp"><label>Protagonista 2 (nombre)</label><input type="text" value="'+String(D.n2||'').replace(/"/g,'&quot;')+'" oninput="setB(\'n2\',this.value)" placeholder="Diego"></div></div>'+
-      '<div class="grp"><label>Dirección del evento (la clave del link) — minúsculas, sin espacios</label><input type="text" value="'+D.slug+'" oninput="D.slug=this.value.toLowerCase().replace(/[^a-z0-9-]+/g,\'-\')" placeholder="maria-y-diego"><div class="hint">Link: invitameok.net/i/?e='+D.slug+'&g=TOKEN</div></div>'+
+      '<div class="grp"><label>Dirección del evento (la clave del link) — minúsculas, sin espacios</label><input type="text" value="'+D.slug+'" oninput="D.slug=this.value.toLowerCase().replace(/[^a-z0-9-]+/g,\'-\');window.__chkSlug&&window.__chkSlug(this)" placeholder="maria-y-diego"><div class="hint">Link: invitameok.net/i/?e='+D.slug+'&g=TOKEN</div><div class="hint slug-rep" style="color:#b3261e;font-weight:700"></div></div>'+
       (D.ver && D.ver!==VERSION
         ? '<div class="grp" style="background:#fff6e5;border:1px solid #f0d9a8;border-radius:10px;padding:12px">'
           +'<label style="color:#8a6d3b">Esta invitación usa el diseño del '+D.ver+'</label>'
@@ -381,3 +381,19 @@
       '<div id="imgedit" class="imgedit" onmousedown="edStart(event)" ontouchstart="edStart(event)"><span class="edtag">Arrastrá para mover</span></div>'+
       '<div class="zoomrow"><span>Zoom</span><input type="range" min="100" max="260" value="'+D.cz+'" oninput="setB(\'cz\',this.value)"></div></div>'+'<div class="grp"><label>Video de portada (opcional) — se reproduce al abrir</label>'+'<div class="file" id="vidbtn" onclick="document.getElementById(\'coverviddile\').click()">'+ICO.subir+' Subir video (.mp4)</div>'+'<input type="file" id="coverviddile" accept="video/*" style="display:none" onchange="subirVideo(this)">'+'<input type="text" value="'+(D.coverVideo||'')+'" oninput="setB(\'coverVideo\',this.value)" placeholder="…o pegá el link del video (.mp4)" style="margin-top:6px">'+'<div class="hint">Si tu Cloudinary no reproduce el video subido, pegá acá un link .mp4.</div>'+'<div class="aviso">'+ICO.alerta+' Dejá este campo <b>vacío</b> si no vas a poner video (queda solo la foto). <b>No dejes el video de ejemplo (la flor)</b>: subí el de la pareja o borralo.</div></div>'+'</div>';
   }
+
+/* ★ 11/12 (Jazmín): mientras se escribe la «Dirección del evento», avisa si ya existe
+   otra invitación con esa dirección (la de la invitación abierta no cuenta). */
+window.__chkSlug=function(inp){
+  clearTimeout(window.__chkSlugT);
+  var box=inp&&inp.parentNode&&inp.parentNode.querySelector('.slug-rep'); if(!box) return;
+  box.textContent='';
+  window.__chkSlugT=setTimeout(async function(){
+    try{
+      var v=(D.slug||'').trim(), ab=(new URLSearchParams(location.search).get('e')||'').trim();
+      if(!v||v===ab||!window.INV||!INV.ok) return;
+      var o=await INV.getEvento(v);
+      if(o&&(D.slug||'').trim()===v) box.textContent='⚠️ Ya existe otra invitación con esta dirección ('+([o.n1,o.n2].filter(Boolean).join(' y ')||v)+'). Elegí otra o se pisa.';
+    }catch(e){}
+  },600);
+};

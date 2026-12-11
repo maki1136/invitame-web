@@ -232,7 +232,7 @@
     const ns=nuevo.toLowerCase().replace(/[^a-z0-9-]+/g,'-');
     try{
       const existe=await INV.getEvento(ns);
-      if(existe && !confirm('Ya existe una invitación en "'+ns+'". ¿La querés sobrescribir?')) return;
+      if(existe){ alert('⚠️ Ya existe una invitación con la dirección «'+ns+'». No la piso: elegí otra dirección para la copia.'); return; }
       const {invitados, ...cfg}=D;
       let nEvento; try{ const _all=await INV.exportAll(); const _mx=_all.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0); nEvento=_mx+1; }catch(_e){ nEvento=(parseInt(D.nEvento,10)||1)+1; }
       /* ⚠️ LOS NÚMEROS DE SEGUIMIENTO NO SE COPIAN. El nº de evento y el nº de

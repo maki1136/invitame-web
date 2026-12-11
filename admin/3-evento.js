@@ -670,18 +670,33 @@
     // evento había el doble de pases. Ahora los repetidos se saltean y se avisa.
     const _norm=s=>(s||'').toString().trim().toLowerCase().replace(/\s+/g,' ');
     const yaEstan=new Set(D.invitados.map(g=>_norm(g.n)));
-    let n=0, repes=[];
+    let n=0, repes=[], actualizados=[];
     for(let i=ini;i<filas.length;i++){const c=filas[i];if(!c)continue;const nom=(c[C.n]||'').toString().trim().replace(/\s+/g,' ');if(!nom||_esTotal(nom)||!isNaN(Number(nom)))continue;
       const k=_norm(nom);
-      if(yaEstan.has(k)){ repes.push(nom); continue; }
+      if(yaEstan.has(k)){
+        /* ★ 11/12 (Jazmín: «la carga mal»): si vuelve a subir la lista, al que ya estaba se le
+           actualizan personas y mesa con lo del archivo (mismo link). Antes se salteaba y
+           quedaba con lo viejo. */
+        const _g=D.invitados.find(x=>_norm(x.n)===k);
+        const _vP=C.p!=null?c[C.p]:null, _vM=C.m!=null?c[C.m]:null;
+        let _cambio=false;
+        if(_g){
+          if(_vP!=null&&_vP!==''&&!isNaN(parseInt(_vP,10))&&String(parseInt(_vP,10))!==String(_g.p)){ _g.p=String(parseInt(_vP,10)); _cambio=true; }
+          if(_vM!=null&&String(_vM).trim()!==''&&String(_vM).trim()!==String(_g.m||'')){ _g.m=String(_vM).trim(); _cambio=true; }
+        }
+        if(_cambio) actualizados.push(nom); else repes.push(nom);
+        continue;
+      }
       yaEstan.add(k);
       const vP=C.p!=null?c[C.p]:null, vM=C.m!=null?c[C.m]:null, vR=C.r!=null?c[C.r]:null;
       const per=(vP!=null&&vP!==''&&!isNaN(parseInt(vP,10)))?String(parseInt(vP,10)):'1';
       D.invitados.push({n:nom,p:per,m:((vM!=null&&vM!=='')?vM:'-').toString().trim(),restriccion:(vR||'').toString().trim(),t:nuevoTokenSeguro()});n++;}
     renderGuests();
     let msg;
-    if(_arr) setTimeout(()=>alert('Además arreglé '+_arr+' invitados que estaban cargados con «;» en el nombre (nombre, personas y mesa). Sus links siguen siendo los mismos. Tocá "Guardar y publicar".'),50);
-    if(n>0){ msg='Se cargaron '+n+' invitados.';
+    const _act=actualizados.length?('\n\nActualicé personas o mesa de '+actualizados.length+' que ya estaban (mismo link):\n· '+actualizados.slice(0,8).join('\n· ')+(actualizados.length>8?'\n…y más':'')):'';
+    const _rep=_arr?('\n\nArreglé '+_arr+' invitados que estaban cargados con «;» en el nombre.'):'';
+    if(!n&&(actualizados.length||_arr)){ alert(('Listo.'+_rep+_act+'\n\nTocá "Guardar y publicar" para que se vea en los pases.').trim()); renderGuests(); return; }
+    if(n>0){ msg='Se cargaron '+n+' invitados.'+_rep+_act;
       if(repes.length) msg+='\n\nSalteé '+repes.length+' que ya estaban en la lista:\n· '+repes.slice(0,8).join('\n· ')+(repes.length>8?'\n…y más':'');
       msg+='\n\nRevisá la lista y tocá "Guardar y publicar" para activar todos los links.';
     } else if(repes.length){ msg='Esos '+repes.length+' invitados YA estaban cargados, así que no agregué ninguno.\n\nSi querés cargarlos igual (por ejemplo dos familias con el mismo apellido), cambiales un poco el nombre.';
@@ -728,11 +743,33 @@
       /* ★ 16/10: «2 de 4» cuando confirmaron menos que los pases */
       const _pp=parseInt(g.p,10)||0, _rp=parseInt(g.rsvpPersonas,10)||0;
       const cuantos=(g.rsvp==='confirmado'&&_rp)?(' ('+_rp+(_pp&&_rp<_pp?' de '+_pp+', '+(_pp-_rp)+' sin confirmar':'')+')'):'';
-      return '<div class="guest"><b>'+g.n+'</b>'+
+      return '<div class="guest"><input type="checkbox" class="g-sel" data-i="'+i+'" '+(_SELG.has(g.t||('i'+i))?'checked ':'')+'onchange="selGuest('+i+',this.checked)" style="width:18px;height:18px;margin-right:8px;flex:0 0 auto"><b>'+g.n+'</b>'+
       '<span title="'+r[1]+'" style="font-size:12px;font-weight:800;color:'+r[2]+';margin-left:8px;white-space:nowrap">'+r[0]+' '+r[1]+cuantos+'</span>'+
       '<button class="lnk" style="margin-left:auto;color:#6D1233" onclick="navigator.clipboard.writeText(\''+url+'\');this.textContent=\'¡copiado!\';setTimeout(()=>this.innerHTML=ICO.enlace+\' copiar link\',1500)">'+ICO.enlace+' copiar link</button>'+
       '<a class="lnk" href="'+url+'" target="_blank" style="text-decoration:none;color:#6D1233">'+ICO.ojo+' ver</a>'+
-      '<span class="x" onclick="delGuest('+i+')">'+ICO.equis+'</span></div>';}).join('')||'<div class="hint">Todavía no cargaste invitados. (Los links quedan activos después de \'Guardar y publicar\'.)</div>';}
+      '<span class="x" onclick="delGuest('+i+')">'+ICO.equis+'</span></div>';}).join('')||'<div class="hint">Todavía no cargaste invitados. (Los links quedan activos después de \'Guardar y publicar\'.)</div>';
+    /* ★ 11/12 (Jazmín: «que pueda seleccionar varios contactos y borrarlos»): barra de selección */
+    if(D.invitados.length){ const _n=_cuantosSel();
+      el('guests').insertAdjacentHTML('afterbegin','<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;padding:8px 10px;background:#f7f2ec;border-radius:10px">'+
+        '<label style="display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700;cursor:pointer"><input type="checkbox" '+(_n&&_n===D.invitados.length?'checked ':'')+'onchange="selTodos(this.checked)" style="width:18px;height:18px"> Seleccionar todos</label>'+
+        (_n?'<button class="lnk" style="color:#b3261e;font-weight:800" onclick="borrarSel()">'+ICO.equis+' Borrar seleccionados ('+_n+')</button>':'<span class="hint" style="margin:0">Marcá los invitados que quieras borrar juntos.</span>')+'</div>'); }
+  }
+  const _SELG=new Set();
+  function _claveG(g,i){ return g.t||('i'+i); }
+  function _cuantosSel(){ return D.invitados.filter((g,i)=>_SELG.has(_claveG(g,i))).length; }
+  function selGuest(i,on){ const g=D.invitados[i]; if(!g) return; const k=_claveG(g,i); if(on) _SELG.add(k); else _SELG.delete(k); renderGuests(); }
+  function selTodos(on){ _SELG.clear(); if(on) D.invitados.forEach((g,i)=>_SELG.add(_claveG(g,i))); renderGuests(); }
+  function borrarSel(){
+    const sel=D.invitados.map((g,i)=>[g,i]).filter(([g,i])=>_SELG.has(_claveG(g,i)));
+    if(!sel.length) return;
+    const conf=sel.filter(([g])=>g.rsvp==='confirmado').length;
+    if(!confirm('¿Borrar '+sel.length+' invitado'+(sel.length>1?'s':'')+'?'+(conf?'\n\n⚠️ '+conf+' ya confirmaron asistencia.':'')+'\n\nSus links van a dejar de funcionar cuando toques «Guardar y publicar».')) return;
+    const fuera=new Set(sel.map(([g,i])=>_claveG(g,i)));
+    sel.forEach(([g])=>{ if(g.t) _borrados.push(g.t); });
+    D.invitados=D.invitados.filter((g,i)=>!fuera.has(_claveG(g,i)));
+    _SELG.clear(); renderGuests();
+  }
+  window.selGuest=selGuest; window.selTodos=selTodos; window.borrarSel=borrarSel;
   // ==== GUARDAR/PUBLICAR EN FIREBASE (de verdad) ====
   const BASEURL="https://invitameok.net/i/";
   // ¿Quedó algo del ejemplo sin cambiar? El panel arranca con la demo cargada,
@@ -973,6 +1010,21 @@
     const slug=(D.slug||"").trim();
     if(!D.nEvento){ try{ const _all=await INV.exportAll(); const _mx=_all.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0); D.nEvento=_mx+1; }catch(_e){ D.nEvento=1; } }
     if(!slug){alert("Poné la 'Dirección del evento' en la pestaña PRINCIPAL (ej: maria-y-diego).");return;}
+    /* ★ 11/12 (Jazmín: «quiero que la plataforma avise cuando el nombre esté repetido… ayer el
+       problema fue porque las dos invitaciones tenían el mismo nombre» — Vale armó una nueva
+       con la dirección «sofi» y pisó la de otra clienta). Si la dirección NO es la de la
+       invitación que se abrió, y ya existe otra con esa dirección, NO se guarda. */
+    try{
+      const _abierta=(new URLSearchParams(location.search).get('e')||'').trim();
+      if(slug!==_abierta){
+        const _otra=await INV.getEvento(slug);
+        if(_otra){
+          const _quien=[_otra.n1,_otra.n2].filter(Boolean).join(' y ')||slug;
+          alert('⚠️ Ya existe otra invitación con la dirección «'+slug+'» ('+_quien+').\n\nNo la guardé, para no pisarla.\n\nCambiá la «Dirección del evento» en la pestaña PRINCIPAL por una que no exista (por ejemplo «'+slug+'-xv» o con el apellido) y volvé a tocar «Guardar y publicar».');
+          return;
+        }
+      }
+    }catch(_e){ console.warn('chequeo de dirección repetida',_e); }
     // Nunca publicar el video de ejemplo (la flor de MDN)
     if(/interactive-examples|flower\.mp4/i.test(D.coverVideo||'')){
       D.coverVideo='';
