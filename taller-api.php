@@ -37,8 +37,15 @@ $EQUIPO = array(
   'ppau.lopez222@gmail.com'   => array('rol' => 'paula',  'nombre' => 'Paula'),
   'acunavaleria610@gmail.com' => array('rol' => 'valeria', 'nombre' => 'Valeria'),
 );
-$ESTADOS = array('nuevo', 'en-proceso', 'falta-info', 'para-aprobar', 'terminado', 'entregado', 'cancelado');
+$ESTADOS = array('nuevo', 'en-proceso', 'falta-info', 'para-aprobar', 'terminado', 'aprobado', 'entregado', 'cancelado');
 $TIPOS   = array('catalogo', 'personalizado');
+/* 11/12 (documento de Jazmín «Taller de diseño»): tres sectores. Los pedidos viejos son
+   todos modificaciones. `tipo` sigue diciendo si la invitación es de catálogo o a medida
+   (en una modificación, de qué sector viene la original). */
+$SECTORES = array('predisenada', 'personalizada', 'modificacion');
+$DISENADORAS = array('Claude', 'Aylen', 'Paula', 'Valeria', 'Jazmín', 'Maki');
+function sectorDe($p) { $s = (string)($p['sector'] ?? ''); return $s !== '' ? $s : 'modificacion'; }
+function esDeAylen($p) { return ($p['tipo'] ?? '') === 'personalizado' || sectorDe($p) === 'personalizada' || ($p['asignada'] ?? '') === 'Aylen'; }
 
 /* Archivos que mandan las clientas (Word, PDF, audios…): llegan como multipart, hasta 40 MB
    (Jazmín, 11/12/2026: «hay clientes que envían archivos con los ajustes… estaría bueno que
@@ -267,9 +274,73 @@ if ($accion === 'archivo') {
   readfile($ruta); exit;
 }
 
+/* 11/12 · SECTOR PREDISEÑADAS QUE ENTRAN SOLAS (documento de Jazmín: «recibir automáticamente»).
+   Cuando una clienta manda el formulario, solicitud-crear.php arma su invitación en estado
+   «por-revisar». Acá, cada vez que alguien abre el Taller (como mucho cada 3 minutos):
+   · cada invitación «por-revisar» creada desde el 12/12/2026 (y de los últimos 45 días) sin pedido
+     → se crea el pedido en Prediseñadas, con el diseño que eligió (`tpl`) y su paquete;
+   · cada pedido de Prediseñadas cuya invitación ya está «entregada» → pasa a Finalizado.
+   No toca las invitaciones: solo los pedidos del Taller. */
+function sincronizar($forzar, $soloContar = false) {
+  global $FS, $auth;
+  if (!$auth) return array('ok' => false, 'error' => 'sin-sistema');
+  $marca = carpeta() . '/.sync';
+  if (!$forzar && !$soloContar && is_file($marca) && time() - filemtime($marca) < 180) return array('ok' => true, 'salteado' => true);
+  if (!$soloContar) @touch($marca);
+  $ped = todos(); $porSlug = array();
+  foreach ($ped as $p) { $sl = (string)($p['slug'] ?? ''); if ($sl !== '' && sectorDe($p) !== 'modificacion') $porSlug[$sl][] = $p; }
+  /* Sólo las que llegan desde que se prendió esto (12/12/2026): las 31 «por revisar» viejas
+     (pruebas, duplicados, pedidos que quizás ya se resolvieron) las revisa Jazmín a mano. */
+  $desde = max('2026-12-12T02:00:00Z', gmdate('Y-m-d\TH:i:s\Z', time() - 45 * 86400));
+  $nuevos = array(); $finalizados = array(); $pt = '';
+  for ($i = 0; $i < 40; $i++) {
+    $u = $FS . 'inv_eventos?pageSize=300&mask.fieldPaths=estado&mask.fieldPaths=n1&mask.fieldPaths=n2&mask.fieldPaths=tpl&mask.fieldPaths=fecha&mask.fieldPaths=tipoEvento&mask.fieldPaths=fx.paquete' . ($pt !== '' ? '&pageToken=' . rawurlencode($pt) : '');
+    list($r, $c) = pedir($u, 'GET', null, $auth);
+    if ($c != 200) return array('ok' => false, 'error' => 'no-se-pudo-listar', 'cod' => $c);
+    $j = json_decode($r, true);
+    foreach (($j['documents'] ?? array()) as $d) {
+      $f = $d['fields'] ?? array(); $g = function ($k) use ($f) { return isset($f[$k]) ? deFirestore($f[$k]) : ''; };
+      $slug = basename($d['name']); $est = (string)$g('estado');
+      if ($est === 'por-revisar' && empty($porSlug[$slug]) && (string)($d['createTime'] ?? '') >= $desde) {
+        $fx = $g('fx'); $plan = is_array($fx) ? (string)(($fx['paquete'] ?? array())['plan'] ?? '') : '';
+        $nuevos[] = array('slug' => $slug, 'n1' => (string)$g('n1'), 'n2' => (string)$g('n2'), 'tpl' => (string)$g('tpl'), 'fecha' => substr((string)$g('fecha'), 0, 10), 'tipoEvento' => (string)$g('tipoEvento'), 'plan' => $plan, 'creada' => (string)($d['createTime'] ?? ''));
+      }
+      if ($est === 'entregada' && !empty($porSlug[$slug])) {
+        foreach ($porSlug[$slug] as $p) if (sectorDe($p) === 'predisenada' && !in_array($p['estado'] ?? '', array('entregado', 'cancelado'), true)) $finalizados[] = $p;
+      }
+    }
+    $pt = (string)($j['nextPageToken'] ?? ''); if ($pt === '') break;
+  }
+  if ($soloContar) return array('ok' => true, 'nuevos' => $nuevos, 'finalizar' => array_map(function ($p) { return $p['id']; }, $finalizados));
+  foreach ($nuevos as $n) {
+    $id = gmdate('ymd-His') . '-' . codigo(4);
+    $nom = trim($n['n1'] . ($n['n2'] !== '' ? ' y ' . $n['n2'] : ''));
+    $txt = 'Llegó por el formulario: ' . ($nom ?: $n['slug']) . ($n['tipoEvento'] ? ' (' . $n['tipoEvento'] . ')' : '') .
+      ($n['fecha'] ? ', fiesta el ' . $n['fecha'] : '') . '. Diseño elegido: ' . ($n['tpl'] ?: 'no dice') .
+      ($n['plan'] ? '. Paquete: ' . $n['plan'] : '') . '. La invitación ya se armó sola y está «por revisar»: hay que revisarla, completar lo que falte y entregarla desde el panel.';
+    $doc = array('id' => $id, 'creado' => gmdate('Y-m-d\TH:i:s\Z'), 'creadoPor' => 'Formulario de la clienta',
+      'slug' => $n['slug'], 'evento' => evento($n['slug']) ?: array(), 'cliente' => '', 'texto' => $txt, 'adjuntos' => array(),
+      'tipo' => 'catalogo', 'tipoSugerido' => 'catalogo', 'sector' => 'predisenada', 'diseno' => $n['tpl'],
+      'estado' => 'nuevo', 'asignada' => 'Claude', 'urgente' => false, 'faltaInfo' => '', 'notas' => array(), 'historial' => array(), 'automatico' => true);
+    hist($doc, 'Entró solo desde el formulario de la clienta (invitación «por revisar»)');
+    guardar($id, $doc);
+    usleep(20000);
+  }
+  foreach ($finalizados as $p) {
+    $p['estado'] = 'entregado'; hist($p, 'La invitación se entregó desde el panel: pedido finalizado');
+    $p['actualizado'] = gmdate('Y-m-d\TH:i:s\Z'); guardar($p['id'], $p);
+  }
+  return array('ok' => true, 'creados' => count($nuevos), 'finalizados' => count($finalizados));
+}
+if ($accion === 'sincronizar') {
+  if (!in_array($YO['rol'], array('robot', 'duena', 'jazmin'), true)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  salir(sincronizar(true, !empty($in['soloContar'])));
+}
+
 if ($accion === 'listar') {
+  sincronizar(false);
   $l = todos();
-  if ($YO['rol'] === 'aylen') $l = array_values(array_filter($l, function ($p) { return ($p['tipo'] ?? '') === 'personalizado'; }));
+  if ($YO['rol'] === 'aylen') $l = array_values(array_filter($l, 'esDeAylen'));
   salir(array('ok' => true, 'yo' => $YO, 'pedidos' => $l, 'guardado' => $MODO ?: 'archivo'));
 }
 
@@ -292,16 +363,23 @@ if ($accion === 'crear') {
   $tipo = (string)($in['tipo'] ?? '');
   $sug = sugerirTipo($texto);
   if (!in_array($tipo, $TIPOS, true)) $tipo = $sug;
+  $sector = (string)($in['sector'] ?? 'modificacion');
+  if (!in_array($sector, $SECTORES, true)) $sector = 'modificacion';
+  if ($sector === 'predisenada') $tipo = 'catalogo';
+  if ($sector === 'personalizada') $tipo = 'personalizado';
+  $asig = (string)($in['asignada'] ?? '');
+  if (!in_array($asig, $DISENADORAS, true)) $asig = $tipo === 'personalizado' ? 'Aylen' : 'Claude';
   $ev = $slug !== '' ? evento($slug) : null;
   $id = gmdate('ymd-His') . '-' . codigo(4);
   $doc = array(
     'id' => $id, 'creado' => gmdate('Y-m-d\TH:i:s\Z'), 'creadoPor' => $YO['nombre'],
     'slug' => $slug, 'evento' => $ev ?: array(), 'cliente' => limpio($in['cliente'] ?? '', 120),
     'texto' => $texto, 'adjuntos' => $adj, 'tipo' => $tipo, 'tipoSugerido' => $sug,
-    'estado' => 'nuevo', 'asignada' => $tipo === 'personalizado' ? 'Aylen' : 'Plataforma',
+    'sector' => $sector, 'diseno' => limpio($in['diseno'] ?? '', 120),
+    'estado' => 'nuevo', 'asignada' => $asig,
     'urgente' => !empty($in['urgente']), 'faltaInfo' => '', 'notas' => array(), 'historial' => array(),
   );
-  hist($doc, 'Creó el pedido (' . ($tipo === 'personalizado' ? 'diseño personalizado → Aylen' : 'diseño de catálogo → Plataforma') . ')');
+  hist($doc, 'Creó el pedido (' . array('predisenada' => 'invitación prediseñada', 'personalizada' => 'invitación personalizada', 'modificacion' => 'modificación')[$sector] . ' · asignada a ' . $asig . ')');
   if (!guardar($id, $doc)) salir(array('ok' => false, 'error' => 'no-se-guardo'), 500);
   salir(array('ok' => true, 'pedido' => $doc, 'guardado' => $MODO));
 }
@@ -310,8 +388,25 @@ if ($accion === 'actualizar') {
   $id = preg_replace('/[^a-z0-9-]/', '', (string)($in['id'] ?? ''));
   $doc = $id !== '' ? leer($id) : null;
   if (!$doc) salir(array('ok' => false, 'error' => 'no-existe'), 404);
-  if ($YO['rol'] === 'aylen' && ($doc['tipo'] ?? '') !== 'personalizado') salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  if ($YO['rol'] === 'aylen' && !esDeAylen($doc)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
   $cambios = array();
+  if (isset($in['sector']) && $YO['rol'] !== 'aylen') {
+    $sc = (string)$in['sector'];
+    if (in_array($sc, $SECTORES, true) && sectorDe($doc) !== $sc) {
+      $doc['sector'] = $sc;
+      if ($sc === 'predisenada') $doc['tipo'] = 'catalogo';
+      if ($sc === 'personalizada') $doc['tipo'] = 'personalizado';
+      $cambios[] = 'Pasó al sector ' . array('predisenada' => 'Prediseñadas', 'personalizada' => 'Personalizadas', 'modificacion' => 'Modificaciones')[$sc];
+    }
+  }
+  if (isset($in['asignada'])) {
+    $as = (string)$in['asignada'];
+    if (in_array($as, $DISENADORAS, true) && ($doc['asignada'] ?? '') !== $as) { $doc['asignada'] = $as; $cambios[] = 'Asignado a ' . $as; }
+  }
+  if (isset($in['diseno'])) {
+    $dz = limpio($in['diseno'], 120);
+    if ($dz !== (string)($doc['diseno'] ?? '')) { $doc['diseno'] = $dz; $cambios[] = 'Diseño: ' . ($dz ?: '—'); }
+  }
   if (isset($in['estado'])) {
     $e = (string)$in['estado'];
     if (!in_array($e, $ESTADOS, true)) salir(array('ok' => false, 'error' => 'estado'), 400);
@@ -320,7 +415,7 @@ if ($accion === 'actualizar') {
   if (isset($in['tipo']) && $YO['rol'] !== 'aylen') {
     $t = (string)$in['tipo'];
     if (in_array($t, $TIPOS, true) && ($doc['tipo'] ?? '') !== $t) {
-      $doc['tipo'] = $t; $doc['asignada'] = $t === 'personalizado' ? 'Aylen' : 'Plataforma';
+      $doc['tipo'] = $t; if (!isset($in['asignada'])) $doc['asignada'] = $t === 'personalizado' ? 'Aylen' : 'Claude';
       $cambios[] = 'Pasó a ' . ($t === 'personalizado' ? 'diseño personalizado → Aylen' : 'diseño de catálogo → Plataforma');
     }
   }
@@ -523,7 +618,7 @@ if ($accion === 'deshacer') {
   $id = preg_replace('/[^a-z0-9-]/', '', (string)($in['id'] ?? ''));
   $ped = $id !== '' ? leer($id) : null;
   if (!$ped) salir(array('ok' => false, 'error' => 'no-existe'), 404);
-  if ($YO['rol'] === 'aylen' && ($ped['tipo'] ?? '') !== 'personalizado') salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  if ($YO['rol'] === 'aylen' && !esDeAylen($ped)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
   $cs = (array)($ped['copias'] ?? array()); $i = count($cs) - 1;
   while ($i >= 0 && !empty($cs[$i]['deshecha'])) $i--;
   if ($i < 0) salir(array('ok' => false, 'error' => 'no-hay-nada-para-deshacer'), 409);

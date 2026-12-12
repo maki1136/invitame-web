@@ -20,6 +20,27 @@ La clave está en el texto de la tarea programada. **Nunca** se escribe en el re
 Rutas: `n1`, `fx.musica.botonTexto`, `estiloSec.portada.colorTitulo`… (letras, números y `_`, hasta 7 niveles).
 Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar la ruta más profunda.
 
+## Los tres sectores (11/12, documento de Jazmín «Taller de diseño»)
+Cada pedido tiene `sector`: `predisenada` (invitación de catálogo), `personalizada` (diseño exclusivo) o
+`modificacion` (cambio a una invitación que ya existe; los pedidos viejos sin sector son modificaciones). `tipo`
+sigue diciendo si la invitación es de catálogo (`catalogo`) o a medida (`personalizado`). `asignada` dice quién lo hace.
+- **Claude toma SOLO los pedidos con `asignada` = «Claude» (o «Plataforma», los viejos).** Los asignados a Aylen,
+  Paula, Valeria, Jazmín o Maki los hace esa persona: no se tocan.
+- Los estados por dentro son los mismos; en la pantalla cada sector los nombra distinto (ej. `para-aprobar` =
+  «Diseño terminado» / «Modificación realizada» / «Diseño en revisión»). Al terminar, siempre `para-aprobar`.
+- **Prediseñadas que entran solas:** cuando una clienta manda el formulario, su invitación se arma sola en estado
+  «por-revisar» y el Taller crea el pedido (creadoPor «Formulario de la clienta», `diseno` = la muestra que eligió).
+  Qué hacer: leer la invitación con `evento_completo`, verla con Playwright en
+  `https://invitameok.net/i/?e=<slug>&rev=<revision>` (el código `revision` viene en evento_completo; sin él muestra
+  «en preparación»), revisar que no le falte nada de lo que la clienta mandó y que no queden datos de la muestra
+  (nombres, fechas, fotos o textos de ejemplo). Completar o corregir con `guardar_evento`. Lo que no se pueda
+  saber → falta-info con la pregunta exacta. **No entregarla**: la entrega la hace Jazmín desde el panel (al
+  entregarla, el pedido pasa solo a Finalizado). Terminar en `para-aprobar` con nota para Jazmín.
+- Personajes o marcas protegidas (Mérida, Rapunzel, Mickey, Harry Potter…): versión ORIGINAL con la misma
+  esencia (colores, ambiente, elementos genéricos), sin el personaje, su nombre, logos ni rasgos distintivos. Ej.:
+  Mérida → bosque escocés, verdes, medieval; Rapunzel → torre, flores, luces cálidas, dorados; Mickey → formas
+  circulares, rojo/negro/amarillo, ratoncito propio. Si la clienta dice tener licencia → falta-info para revisión humana.
+
 ## Cada vuelta
 1. `listar`. Tomar sólo los pedidos en estado **`nuevo`**, los urgentes primero, como mucho **5 por vuelta**.
    Si no hay ninguno: terminar sin hacer nada más.

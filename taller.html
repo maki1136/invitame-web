@@ -76,6 +76,12 @@ details.hist summary{cursor:pointer;font-weight:700}
 .prev{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .prev img{width:64px;height:64px;object-fit:cover;border-radius:6px}
 .buscar{max-width:320px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chips button{border:1px solid var(--hilo);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
+.chips button.on{background:var(--uva,#6D1233);color:#fff;border-color:transparent}
+.chips .n{opacity:.7;margin-left:2px}
+.rel{font-size:14px;margin:8px 0;padding:8px 10px;border-left:3px solid var(--hilo);background:rgba(0,0,0,.02)}
+.pedido.brillo{box-shadow:0 0 0 3px #DD4C5B}
 @media (max-width:600px){header.barra h1{font-size:18px}.acciones .btn,.acciones select{flex:1 1 auto}}
 </style>
 </head>
@@ -105,11 +111,22 @@ details.hist summary{cursor:pointer;font-weight:700}
 (function(){
 'use strict';
 var API = '/taller-api.php';
-var YO = null, PEDIDOS = [], PESTANA = '', BUSCA = '';
-var ESTADOS = {
-  'nuevo':'Nuevo', 'en-proceso':'En proceso', 'falta-info':'Falta información',
-  'para-aprobar':'Para aprobar', 'terminado':'Listo para entregar', 'entregado':'Entregado', 'cancelado':'Cancelado'
+var YO = null, PEDIDOS = [], PESTANA = '', BUSCA = '', FILTRO = {};
+/* 11/12 · documento de Jazmín «Taller de diseño»: tres sectores, cada uno con sus estados.
+   Por dentro el estado es el mismo de siempre (lo usa Claude); acá sólo cambia el nombre. */
+var SECTORES = { predisenada:'Prediseñadas', personalizada:'Personalizadas', modificacion:'Modificaciones' };
+var ESTADOS_SEC = {
+  predisenada:   [['nuevo','Pendiente de diseño'],['en-proceso','En proceso'],['para-aprobar','Diseño terminado'],['terminado','Enviado para revisión'],['entregado','Finalizado']],
+  personalizada: [['nuevo','Pendiente de diseño'],['en-proceso','En proceso'],['para-aprobar','Diseño en revisión'],['terminado','Enviado al cliente'],['aprobado','Aprobado'],['entregado','Finalizado']],
+  modificacion:  [['nuevo','Modificación pendiente'],['en-proceso','En proceso'],['para-aprobar','Modificación realizada'],['terminado','Enviada para revisión'],['entregado','Finalizada']]
 };
+var COMUNES = [['falta-info','Falta información'],['cancelado','Cancelado']];
+var DISENADORAS = ['Claude','Aylen','Paula','Valeria','Jazmín','Maki'];
+function sectorDe(p){ return p.sector || 'modificacion'; }
+function estadosDe(p){ return ESTADOS_SEC[sectorDe(p)].concat(COMUNES); }
+function nombreEstado(p){ var l = estadosDe(p); for(var i=0;i<l.length;i++) if(l[i][0]===p.estado) return l[i][1]; return p.estado; }
+var ESTADOS = { 'nuevo':'Pendiente', 'en-proceso':'En proceso', 'falta-info':'Falta información', 'para-aprobar':'Para revisar', 'terminado':'Enviado', 'aprobado':'Aprobado', 'entregado':'Finalizado', 'cancelado':'Cancelado' };
+var ETAPA = { pendientes:['nuevo','falta-info'], proceso:['en-proceso','para-aprobar','terminado','aprobado'], finalizados:['entregado','cancelado'] };
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function fecha(iso){ if(!iso) return ''; var d = new Date(iso); if(isNaN(d)) return ''; return d.toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}); }
@@ -172,7 +189,7 @@ function arrancar(){
       $('salir').onclick = function(e){ e.preventDefault(); INV.logout(); };
       $('app').hidden = false;
       if(j.guardado === 'archivo' && YO.rol === 'duena') aviso('Los pedidos se están guardando en el servidor (no en la base). Funciona igual; Maki ya lo sabe.');
-      if(!PESTANA) PESTANA = PEDIDOS.some(function(p){ return p.estado === 'para-aprobar'; }) ? 'aprobar' : (YO.rol === 'aylen' ? 'aylen' : 'nuevo');
+      if(!PESTANA) PESTANA = PEDIDOS.some(function(p){ return p.estado === 'para-aprobar'; }) ? 'aprobar' : (YO.rol === 'aylen' ? 'personalizada' : 'nuevo');
       pintar();
     } catch(e){
       $('app').hidden = false;
@@ -197,26 +214,26 @@ async function recargar(){
 }
 
 /* ---------- pestañas ---------- */
-function abiertos(p){ return ['terminado','entregado','cancelado'].indexOf(p.estado) < 0; }
 function grupos(){
   var g = {
-    aprobar:    PEDIDOS.filter(function(p){ return p.estado === 'para-aprobar'; }),
-    plataforma: PEDIDOS.filter(function(p){ return p.tipo === 'catalogo' && abiertos(p) && p.estado !== 'falta-info' && p.estado !== 'para-aprobar'; }),
-    aylen:      PEDIDOS.filter(function(p){ return p.tipo === 'personalizado' && abiertos(p) && p.estado !== 'falta-info' && p.estado !== 'para-aprobar'; }),
-    falta:      PEDIDOS.filter(function(p){ return p.estado === 'falta-info'; }),
-    listos:     PEDIDOS.filter(function(p){ return p.estado === 'terminado'; }),
-    todos:      PEDIDOS
+    aprobar:       PEDIDOS.filter(function(p){ return p.estado === 'para-aprobar'; }),
+    predisenada:   PEDIDOS.filter(function(p){ return sectorDe(p) === 'predisenada'; }),
+    personalizada: PEDIDOS.filter(function(p){ return sectorDe(p) === 'personalizada'; }),
+    modificacion:  PEDIDOS.filter(function(p){ return sectorDe(p) === 'modificacion'; }),
+    falta:         PEDIDOS.filter(function(p){ return p.estado === 'falta-info'; }),
+    todos:         PEDIDOS
   };
   return g;
 }
+function abiertos(lista){ return lista.filter(function(p){ return ETAPA.finalizados.indexOf(p.estado) < 0; }).length; }
 function pintar(){
   var g = grupos(), tabs = [];
   if(YO.rol !== 'aylen') tabs.push(['nuevo','+ Nuevo pedido', null]);
-  tabs.push(['aprobar','Para aprobar', g.aprobar.length]);
-  if(YO.rol !== 'aylen') tabs.push(['plataforma','Catálogo (plataforma)', g.plataforma.length]);
-  tabs.push(['aylen','Personalizados (Aylen)', g.aylen.length]);
+  tabs.push(['aprobar','Para revisar', g.aprobar.length]);
+  tabs.push(['predisenada','Prediseñadas', abiertos(g.predisenada)]);
+  tabs.push(['personalizada','Personalizadas', abiertos(g.personalizada)]);
+  tabs.push(['modificacion','Modificaciones', abiertos(g.modificacion)]);
   tabs.push(['falta','Falta información', g.falta.length]);
-  tabs.push(['listos','Listos para entregar', g.listos.length]);
   tabs.push(['todos','Todos', g.todos.length]);
   if(!tabs.some(function(t){ return t[0] === PESTANA; })) PESTANA = tabs[0][0];
   $('pestanas').innerHTML = tabs.map(function(t){
@@ -225,13 +242,22 @@ function pintar(){
   Array.prototype.forEach.call($('pestanas').querySelectorAll('button'), function(b){ b.onclick = function(){ PESTANA = b.dataset.t; pintar(); }; });
   if(PESTANA === 'nuevo') return pintarNuevo();
   var lista = g[PESTANA] || [];
+  var esSector = !!SECTORES[PESTANA], chips = '';
+  if(esSector){
+    var cuenta = function(k){ return lista.filter(function(p){ return ETAPA[k].indexOf(p.estado) >= 0; }).length; };
+    if(!FILTRO[PESTANA]) FILTRO[PESTANA] = cuenta('pendientes') ? 'pendientes' : 'proceso';
+    chips = '<div class="chips">'+[['pendientes','Pendientes'],['proceso','En proceso'],['finalizados','Finalizados']].map(function(c){
+      return '<button data-f="'+c[0]+'" class="'+(FILTRO[PESTANA]===c[0]?'on':'')+'">'+c[1]+' <span class="n">'+cuenta(c[0])+'</span></button>'; }).join('')+'</div>';
+    lista = lista.filter(function(p){ return ETAPA[FILTRO[PESTANA]].indexOf(p.estado) >= 0; });
+  }
   var q = BUSCA.toLowerCase();
-  if(q) lista = lista.filter(function(p){ return (p.slug+' '+p.cliente+' '+p.texto+' '+((p.evento||{}).n1||'')+' '+((p.evento||{}).n2||'')).toLowerCase().indexOf(q) >= 0; });
+  if(q) lista = lista.filter(function(p){ return (p.slug+' '+p.cliente+' '+p.texto+' '+(p.diseno||'')+' '+(p.asignada||'')+' '+((p.evento||{}).n1||'')+' '+((p.evento||{}).n2||'')).toLowerCase().indexOf(q) >= 0; });
   lista = lista.slice().sort(function(a,b){ return (b.urgente?1:0)-(a.urgente?1:0) || String(a.creado).localeCompare(String(b.creado)); });
-  if(PESTANA === 'todos' || PESTANA === 'listos') lista.reverse();
-  var h = '<div class="fila" style="margin-bottom:12px;align-items:center"><input class="buscar" id="busca" placeholder="Buscar por invitación, cliente o texto" value="'+esc(BUSCA)+'"><div style="flex:0 0 auto"><button class="btn sec chico" id="refrescar">Actualizar</button></div></div>';
+  if(PESTANA === 'todos' || (esSector && FILTRO[PESTANA] === 'finalizados')) lista.reverse();
+  var h = chips + '<div class="fila" style="margin-bottom:12px;align-items:center"><input class="buscar" id="busca" placeholder="Buscar por invitación, diseño, diseñadora o texto" value="'+esc(BUSCA)+'"><div style="flex:0 0 auto"><button class="btn sec chico" id="refrescar">Actualizar</button></div></div>';
   h += lista.length ? lista.map(tarjeta).join('') : '<div class="vacio">No hay pedidos aquí.</div>';
   $('vista').innerHTML = h;
+  Array.prototype.forEach.call($('vista').querySelectorAll('.chips button'), function(b){ b.onclick = function(){ FILTRO[PESTANA] = b.dataset.f; pintar(); }; });
   $('busca').oninput = function(){ BUSCA = this.value; var pos = this.selectionStart; pintar(); var b = $('busca'); b.focus(); try{ b.setSelectionRange(pos,pos); }catch(e){} };
   $('refrescar').onclick = recargar;
   lista.forEach(enganchar);
@@ -246,11 +272,27 @@ function tarjeta(p){
   h += '<div class="meta">'+(p.slug?'<a href="/i/?e='+encodeURIComponent(p.slug)+'" target="_blank" rel="noopener">'+esc(p.slug)+'</a> · <a href="/admin.html?e='+encodeURIComponent(p.slug)+'" target="_blank" rel="noopener">abrir en el panel</a> · ':'')+'cargado por '+esc(p.creadoPor)+' el '+esc(fecha(p.creado))+'</div>';
   if(p.slug && ev.existe === false) h += '<div class="evinfo mal">No encuentro la invitación «'+esc(p.slug)+'» en la base.</div>';
   h += '</div><div>';
-  h += '<span class="etq '+esc(p.estado)+'">'+esc(ESTADOS[p.estado]||p.estado)+'</span>';
-  h += '<span class="etq'+(p.tipo==='personalizado'?' pers':'')+'">'+(p.tipo==='personalizado'?'Diseño personalizado · Aylen':'Catálogo · Plataforma')+'</span>';
+  var sec = sectorDe(p);
+  h += '<span class="etq '+esc(p.estado)+'">'+esc(nombreEstado(p))+'</span>';
+  h += '<span class="etq'+(sec==='personalizada'?' pers':'')+'">'+esc(SECTORES[sec])+(sec==='modificacion'?' · de '+(p.tipo==='personalizado'?'personalizada':'prediseñada'):'')+'</span>';
+  h += '<span class="etq">Asignado a '+esc(p.asignada||'—')+'</span>';
   if(p.urgente) h += '<span class="etq falta-info">Urgente</span>';
   if(p.flow && p.flow !== '') h += '<span class="etq para-aprobar">'+({pendiente:'Sobre/fondo con IA: en cola',haciendo:'Sobre/fondo con IA: haciéndose',listo:'Sobre/fondo con IA: listo'}[p.flow]||'')+'</span>';
   h += '</div></div>';
+  if(p.diseno) h += '<div class="meta" style="margin-top:6px"><b>Diseño elegido:</b> '+esc(p.diseno)+'</div>';
+  /* relación con su pedido original y con las otras modificaciones de la misma invitación */
+  if(p.slug){
+    var mismos = PEDIDOS.filter(function(x){ return x.id !== p.id && x.slug === p.slug; });
+    var orig = mismos.filter(function(x){ return sectorDe(x) !== 'modificacion'; });
+    var otras = mismos.filter(function(x){ return sectorDe(x) === 'modificacion'; });
+    if(sec === 'modificacion'){
+      h += '<div class="rel"><b>Diseño original:</b> <a href="/i/?e='+encodeURIComponent(p.slug)+'" target="_blank" rel="noopener">ver la invitación</a>'+
+        (orig.length ? ' · pedido original: '+orig.map(function(o){ return '<a href="#" data-ir="'+esc(o.id)+'">'+esc(SECTORES[sectorDe(o)])+' del '+esc(fecha(o.creado))+'</a>'; }).join(', ') : '')+
+        (otras.length ? '<br><b>Otras modificaciones de esta invitación:</b> '+otras.map(function(o){ return '<a href="#" data-ir="'+esc(o.id)+'">'+esc(fecha(o.creado))+' ('+esc(nombreEstado(o))+')</a>'; }).join(', ') : '')+'</div>';
+    } else if(otras.length){
+      h += '<div class="rel"><b>Modificaciones pedidas después:</b> '+otras.map(function(o){ return '<a href="#" data-ir="'+esc(o.id)+'">'+esc(fecha(o.creado))+' ('+esc(nombreEstado(o))+')</a>'; }).join(', ')+'</div>';
+    }
+  }
   if(p.faltaInfo) h += '<div class="falta"><b>Falta:</b> '+esc(p.faltaInfo)+'</div>';
   h += '<div class="texto">'+esc(p.texto)+'</div>';
   if(p.adjuntos && p.adjuntos.length) h += '<div class="adj">'+p.adjuntos.map(function(u){ return miniAdjunto(u); }).join('')+'</div>';
@@ -259,9 +301,11 @@ function tarjeta(p){
   if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+linkear(esc(n.texto))+'</div>'; }).join('')+'</div>';
   var puedeTipo = YO.rol !== 'aylen';
   h += '<div class="acciones">';
-  if(p.estado === 'para-aprobar') h += '<button class="btn chico" data-a="aprobar">Aprobar · listo para entregar</button>';
-  h += '<select data-a="estado">'+Object.keys(ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===p.estado?' selected':'')+'>'+ESTADOS[k]+'</option>'; }).join('')+'</select>';
-  if(puedeTipo) h += '<button class="btn sec chico" data-a="tipo">'+(p.tipo==='personalizado'?'Pasar a catálogo':'Pasar a Aylen')+'</button>';
+  if(p.estado === 'para-aprobar') h += '<button class="btn chico" data-a="aprobar">Aprobar · '+(sec==='personalizada'?'enviado al cliente':'enviado para revisión')+'</button>';
+  if(p.estado === 'terminado' && sec === 'personalizada') h += '<button class="btn chico" data-a="aprobado">La clienta lo aprobó</button>';
+  h += '<select data-a="estado" title="Estado">'+estadosDe(p).map(function(e){ return '<option value="'+e[0]+'"'+(e[0]===p.estado?' selected':'')+'>'+esc(e[1])+'</option>'; }).join('')+'</select>';
+  h += '<select data-a="asignada" title="Asignado a">'+DISENADORAS.map(function(d){ return '<option value="'+d+'"'+(d===p.asignada?' selected':'')+'>Asignado a '+d+'</option>'; }).join('')+(DISENADORAS.indexOf(p.asignada)<0?'<option selected value="">Asignar a…</option>':'')+'</select>';
+  if(puedeTipo) h += '<select data-a="sector" title="Sector">'+Object.keys(SECTORES).map(function(k){ return '<option value="'+k+'"'+(k===sec?' selected':'')+'>Sector: '+SECTORES[k]+'</option>'; }).join('')+'</select>';
   h += '<button class="btn sec chico" data-a="falta">'+(p.faltaInfo?'Editar lo que falta':'Falta información')+'</button>';
   h += '<button class="btn sec chico" data-a="nota">Agregar nota</button>';
   h += '<label class="btn sec chico" style="cursor:pointer">Adjuntar archivo<input type="file" data-a="adjuntar" accept="'+ACEPTA+'" multiple hidden></label>';
@@ -277,6 +321,10 @@ function enganchar(p){
   var q = function(a){ return el.querySelector('[data-a="'+a+'"]'); };
   var caja = q('caja');
   q('estado').onchange = function(){ guardar(p.id, {estado:this.value}); };
+  q('asignada').onchange = function(){ if(this.value) guardar(p.id, {asignada:this.value}); };
+  if(q('sector')) q('sector').onchange = function(){ guardar(p.id, {sector:this.value}); };
+  if(q('aprobado')) q('aprobado').onclick = function(){ this.disabled = true; guardar(p.id, {estado:'aprobado'}); };
+  Array.prototype.forEach.call(el.querySelectorAll('[data-ir]'), function(a){ a.onclick = function(e){ e.preventDefault(); irA(a.dataset.ir); }; });
   q('adjuntar').onchange = async function(){
     var fs = Array.prototype.slice.call(this.files||[]); this.value=''; var nuevos = [];
     for(var i=0;i<fs.length;i++){
@@ -288,7 +336,6 @@ function enganchar(p){
     if(nuevos.length) guardar(p.id, {adjuntos:nuevos});
   };
   if(q('aprobar')) q('aprobar').onclick = function(){ this.disabled = true; guardar(p.id, {estado:'terminado'}); };
-  if(q('tipo')) q('tipo').onclick = function(){ guardar(p.id, {tipo: p.tipo==='personalizado'?'catalogo':'personalizado'}); };
   q('urg').onclick = function(){ guardar(p.id, {urgente: !p.urgente}); };
   if(q('deshacer')) q('deshacer').onclick = async function(){
     if(!confirm('¿Volver la invitación a como estaba antes del último cambio?')) return;
@@ -316,6 +363,12 @@ function enganchar(p){
     b[b.length-1].onclick = function(){ caja.innerHTML=''; };
   };
 }
+function irA(id){
+  var p = PEDIDOS.filter(function(x){ return x.id === id; })[0]; if(!p) return;
+  PESTANA = sectorDe(p); BUSCA = '';
+  FILTRO[PESTANA] = ETAPA.finalizados.indexOf(p.estado) >= 0 ? 'finalizados' : (ETAPA.pendientes.indexOf(p.estado) >= 0 ? 'pendientes' : 'proceso');
+  pintar(); var el = document.getElementById('p-'+id); if(el){ el.scrollIntoView({block:'start', behavior:'smooth'}); el.classList.add('brillo'); setTimeout(function(){ el.classList.remove('brillo'); }, 2000); }
+}
 async function guardar(id, cambios){
   aviso('Guardando…');
   try {
@@ -332,22 +385,33 @@ function sugerir(t){ t = t.toLowerCase(); for(var i=0;i<CLAVES_PERS.length;i++) 
 function pintarNuevo(){
   ADJ = [];
   $('vista').innerHTML =
-    '<div class="caja"><h2 style="font-size:20px">Nuevo pedido de ajustes</h2>'+
-    '<p class="meta">Pega tal cual lo que mandó la clienta. Este paso no cambia la invitación: sólo deja el pedido en la cola.</p>'+
+    '<div class="caja"><h2 style="font-size:20px">Nuevo pedido</h2>'+
+    '<p class="meta">Pega tal cual lo que mandó la clienta. Este paso no cambia la invitación: sólo deja el pedido en la cola. (Las invitaciones que llegan por el formulario de la clienta entran solas en «Prediseñadas».)</p>'+
+    '<label for="nsec">¿Qué es?</label><select id="nsec"><option value="modificacion">Modificación de una invitación que ya existe</option><option value="predisenada">Invitación prediseñada (un diseño del catálogo)</option><option value="personalizada">Invitación personalizada (diseño exclusivo)</option></select>'+
     '<label for="nslug">Invitación (el código del link, ej. 1-arya)</label><input id="nslug" placeholder="ej. karla-estefani"><div class="evinfo" id="nev"></div>'+
+    '<div id="ndisWrap" hidden><label for="ndis">Diseño del catálogo que eligió (nombre o número)</label><input id="ndis" placeholder="ej. Óleo azul · 34"></div>'+
+    '<div id="ntipoWrap"><label for="ntipo">La invitación original es…</label><select id="ntipo"><option value="catalogo">Prediseñada (de catálogo)</option><option value="personalizado">Personalizada (diseño exclusivo)</option></select><div class="sug" id="nsug"></div></div>'+
     '<label for="ntxt">Qué pide</label><textarea id="ntxt" placeholder="Pega aquí el mensaje de la clienta"></textarea>'+
-    '<label>Capturas, fotos o archivos de la clienta (Word, PDF, audios… opcional)</label><input type="file" id="nfile" accept="'+ACEPTA+'" multiple><div class="prev" id="nprev"></div>'+
-    '<label for="ntipo">Tipo de diseño</label><select id="ntipo"><option value="catalogo">Diseño de catálogo · lo procesa la plataforma</option><option value="personalizado">Diseño personalizado · va a Aylen</option></select>'+
-    '<div class="sug" id="nsug"></div>'+
+    '<label>Capturas, fotos, referencias o archivos de la clienta (Word, PDF, audios… opcional)</label><input type="file" id="nfile" accept="'+ACEPTA+'" multiple><div class="prev" id="nprev"></div>'+
+    '<label for="nasig">Asignar a</label><select id="nasig">'+DISENADORAS.map(function(d){ return '<option value="'+d+'">'+d+(d==='Claude'?' (lo hace solo, cada hora)':'')+'</option>'; }).join('')+'</select>'+
     '<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="nurg" style="width:auto"> Es urgente</label>'+
     '<div class="acciones" style="margin-top:16px"><button class="btn" id="ncrear">Cargar pedido</button></div></div>';
-  var tocoTipo = false;
-  $('ntipo').onchange = function(){ tocoTipo = true; };
+  var tocoTipo = false, tocoAsig = false;
+  function ajustar(){
+    var sc = $('nsec').value;
+    $('ndisWrap').hidden = sc !== 'predisenada';
+    $('ntipoWrap').hidden = sc !== 'modificacion';
+    if(!tocoAsig) $('nasig').value = (sc === 'personalizada' || (sc === 'modificacion' && $('ntipo').value === 'personalizado')) ? 'Aylen' : 'Claude';
+  }
+  $('nsec').onchange = ajustar;
+  $('nasig').onchange = function(){ tocoAsig = true; };
+  $('ntipo').onchange = function(){ tocoTipo = true; ajustar(); };
   $('ntxt').oninput = function(){
     var s = sugerir(this.value);
-    if(!tocoTipo) $('ntipo').value = s;
-    $('nsug').textContent = this.value.trim() ? (s==='personalizado' ? 'Por lo que dice, parece un diseño personalizado (va a Aylen). Si no, cámbialo.' : 'Por lo que dice, parece un ajuste de catálogo. Si es un diseño a medida, cámbialo.') : '';
+    if(!tocoTipo){ $('ntipo').value = s; ajustar(); }
+    $('nsug').textContent = this.value.trim() && $('nsec').value === 'modificacion' ? (s==='personalizado' ? 'Por lo que dice, parece de una invitación personalizada. Si no, cámbialo.' : 'Por lo que dice, es de una invitación de catálogo. Si es personalizada, cámbialo.') : '';
   };
+  ajustar();
   var tEv = null;
   $('nslug').oninput = function(){
     var v = this.value.trim().toLowerCase();
@@ -356,7 +420,10 @@ function pintarNuevo(){
     if(!v) return;
     tEv = setTimeout(async function(){
       try { var j = await llamar({accion:'evento', slug:v}); var e = j.evento||{};
-        if(e.existe){ $('nev').className='evinfo ok'; $('nev').textContent = '✓ '+[e.n1,e.n2].filter(Boolean).join(' y ')+(e.coleccion?' · '+e.coleccion:''); }
+        if(e.existe){ $('nev').className='evinfo ok'; $('nev').textContent = '✓ '+[e.n1,e.n2].filter(Boolean).join(' y ')+(e.coleccion?' · '+e.coleccion:'');
+          /* si esa invitación ya tiene su pedido original en el Taller, se sabe de qué sector viene */
+          var o = PEDIDOS.filter(function(x){ return x.slug === v && sectorDe(x) !== 'modificacion'; })[0];
+          if(o && $('nsec').value === 'modificacion' && !tocoTipo){ $('ntipo').value = sectorDe(o) === 'personalizada' ? 'personalizado' : 'catalogo'; ajustar(); $('nev').textContent += ' · su pedido original es '+SECTORES[sectorDe(o)]; } }
         else { $('nev').className='evinfo mal'; $('nev').textContent = 'No encuentro esa invitación. Revisa el código.'; }
       } catch(err){}
     }, 500);
@@ -374,10 +441,11 @@ function pintarNuevo(){
     if(!txt){ aviso('Falta pegar qué pide la clienta.', true); return; }
     this.disabled = true;
     try {
-      var j = await llamar({accion:'crear', slug:$('nslug').value.trim(), texto:txt, adjuntos:ADJ, tipo:$('ntipo').value, urgente:$('nurg').checked});
+      var sc = $('nsec').value;
+      var j = await llamar({accion:'crear', sector:sc, slug:$('nslug').value.trim(), texto:txt, adjuntos:ADJ, tipo: sc==='modificacion' ? $('ntipo').value : (sc==='personalizada'?'personalizado':'catalogo'), diseno: sc==='predisenada' ? $('ndis').value.trim() : '', asignada:$('nasig').value, urgente:$('nurg').checked});
       PEDIDOS.unshift(j.pedido);
-      aviso('Pedido cargado. Quedó en «'+(j.pedido.tipo==='personalizado'?'Personalizados (Aylen)':'Catálogo (plataforma)')+'».');
-      PESTANA = j.pedido.tipo === 'personalizado' ? 'aylen' : 'plataforma';
+      aviso('Pedido cargado en «'+SECTORES[sectorDe(j.pedido)]+'», asignado a '+esc(j.pedido.asignada)+'.');
+      PESTANA = sectorDe(j.pedido); FILTRO[PESTANA] = 'pendientes';
       pintar();
     } catch(e){ aviso('No se cargó ('+esc(e.message)+'). Intenta de nuevo.', true); this.disabled = false; }
   };
