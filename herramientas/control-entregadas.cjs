@@ -76,7 +76,9 @@ async function captura(browser, base, slug, pref) {
     return els.map((e, i) => {
       const r = e.getBoundingClientRect(); const st = getComputedStyle(e);
       let k = e.getAttribute('data-sec') || e.id || ('sec' + i); vistos[k] = (vistos[k] || 0) + 1; if (vistos[k] > 1) k += '-' + vistos[k];
-      return { k, visible: st.display !== 'none' && st.visibility !== 'hidden' && r.height > 2, h: Math.round(r.height), texto: (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 4000) };
+      /* 11/12: las secciones con reproductor de afuera (Spotify, YouTube) cambian de alto según
+         lo que tarda en cargar el reproductor: ahí sólo se compara el texto. */
+      return { k, visible: st.display !== 'none' && st.visibility !== 'hidden' && r.height > 2, h: Math.round(r.height), externo: !!e.querySelector('iframe'), texto: (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 4000) };
     });
   });
   for (const sc of secs) {
@@ -113,6 +115,7 @@ async function revisar(page, v1, v2, pr) {
     if (!a.visible) continue;
     const textoEstable = !a2 || a2.texto === a.texto;
     if (textoEstable && a.texto !== b.texto) { malos.push(k + ': cambió el texto'); continue; }
+    if (a.externo || b.externo) continue;              // reproductor externo: alcanza con el texto
     const tol = Math.max(8, a2 ? Math.abs(a2.h - a.h) * 2 : 8);
     if (Math.abs(a.h - b.h) > tol) { malos.push(k + ': alto ' + a.h + '→' + b.h); continue; }
     if (a.png && b.png && a2 && a2.png) {
