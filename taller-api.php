@@ -277,7 +277,7 @@ if ($accion === 'archivo') {
 /* 11/12 · SECTOR PREDISEÑADAS QUE ENTRAN SOLAS (documento de Jazmín: «recibir automáticamente»).
    Cuando una clienta manda el formulario, solicitud-crear.php arma su invitación en estado
    «por-revisar». Acá, cada vez que alguien abre el Taller (como mucho cada 3 minutos):
-   · cada invitación «por-revisar» creada en los últimos 45 días que todavía no tenga su pedido
+   · cada invitación «por-revisar» creada desde el 12/12/2026 (y de los últimos 45 días) sin pedido
      → se crea el pedido en Prediseñadas, con el diseño que eligió (`tpl`) y su paquete;
    · cada pedido de Prediseñadas cuya invitación ya está «entregada» → pasa a Finalizado.
    No toca las invitaciones: solo los pedidos del Taller. */
@@ -289,7 +289,9 @@ function sincronizar($forzar, $soloContar = false) {
   if (!$soloContar) @touch($marca);
   $ped = todos(); $porSlug = array();
   foreach ($ped as $p) { $sl = (string)($p['slug'] ?? ''); if ($sl !== '' && sectorDe($p) !== 'modificacion') $porSlug[$sl][] = $p; }
-  $desde = gmdate('Y-m-d\TH:i:s\Z', time() - 45 * 86400);
+  /* Sólo las que llegan desde que se prendió esto (12/12/2026): las 31 «por revisar» viejas
+     (pruebas, duplicados, pedidos que quizás ya se resolvieron) las revisa Jazmín a mano. */
+  $desde = max('2026-12-12T02:00:00Z', gmdate('Y-m-d\TH:i:s\Z', time() - 45 * 86400));
   $nuevos = array(); $finalizados = array(); $pt = '';
   for ($i = 0; $i < 40; $i++) {
     $u = $FS . 'inv_eventos?pageSize=300&mask.fieldPaths=estado&mask.fieldPaths=n1&mask.fieldPaths=n2&mask.fieldPaths=tpl&mask.fieldPaths=fecha&mask.fieldPaths=tipoEvento&mask.fieldPaths=fx.paquete' . ($pt !== '' ? '&pageToken=' . rawurlencode($pt) : '');
