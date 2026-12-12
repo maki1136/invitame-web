@@ -88,7 +88,11 @@
     if (pk && pk.textContent !== qk) pk.textContent = qk;
     if (ph && ph.textContent !== qh) ph.textContent = qh;
 
-    if (t !== 'boda') {
+    /* 11/12 (Jazmín, Dinorah: «esa frase se cambia sola»): si el equipo escribió su
+       propia bajada de la trivia en el panel (fx.estiloSec.trivia.bajada), la pone
+       estilo-secciones.js y acá NO se pisa con la de fábrica (se peleaban y titilaba). */
+    var bajPropia = String((((ev.fx || {}).estiloSec || {}).trivia || {}).bajada || '').trim();
+    if (t !== 'boda' && !bajPropia) {
       var tb = document.getElementById('tv-bajada');
       var q = c.tv ? ('¿Cuánto conoces ' + c.tv + '? Agrega puntos y entra al ranking.')
                    : 'Responde las preguntas, agrega puntos y entra al ranking.';
