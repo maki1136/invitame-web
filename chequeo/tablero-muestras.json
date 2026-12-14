@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-14T06:35:04.137Z",
+ "cuando": "2026-12-14T19:33:10.587Z",
  "total": 55,
- "verde": 47,
- "rojo": 8,
- "gris": 0,
+ "verde": 41,
+ "rojo": 7,
+ "gris": 7,
  "items": [
   {
    "slug": "abril-mis15",
@@ -42,10 +42,10 @@
   },
   {
    "slug": "barbara-mis15",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "bianca-mis15",
@@ -133,10 +133,10 @@
   },
   {
    "slug": "fernanda-y-alejandro",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "isabel-y-gonzalo",
@@ -191,10 +191,10 @@
   },
   {
    "slug": "luciana-y-sebastian",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "lupita-mis15",
@@ -231,12 +231,10 @@
   },
   {
    "slug": "maria-paz-y-santiago",
-   "ver": "2026-09-14",
-   "estado": "rojo",
-   "dif": [
-    "sección #3: previa «rgba(168, 125, 90, 0.15)/rgb(247, 241, 231)» · publicada «rgba(74, 59, 46, 0.15)/rgb(247, 241, 231)»"
-   ],
-   "error": ""
+   "ver": "",
+   "estado": "gris",
+   "dif": [],
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "mariana-y-joaquin",
@@ -275,10 +273,10 @@
   },
   {
    "slug": "mateo-y-adrian",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "mia-mis15",
@@ -309,10 +307,10 @@
   },
   {
    "slug": "montserrat-mis15",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "natalia-y-pablo",
@@ -375,10 +373,10 @@
   },
   {
    "slug": "romina-mis15",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "sofia-y-emilio",
@@ -390,17 +388,18 @@
   {
    "slug": "sofia-y-martin",
    "ver": "2026-09-14",
-   "estado": "verde",
-   "dif": [],
+   "estado": "rojo",
+   "dif": [
+    "sección #3: previa «rgba(32, 10, 16, 0.28)/rgb(238, 230, 214)» · publicada «rgba(32, 10, 16, 0.28)/rgb(46, 16, 24)»",
+    "sección frase: previa «oculta» · publicada «rgba(46, 16, 24, 0.28)/rgb(198, 192, 168)»"
+   ],
    "error": ""
   },
   {
    "slug": "valentina-y-emiliano",
    "ver": "2026-09-14",
-   "estado": "rojo",
-   "dif": [
-    "sección clima: previa «oculta» · publicada «rgba(238, 230, 214, 0.6)/rgb(58, 69, 61) ~velo»"
-   ],
+   "estado": "verde",
+   "dif": [],
    "error": ""
   },
   {
