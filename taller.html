@@ -93,6 +93,16 @@ nav.pestanas button.on .n{background:rgba(255,255,255,.2)}
 .busca-fila input{flex:1 1 auto;max-width:none;width:auto}
 .fila-p .pil{justify-self:start}
 .fila-p .ver{justify-self:end}
+.columnas{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.col{min-width:0}
+/* en columna la fila va compacta: foto, nombre y evento arriba; estado, cuándo y «Ver detalle» abajo */
+.col .fila-p{grid-template-columns:48px minmax(0,1fr) auto auto;row-gap:6px;column-gap:12px}
+.col .mini-foto{width:48px;height:48px;grid-row:1/3}
+.col .fp-ev{grid-column:3/5;grid-row:1;border:0;padding:0;text-align:right}
+.col .fila-p .pil{grid-column:2;grid-row:2}
+.col .fila-p .hace{grid-column:3;grid-row:2;justify-self:end}
+.col .fila-p .ver{grid-column:4;grid-row:2;justify-self:end;padding:5px 12px}
+@media (max-width:1100px){.columnas{grid-template-columns:1fr}}
 @media (max-width:900px){
   .shell{flex-direction:column}
   .lado{width:auto;flex:none;height:auto;position:static;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px}
@@ -412,7 +422,7 @@ function vigia(){
 }
 
 /* ---------- pestañas ---------- */
-var MIOS = false, ABIERTO = {pend:true, listos:false, cancel:false}, DETALLE = {};
+var MIOS = false, ABIERTO = {pend:true, listos:true, cancel:false}, DETALLE = {};
 var LISTOS = ['terminado','aprobado','entregado'];
 var ICO = {
   todos:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -485,11 +495,11 @@ function filaPedido(p){
   if(abierto) h += '<div class="detalle">'+tarjeta(p)+'</div>';
   return h;
 }
-function grupo(clave, titulo, color, lista){
-  if(!lista.length && clave !== 'pend') return '';
+function grupo(clave, titulo, color, lista, siempre){
+  if(!lista.length && clave !== 'pend' && !siempre) return '';
   var cerrado = !ABIERTO[clave];
   return '<section class="grupo'+(cerrado?' cerrado':'')+'"><button class="grupo-cab" data-g="'+clave+'"><span class="pt" style="background:'+color+'"></span><b>'+titulo+'</b><span class="cnt">'+lista.length+(lista.length===1?' pedido':' pedidos')+'</span><span class="flecha">▼</span></button>'+
-    '<div class="filas">'+(lista.length ? lista.map(filaPedido).join('') : '<div class="vacio">No hay pedidos pendientes aquí.</div>')+'</div></section>';
+    '<div class="filas">'+(lista.length ? lista.map(filaPedido).join('') : '<div class="vacio">'+(clave==='listos'?'Todavía no hay pedidos listos aquí.':'No hay pedidos pendientes aquí.')+'</div>')+'</div></section>';
 }
 function pintar(){
   var g = grupos();
@@ -518,7 +528,8 @@ function pintar(){
   var nuevoPrimero = function(a,b){ return String(b.actualizado||b.creado).localeCompare(String(a.actualizado||a.creado)); };
   var pend = lista.filter(esAbierto).sort(viejoPrimero), listos = lista.filter(esListo).sort(nuevoPrimero), canc = lista.filter(function(p){ return p.estado === 'cancelado'; }).sort(nuevoPrimero);
   var h = '<div class="busca-fila"><input class="buscar" id="busca" placeholder="Buscar por invitación, diseño, diseñadora o texto" value="'+esc(BUSCA)+'"><button class="btn sec chico" id="refrescar">Actualizar</button></div>';
-  h += grupo('pend','Pendientes','#DD8A2E',pend) + grupo('listos','Listos','#2F7A4F',listos) + grupo('cancel','Cancelados','#999',canc);
+  /* 14/12 · Maki: a la izquierda lo pendiente, a la derecha lo listo */
+  h += '<div class="columnas"><div class="col">' + grupo('pend','Pendientes','#DD8A2E',pend) + '</div><div class="col">' + grupo('listos','Listos','#2F7A4F',listos,true) + grupo('cancel','Cancelados','#999',canc) + '</div></div>';
   $('vista').innerHTML = h;
   Array.prototype.forEach.call($('vista').querySelectorAll('[data-g]'), function(b){ b.onclick = function(){ ABIERTO[b.dataset.g] = !ABIERTO[b.dataset.g]; b.parentNode.classList.toggle('cerrado', !ABIERTO[b.dataset.g]); }; });
   Array.prototype.forEach.call($('vista').querySelectorAll('[data-ver]'), function(b){ b.onclick = function(){ var id = b.dataset.ver; DETALLE[id] = !DETALLE[id]; pintar(); var f = document.getElementById('f-'+id); if(f && DETALLE[id]) f.scrollIntoView({behavior:'smooth', block:'start'}); }; });
