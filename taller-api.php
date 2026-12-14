@@ -445,6 +445,9 @@ if ($accion === 'actualizar') {
       $cambios[] = $fl === 'pendiente' ? 'Necesita Flow (sobre, fondo o foto con IA): lo toma la Mac mini' : ($fl === 'haciendo' ? 'La Mac mini lo está haciendo con Flow' : ($fl === 'listo' ? 'Lo de Flow quedó listo' : 'Sin Flow'));
     }
   }
+  /* 14/12 · Jazmín: «que se pueda quitar de la lista lo que ya hicieron las chicas». No se borra: queda
+     guardado con «quitado» y se puede volver a la lista. Claude no toma pedidos quitados. */
+  if (isset($in['quitado'])) { $q = !empty($in['quitado']); if ($q !== !empty($doc['quitado'])) { $doc['quitado'] = $q; $cambios[] = $q ? 'Quitado de la lista' : 'Volvió a la lista'; } }
   if (isset($in['urgente'])) { $u = !empty($in['urgente']); if ($u !== !empty($doc['urgente'])) { $doc['urgente'] = $u; $cambios[] = $u ? 'Marcado urgente' : 'Ya no es urgente'; } }
   if (isset($in['slug']) && $YO['rol'] !== 'aylen') {
     $s = preg_replace('/[^a-z0-9-]/', '', strtolower(limpio($in['slug'], 80)));
