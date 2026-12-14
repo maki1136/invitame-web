@@ -219,7 +219,8 @@ function evento($slug) {
   $g = function ($k) use ($f) { return isset($f[$k]) ? deFirestore($f[$k]) : ''; };
   $fx = isset($f['fx']) ? deFirestore($f['fx']) : array();
   return array('existe' => true, 'slug' => $slug, 'n1' => (string)$g('n1'), 'n2' => (string)$g('n2'),
-    'estado' => (string)$g('estado'), 'coleccion' => (string)($fx['coleccion'] ?? ''), 'paquete' => (string)$g('paquete'));
+    'estado' => (string)$g('estado'), 'coleccion' => (string)($fx['coleccion'] ?? ''), 'paquete' => (string)$g('paquete'),
+    'fecha' => substr((string)$g('fecha'), 0, 10), 'tipoEvento' => (string)$g('tipoEvento'), 'cover' => (string)$g('cover'));
 }
 /* sugerencia simple de tipo, hasta que esté la IA (etapa 2) */
 function sugerirTipo($txt) {
