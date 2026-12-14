@@ -3280,6 +3280,13 @@ window.SOBRES_INVITAME = {
 
 };
 
+/* 14/12/2026 · los sobres nuevos que suma el Taller (sobres/extra.php → window.SOBRES_EXTRA).
+   Sólo se AGREGAN ids nuevos: un sobre que ya está en esta lista nunca se pisa. */
+(function () {
+  var x = window.SOBRES_EXTRA || {}, c = window.SOBRES_INVITAME;
+  for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k) && !c[k]) c[k] = x[k];
+})();
+
 
 /* ===== 2. LA PUESTA EN PANTALLA DEL SOBRE =====================================
 

@@ -441,8 +441,16 @@ if ($sobre !== '' && isset($SOBRES_VIDEO[$sobre])) {
    efectos/sobre-catalogo.js (la reutiliza), y se le avisa al módulo cuál es
    (`window.__sobreServidor`) para que no arme el de la visita anterior. */
 $sobreCat = null;
+/* 14/12 · los sobres nuevos del Taller (sobres/extra-lib.php): van antes que catalogo.js */
+require_once __DIR__ . '/../sobres/extra-lib.php';
+$SOBRES_EXTRA = sobresExtraLeer();
+$extraSobresJs = '<script>window.SOBRES_EXTRA=' . json_encode((object)$SOBRES_EXTRA, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . ';</script>';
 if ($sobre !== '' && isset($sobreTipo) && $sobreTipo === 'carta' && !isset($SOBRES_VIDEO[$sobre]) && preg_match('/^[a-z0-9\-]{2,80}$/', $sobre)) {
   $txtCat = @file_get_contents(__DIR__ . '/../sobres/catalogo.js');
+  if (isset($SOBRES_EXTRA[$sobre]) && !preg_match('~\n  "' . preg_quote($sobre, '~') . '": \{~', (string)$txtCat)) {
+    $xs = $SOBRES_EXTRA[$sobre];
+    if (!empty($xs['poster']) && !empty($xs['video'])) $sobreCat = array('poster' => (string)$xs['poster'], 'color' => (string)($xs['color'] ?? ''));
+  } else
   if ($txtCat !== false && preg_match('~\n  "' . preg_quote($sobre, '~') . '": \{(.*?)\n  \}~s', $txtCat, $mc)) {
     $blq = $mc[1];
     $pst = preg_match('~\n\s*poster:\s*"((?:https?://|/)[^"\s<>()\x5c]+)"~', $blq, $mp) ? $mp[1] : '';
@@ -903,7 +911,7 @@ if ($sobreCat) {
                       '<link rel="preload" as="image" href="' . htmlspecialchars($sobreCat['poster'], ENT_QUOTES) . '">';
   }
 }
-$aInyectar = ($probar ? '<script>window.__probar=' . json_encode($probar, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) . ';</script><script src="/efectos/probador.js?v=1"></script>' : '') . $aparatoLiviano . $preCarga . $fotosLivianas . $apagarBanner . $encuadreColumna . $encuadreSobre . $sinDemo .
+$aInyectar = $extraSobresJs . ($probar ? '<script>window.__probar=' . json_encode($probar, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) . ';</script><script src="/efectos/probador.js?v=1"></script>' : '') . $aparatoLiviano . $preCarga . $fotosLivianas . $apagarBanner . $encuadreColumna . $encuadreSobre . $sinDemo .
              $estilosServidor . $paletaCss . $engancheModulos;
 $aInyectar = iv_fotos_livianas($aInyectar);
 if ($aInyectar !== '') {

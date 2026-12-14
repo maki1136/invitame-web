@@ -110,8 +110,8 @@ Corre en la Mac mini (prendida 24/7) y toma SOLO pedidos con `flow: "pendiente"`
    - **Sobre**: seguir la skill `invitame-sobre-video-flow` (foto 9:16 x4 con Nano Banana 2.1 a partir de la referencia,
      elegir la mejor; video 9:16 8 s x2 con Veo 3.1 Lite desde esa foto, elegir el mejor mirando cuadros cada 0,5 s;
      subir el elegido a Cloudinary `invitame/sobres/gen22v/<id>` con el preset unsigned `invitame_unsigned`, cloud `oc8cgqt4`;
-     medir solapa/luz/color; agregar la entrada AL FINAL de `sobres/catalogo.js` con su comentario; rama prueba; probar
-     `prueba.invitameok.net/sobres/ver.html?s=<id>` cuadro por cuadro; publicar en horario permitido).
+     medir solapa/luz/color; **sumarlo al catálogo con la acción `sobre_nuevo` de la API** (ver abajo: va directo al
+     sitio de verdad, sin repo ni publicar); probar `invitameok.net/sobres/ver.html?s=<id>` cuadro por cuadro).
    - **Fondo o foto**: Nano Banana 2.1 (o Veo si es fondo en video), subir a Cloudinary `invitame/<slug>/` y ponerlo en
      la invitación con `guardar_evento` (el campo que use el panel para eso; mirarlo en `evento_completo` de otra
      invitación que lo tenga).
@@ -121,16 +121,29 @@ Corre en la Mac mini (prendida 24/7) y toma SOLO pedidos con `flow: "pendiente"`
 4. `actualizar` con `flow: "listo"`, `estado: "para-aprobar"` y una nota para Jazmín (de tú, español de México) con
    el nombre del sobre en el panel y el link.
 
-### Si la Mac mini no puede tocar el código (pasó el 11/12 con Cata)
-La tarea de la Mac mini no tiene acceso al repositorio. Entonces hace el sobre en Flow, lo sube a Cloudinary y deja en
-la nota la ficha completa («LO QUE FALTA: sumarlo al catálogo de sobres como «<id>» … color, luz, luzColor, luzFundido»).
-**La tarea de cada hora (la de la nube) lo termina:** en cada vuelta, además de los pedidos «nuevo», buscar pedidos con
-una nota que diga «sumarlo al catálogo» y cuyo `<id>` todavía NO esté en `sobres/catalogo.js`. Para cada uno:
+### Sobres nuevos al catálogo: acción `sobre_nuevo` (14/12, Maki: «directo al catálogo, sin pasar por prueba»)
+Ningún sobre nuevo se suma más editando `sobres/catalogo.js`. Se suma con la API del Taller (la misma clave del robot):
+```
+{"accion":"sobre_nuevo","id":"<id>-video","pedido":"<id del pedido>",
+ "nombre":"<Cómo se llama en el panel> (video)",
+ "video":"https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_<X>,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/<master>.mp4",
+ "poster":"https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/<master>.jpg",
+ "color":"#RRGGBB","luz":3.4,"luzColor":"#F4F9FF","luzFundido":0.8}
+```
+- Queda guardado en el servidor (fuera de public_html, `invitame-sobres/extra.json`, con copia de cada versión) y
+  `sobres/catalogo.js` lo suma al cargar: aparece YA en el panel, en las invitaciones y en el sitio de prueba.
+- Sólo agrega ids nuevos (`ya-existe` si el id está en el catálogo o en la lista). Video y póster tienen que ser de
+  Cloudinary `oc8cgqt4` en `invitame/sobres/`. `{"accion":"sobres_extra"}` lista los que hay.
+- No cambia ninguna invitación entregada: un sobre nuevo sólo aparece donde alguien lo elige.
+
+**Quién lo hace:** la tarea de la Mac mini, apenas termina el sobre (pasos 2 y 3). Si por algo no pudo (dejó en la nota
+«LO QUE FALTA: sumarlo al catálogo de sobres como «<id>» …» con la ficha), **la tarea de cada hora (la de la nube) lo
+termina** en su próxima vuelta: busca pedidos con esa nota cuyo `<id>` no esté ni en `sobres/catalogo.js` ni en
+`sobres_extra`, y para cada uno:
 1. Bajar el video de la nota y mirar cuadros cada 0,5 s (que el sobre abra bien; si no, nota y dejarlo para Maki).
-2. Agregar la entrada AL FINAL de `sobres/catalogo.js` con su comentario, rama prueba, esperar el sitio de prueba.
-3. Control de las entregadas (`herramientas/control-entregadas.cjs`) y publicar en horario permitido.
-4. Elegir el sobre en la invitación del pedido con `guardar_evento` (`fx.sobre.modelo` = `<id>`).
-5. `actualizar` con `flow: "listo"`, `faltaInfo: ""`, `estado: "para-aprobar"` y nota para Jazmín con el nombre del
+2. `sobre_nuevo` con la ficha de la nota.
+3. Elegir el sobre en la invitación del pedido con `guardar_evento` (`fx.sobre.modelo` = `<id>`).
+4. `actualizar` con `flow: "listo"`, `faltaInfo: ""`, `estado: "para-aprobar"` y nota para Jazmín con el nombre del
    sobre en el panel y el link de la invitación.
 
 ## Regla aprendida (10/12, Sofi)

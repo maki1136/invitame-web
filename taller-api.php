@@ -548,6 +548,31 @@ if ($accion === 'entregadas') {
   salir(array('ok' => true, 'total' => count($lista), 'entregadas' => array_slice($lista, 0, max(1, min(200, (int)($in['max'] ?? 40))))));
 }
 
+/* ---------- sobres nuevos al catálogo, directo (14/12, Maki) ----------
+   Lo usa Claude (Taller y Mac mini) cuando termina un sobre con Flow: queda en el
+   catálogo del sitio de verdad y del de prueba sin pasar por el repo. Sólo AGREGA
+   ids nuevos; nunca pisa uno existente. Ver sobres/extra-lib.php. */
+if ($accion === 'sobre_nuevo' || $accion === 'sobres_extra') {
+  if (!in_array($YO['rol'], array('robot', 'duena'), true)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  require_once __DIR__ . '/sobres/extra-lib.php';
+  $lista = sobresExtraLeer();
+  if ($accion === 'sobres_extra') salir(array('ok' => true, 'sobres' => (object)$lista));
+  $id = strtolower(trim((string)($in['id'] ?? '')));
+  if (!preg_match('/^[a-z0-9][a-z0-9-]{2,70}$/', $id)) salir(array('ok' => false, 'error' => 'id'), 400);
+  $cat = (string)@file_get_contents(__DIR__ . '/sobres/catalogo.js');
+  if (isset($lista[$id]) || strpos($cat, "\n  \"" . $id . "\": {") !== false) salir(array('ok' => false, 'error' => 'ya-existe'), 409);
+  list($ficha, $err) = sobreExtraValidar($in);
+  if (!$ficha) salir(array('ok' => false, 'error' => 'dato-invalido', 'campo' => $err), 400);
+  $ficha['agregado'] = gmdate('Y-m-d\TH:i:s\Z');
+  $ficha['pedido'] = preg_replace('/[^a-z0-9-]/', '', (string)($in['pedido'] ?? ''));
+  $lista[$id] = $ficha;
+  $dir = sobresExtraCarpeta();
+  if (is_file($dir . '/extra.json')) @copy($dir . '/extra.json', $dir . '/extra-' . gmdate('Ymd-His') . '.json');
+  if (@file_put_contents($dir . '/extra.json', json_encode($lista, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), LOCK_EX) === false)
+    salir(array('ok' => false, 'error' => 'no-se-guardo'), 500);
+  if ($ficha['pedido'] !== '') { $doc = leer($ficha['pedido']); if ($doc) { hist($doc, 'Sobre «' . $id . '» sumado al catálogo'); guardar($doc['id'], $doc); } }
+  salir(array('ok' => true, 'id' => $id, 'sobre' => $ficha));
+}
 if ($accion === 'evento_completo') {
   if (!in_array($YO['rol'], array('robot', 'duena'), true)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
   $slug = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($in['slug'] ?? '')));
