@@ -429,7 +429,8 @@ function vigia(){
 
 /* ---------- pestañas ---------- */
 var VER_QUITADOS = false, MIOS = false, ABIERTO = {pend:true, listos:true, cancel:false}, DETALLE = {};
-var LISTOS = ['terminado','aprobado','entregado'];
+/* 14/12 · Jazmín: «cuando algo está listo me lo tiene que mandar a listos» → lo realizado (para-aprobar) va a Listos */
+var LISTOS = ['para-aprobar','terminado','aprobado','entregado'];
 var ICO = {
   todos:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   aprobar:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -517,8 +518,8 @@ function pintar(){
   $('nuevoWrap').hidden = YO.rol === 'aylen';
   var B = base();
   $('resumen').innerHTML =
-    '<button class="tarj pend" data-r="pend"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><span class="k">Pendientes</span><span class="num" style="display:block">'+B.filter(esAbierto).length+'</span></span><span class="exp">Trabajos por realizar o revisar.</span></button>'+
-    '<button class="tarj listo" data-r="listos"><span class="ico"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span><span class="k">Listos</span><span class="num" style="display:block">'+B.filter(esListo).length+'</span></span><span class="exp">Trabajos terminados y enviados.</span></button>';
+    '<button class="tarj pend" data-r="pend"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><span class="k">Pendientes</span><span class="num" style="display:block">'+B.filter(esAbierto).length+'</span></span><span class="exp">Trabajos por realizar.</span></button>'+
+    '<button class="tarj listo" data-r="listos"><span class="ico"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span><span class="k">Listos</span><span class="num" style="display:block">'+B.filter(esListo).length+'</span></span><span class="exp">Trabajos realizados, para revisar o enviados.</span></button>';
   Array.prototype.forEach.call($('resumen').querySelectorAll('[data-r]'), function(b){ b.onclick = function(){
     var k = b.dataset.r; if(PESTANA === 'nuevo') PESTANA = 'todos'; ABIERTO[k] = true; pintar();
     var el = document.querySelector('[data-g="'+k+'"]'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }; });
@@ -534,7 +535,7 @@ function pintar(){
   if(q) lista = lista.filter(function(p){ return (p.slug+' '+p.cliente+' '+p.texto+' '+(p.diseno||'')+' '+(p.asignada||'')+' '+((p.evento||{}).n1||'')+' '+((p.evento||{}).n2||'')).toLowerCase().indexOf(q) >= 0; });
   var viejoPrimero = function(a,b){ return (b.urgente?1:0)-(a.urgente?1:0) || String(a.creado).localeCompare(String(b.creado)); };
   var nuevoPrimero = function(a,b){ return String(b.actualizado||b.creado).localeCompare(String(a.actualizado||a.creado)); };
-  var pend = lista.filter(esAbierto).sort(viejoPrimero), listos = lista.filter(esListo).sort(nuevoPrimero), canc = lista.filter(function(p){ return p.estado === 'cancelado'; }).sort(nuevoPrimero);
+  var pend = lista.filter(esAbierto).sort(viejoPrimero), listos = lista.filter(esListo).sort(function(a,b){ return ((b.estado==='para-aprobar')-(a.estado==='para-aprobar')) || nuevoPrimero(a,b); }), canc = lista.filter(function(p){ return p.estado === 'cancelado'; }).sort(nuevoPrimero);
   var h = '<div class="busca-fila"><input class="buscar" id="busca" placeholder="Buscar por invitación, diseño, diseñadora o texto" value="'+esc(BUSCA)+'"><button class="btn sec chico" id="refrescar">Actualizar</button></div>';
   /* 14/12 · Maki: a la izquierda lo pendiente, a la derecha lo listo */
   h += '<div class="columnas"><div class="col">' + grupo('pend','Pendientes','#DD8A2E',pend) + '</div><div class="col">' + grupo('listos','Listos','#2F7A4F',listos,true) + grupo('cancel','Cancelados','#999',canc) + '</div></div>';
