@@ -341,6 +341,18 @@ if ($accion === 'sincronizar') {
 if ($accion === 'listar') {
   sincronizar(false);
   $l = todos();
+  /* 14/12 · diseño nuevo: la fila muestra tipo de evento, fecha y portada. Los pedidos viejos
+     guardaron el resumen sin esos datos: se completa una sola vez y queda guardado. */
+  $hechos = 0;
+  foreach ($l as $i => $p) {
+    if ($hechos >= 15) break;
+    $s = (string)($p['slug'] ?? ''); $ev = $p['evento'] ?? array();
+    if ($s === '' || !is_array($ev) || array_key_exists('fecha', $ev) || ($ev['existe'] ?? null) === false) continue;
+    $nuevo = evento($s); $hechos++;
+    if (!is_array($nuevo)) continue;
+    $l[$i]['evento'] = $nuevo; $d = $p; $d['evento'] = $nuevo;
+    try { guardar($p['id'], $d); } catch (Throwable $e) {}
+  }
   if ($YO['rol'] === 'aylen') $l = array_values(array_filter($l, 'esDeAylen'));
   salir(array('ok' => true, 'yo' => $YO, 'pedidos' => $l, 'guardado' => $MODO ?: 'archivo'));
 }
