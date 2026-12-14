@@ -158,7 +158,7 @@
     var zoom = Math.max(100, Math.min(250, parseInt(c.zoom, 10) || 100));
     var foco = (c.foco === undefined || c.foco === '' || c.foco === null) ? null : Math.max(0, Math.min(100, parseInt(c.foco, 10) || 0));
     var mk = marcoDe(c);
-    var firma = (mk ? mk.url + mk.tinta : '') + '|' + alto + '|' + zoom + '|' + foco + '|' + (window.INVNUEVA && window.INVNUEVA() ? 'N|' : 'V|') + foto + '|' + velo + '|' + pos + '|' + colorPropio + '|' + peso + '|' + tamN + '|' + fuente;
+    var firma = (mk ? mk.url + mk.tinta : '') + '|' + alto + '|' + zoom + '|' + foco + '|' + (window.INVNUEVA && window.INVNUEVA() ? 'N|' : 'V|') + foto + '|' + velo + '|' + pos + '|' + colorPropio + '|' + peso + '|' + tamN + '|' + fuente + '|' + (c.sinSombra ? 'S' : '');
     /* ★ 27/11 (Jazmín, constanza: «el sector aparece verde, debería aparecer el mismo fondo de toda la
        invitación»). El papel de la sección vecina se leía UNA sola vez, a veces antes de que la colección
        pintara esa sección: quedaba el verde de fábrica del motor (.sec.verde). Ahora se vuelve a leer en
@@ -262,6 +262,8 @@
        modificar el color»): sin velo, o con un marco que trae su tinta, el color
        elegido en el panel no se aplicaba. Va al final: el del panel gana siempre. */
     if (colorPropio && /^(#|rgb|hsl)/i.test(colorPropio)) css.push(S + ' > p.frase.frase{color:' + colorPropio + '!important;-webkit-text-fill-color:' + colorPropio + '!important}');
+    /* ★ 14/12: «Sin sombra en la letra» (opt-in) — va al final: le gana a la sombra de fábrica y a la del velo */
+    if (c.sinSombra) css.push(S + ' > p.frase.frase{text-shadow:none!important}');
     /* lejos de los bordes: arriba y abajo la franja se esfuma (máscara del 14 %) */
     soltarCorrector(velo !== 'sinfoto' && velo !== 'ninguno');
     if (velo !== 'sinfoto') ponerPapel('');
@@ -317,6 +319,14 @@
     cq.onchange = function () { var f = datos(borrador() || d); if (cq.checked) delete f.sinComillas; else f.sinComillas = true; refrescar(); };
     gq.appendChild(cq); gq.appendChild(document.createTextNode('Poner comillas “ ” alrededor de la frase'));
     caja.appendChild(gq);
+    /* ★ 14/12 (Jazmín, xv-isabella: «en la frase tiene un sombreado por más que se lo quiera sacar»): la sombra
+       de fábrica de la letra. Opt-in: fx.frase.sinSombra */
+    var gs = document.createElement('label');
+    gs.style.cssText = gq.style.cssText;
+    var cs = document.createElement('input'); cs.type = 'checkbox'; cs.style.width = 'auto'; cs.checked = !!c.sinSombra;
+    cs.onchange = function () { var f = datos(borrador() || d); if (cs.checked) f.sinSombra = true; else delete f.sinSombra; refrescar(); };
+    gs.appendChild(cs); gs.appendChild(document.createTextNode('Sin sombra en la letra de la frase'));
+    caja.appendChild(gs);
 
     /* ---- 1. LA IMAGEN ---- */
     caja.appendChild(titulo('1. La imagen'));

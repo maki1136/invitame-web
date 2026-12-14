@@ -190,6 +190,17 @@
     /* ★ 30/11 (Jazmín, natalin-y-ivan: «sección libre 1 no se modifica el color… avisos, no se cambia el color del
        texto»): las colecciones pintan con -webkit-text-fill-color, que es el que se VE. El color va también ahí. */
     if (prop === 'color') poner(el, '-webkit-text-fill-color', val);
+    /* ★ 14/12 (Jazmín, xv-isabella: «avisos importantes tiene un fondo que no se colocó, no está la opción de que
+       tenga el mismo fondo de la invitación, y se cambia la tipografía todo el tiempo y vuelve»). Con un control en
+       «Como viene», esto BORRABA lo que otro módulo había puesto en la sección (el fondo de la invitación que abre el
+       papel, la letra de los títulos de la invitación) cada medio segundo: los dos se peleaban y la letra saltaba.
+       Ahora sólo se borra lo que puso este módulo (como estilo-secciones.js). Invitaciones nuevas o guardadas desde hoy. */
+    var marca = 'sn' + prop.replace(/[^a-z]/gi, '');
+    if (window.INVCAMBIO && window.INVCAMBIO(ev(), '2026-12-14T19:30:00Z')) {
+      if (val) { if (el.style.getPropertyValue(prop) !== val || el.style.getPropertyPriority(prop) !== 'important') el.style.setProperty(prop, val, 'important'); el.dataset[marca] = '1'; }
+      else if (el.dataset[marca]) { el.style.removeProperty(prop); delete el.dataset[marca]; }
+      return;
+    }
     if (val) { if (el.style.getPropertyValue(prop) !== val || el.style.getPropertyPriority(prop) !== 'important') el.style.setProperty(prop, val, 'important'); }
     else if (el.style.getPropertyPriority(prop) === 'important') el.style.removeProperty(prop);
   }

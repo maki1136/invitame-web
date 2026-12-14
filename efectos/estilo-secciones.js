@@ -268,6 +268,8 @@
       poner(b, 'color', bL);
     });
 
+    /* ★ 14/12 (Jazmín, xv-isabella): «Sin texto de descripción» en la mesa de regalos. Opt-in. */
+    if (key === 'regalos') todos(sec, ':scope > p').forEach(function (p) { poner(p, 'display', es.sinFrase ? 'none' : ''); });
     if (key === 'carta') {
       /* ★ 9/11: «Sin la frase arriba del sobre» — la frase que algunas colecciones
          (Marfil) mudan adentro de la sección de la carta se esconde. */
