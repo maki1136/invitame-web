@@ -19,6 +19,16 @@
           dv.style.cssText = 'font-size:.62em;line-height:1.25;margin-top:4px;opacity:.85;font-weight:400;letter-spacing:.02em;max-width:9em';
           pp.parentNode.appendChild(dv); }
         if (dv.textContent !== dsc) dv.textContent = dsc;
+        /* 14/12: el texto heredaba el color claro de la tarjeta y, en tarjetas claras
+           (ej. meli3001), quedaba crema sobre crema: se veía un segundo y desaparecía.
+           Ahora toma SIEMPRE el mismo color que el número de personas, con una regla de
+           hoja de estilos (no inline: otros módulos reescriben el style del elemento). */
+        var col = getComputedStyle(pp).color, st = document.getElementById('pv-desc-css');
+        if (col) {
+          var css = '#pv-desc{color:' + col + '!important;-webkit-text-fill-color:' + col + '!important;opacity:.85!important}';
+          if (!st) { st = document.createElement('style'); st.id = 'pv-desc-css'; document.head.appendChild(st); }
+          if (st.textContent !== css) st.textContent = css;
+        }
       } else if (dv) dv.remove();
     } catch (e) {}
   }

@@ -648,6 +648,17 @@
      !important, NEGRO sobre el centro oscuro donde va la letra. El banco lo
      midió: 1,8 y 1,6. Una tapa es una foto como la portada: se copia el
      extremo que ya trae (blanco), no se mide contra el promedio. */
+  function portadaSinSombra(el) {
+    try {
+      if (!el.closest || !el.closest('.portada')) return false;
+      var ev = window.INVEV || {}, pc = ((ev.fx || {}).estiloSec || {}).portada || {};
+      if (!(pc.sinSombra === true || pc.sinSombra === 'true')) return false;
+      var desde = '2026-12-14T17:30:00Z';
+      if (window.INVCAMBIO) return !!window.INVCAMBIO(null, desde);
+      if (/[?&]preview=1/.test(location.search)) return true;
+      return ev.estado !== 'entregada' || !!(ev.guardadoPanel && String(ev.guardadoPanel) >= desde);
+    } catch (e) { return false; }
+  }
   function elBloqueFoto(el) {
     var b = el.closest ? el.closest('.portada, .footer, .col-vtapa, .rd-tapa, .scratch-sec') : null;
     return hayFotoEn(b) ? b : null;
@@ -1237,6 +1248,13 @@
       if (bloqueFoto) {
         c.foto++;
         if (el.getAttribute('data-regla-luz') === 'foto') continue;
+        /* ★ 14/12 (Jazmín, xv-isabella: «no sé por qué lo ve con sombra si en la invitación está
+           desactivada»). Con «Sin sombra» de la portada (fx.estiloSec.portada.sinSombra) esta regla
+           veía la letra sin sombra y le ponía su halo con !important en línea: los nombres y la
+           cuenta regresiva salían con sombra igual (y a veces negra, si medía a mitad del color).
+           Ahora, si la panelista pidió SIN sombra, en la portada no se pone ninguna. Las entregadas
+           que no se vuelven a guardar quedan como estaban (INVCAMBIO). */
+        if (portadaSinSombra(el)) { el.setAttribute('data-regla-luz', 'foto'); continue; }
         var t = tintaDe(cs);
         if (!t) { c.fotoEnCamino++; continue; }
         var L = luminancia(t);
