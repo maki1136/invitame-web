@@ -3267,6 +3267,15 @@ window.SOBRES_INVITAME = {
     luz:        2.9,
     luzColor:   "#FFFBF0",
     luzFundido: 0.8
+  },
+  "invierno-copo-plata-video": {
+    nombre:     "Invierno · papel de hielo, lacre de copo, la solapa sube y sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_5.7,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/invierno-copo-plata-1080.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/invierno-copo-plata-1080.jpg",
+    color:      "#B3BFD8",
+    luz:        3.4,
+    luzColor:   "#F4F9FF",
+    luzFundido: 0.8
   }
 
 };
