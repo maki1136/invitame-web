@@ -452,10 +452,24 @@ function miniatura(u){
 }
 var TIPOS_EV = {xv:'XV años', boda:'Boda', kids:'Kids', bautizo:'Bautizo', comunion:'Comunión', cumple:'Cumpleaños', cumpleanos:'Cumpleaños', 'baby-shower':'Baby shower', graduacion:'Graduación', corporativo:'Corporativo'};
 function fechaCorta(f){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f||''); return m ? m[3]+'/'+m[2]+'/'+m[1] : ''; }
+/* 14/12 · Maki: «no quiero ver cosas que se completen mal» (ej. «MITZI»). Sólo para mostrar:
+   si un nombre viene todo en mayúsculas o todo en minúsculas, se muestra con mayúscula inicial. */
+function prolijo(t){
+  t = String(t||'').replace(/\s+/g,' ').trim(); if(!t) return t;
+  var letras = t.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,'');
+  if(letras && letras !== letras.toUpperCase() && letras !== letras.toLowerCase()) return t;
+  var chicas = {y:1,e:1,de:1,del:1,la:1,las:1,los:1,el:1};
+  return t.toLowerCase().split(' ').map(function(w,i){ return (i && chicas[w]) ? w : w.charAt(0).toUpperCase() + w.slice(1); }).join(' ')
+    .replace(/(^|[-'])([a-záéíóúüñ])/g, function(m,a,b){ return a + b.toUpperCase(); });
+}
+function nombreDe(p){
+  var ev = p.evento || {};
+  var n = ev.existe ? [prolijo(ev.n1), prolijo(ev.n2)].filter(Boolean).join(' y ') : '';
+  return n || prolijo(p.cliente) || p.slug || 'Sin invitación';
+}
 function filaPedido(p){
   var ev = p.evento || {}, sec = sectorDe(p);
-  var nombre = ev.existe ? [ev.n1, ev.n2].filter(Boolean).join(' y ') : '';
-  var tit = nombre || p.cliente || p.slug || 'Sin invitación';
+  var tit = nombreDe(p);
   var foto = miniatura(ev.cover);
   var ini = esc((tit.trim()[0] || '?').toUpperCase());
   var tipo = TIPOS_EV[String(ev.tipoEvento||'').toLowerCase()] || (ev.tipoEvento ? esc(ev.tipoEvento) : '');
@@ -463,7 +477,7 @@ function filaPedido(p){
   var h = '<div class="fila-p'+(p.urgente?' urgente':'')+'" id="f-'+esc(p.id)+'">';
   h += foto ? '<img class="mini-foto" src="'+esc(foto)+'" alt="" loading="lazy">' : '<div class="mini-foto">'+ini+'</div>';
   h += '<div><div class="fp-nom">'+esc(tit)+(p.urgente?' · <span style="color:var(--rosaT)">Urgente</span>':'')+'</div><div class="fp-sub">'+esc(SECTORES[sec])+(p.slug?' · '+esc(p.slug):'')+' · '+esc(p.asignada||'Sin asignar')+'</div></div>';
-  h += '<div class="fp-ev">'+(tipo?'<b>'+tipo+'</b>':'')+(ev.fecha?esc(fechaCorta(ev.fecha)):(tipo?'':'<span class="fp-sub">Sin fecha cargada</span>'))+'</div>';
+  h += '<div class="fp-ev">'+(tipo?'<b>'+tipo+'</b>':'')+(ev.fecha?esc(fechaCorta(ev.fecha)):'')+'</div>';
   h += '<span class="pil '+esc(p.estado)+'">'+esc(nombreEstado(p))+'</span>';
   h += '<span class="hace" title="'+esc(fecha(p.creado))+'">'+esc(haceCuanto(p.creado))+'</span>';
   h += '<button class="ver'+(abierto?' on':'')+'" data-ver="'+esc(p.id)+'">'+(abierto?'Cerrar':'Ver detalle')+'</button>';
@@ -516,9 +530,9 @@ function pintar(){
 /* ---------- tarjeta de un pedido ---------- */
 function tarjeta(p){
   var ev = p.evento || {};
-  var nombre = ev.existe ? [ev.n1, ev.n2].filter(Boolean).join(' y ') : '';
+  var nombre = nombreDe(p);
   var h = '<div class="pedido'+(p.urgente?' urgente':'')+'" id="p-'+esc(p.id)+'">';
-  h += '<div class="cab"><div><h3>'+esc(nombre || p.cliente || p.slug || 'Sin invitación')+'</h3>';
+  h += '<div class="cab"><div><h3>'+esc(nombre)+'</h3>';
   h += '<div class="meta">'+(p.slug?'<a href="/i/?e='+encodeURIComponent(p.slug)+'" target="_blank" rel="noopener">'+esc(p.slug)+'</a> · <a href="/admin.html?e='+encodeURIComponent(p.slug)+'" target="_blank" rel="noopener">abrir en el panel</a> · ':'')+'cargado por '+esc(p.creadoPor)+' el '+esc(fecha(p.creado))+'</div>';
   if(p.slug && ev.existe === false) h += '<div class="evinfo mal">No encuentro la invitación «'+esc(p.slug)+'» en la base.</div>';
   h += '</div><div>';
