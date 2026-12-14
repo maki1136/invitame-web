@@ -32,6 +32,13 @@ label{display:block;font-weight:700;font-size:14px;color:var(--tinta2);margin:14
 header.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--uva2);color:#F4EFE6}
 header.barra h1{color:#F4EFE6;font-size:22px}
 header.barra .yo{font-size:14px;opacity:.85}
+/* 14/12 · avisos cuando un pedido queda listo (pedido de Jazmín) */
+#campana{background:transparent;border:1px solid rgba(244,239,230,.5);color:#F4EFE6;border-radius:12px;padding:6px 10px;font-size:13px;cursor:pointer;margin-right:10px}
+#campana.on{background:rgba(244,239,230,.16)}
+#toasts{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 28px))}
+.toast{background:#2E1A22;color:#F4EFE6;border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.35;cursor:pointer}
+.toast b{display:block;font-size:15px;margin-bottom:2px}
+.toast.info{background:#7A2E6E}
 #login{max-width:380px;margin:60px auto;background:var(--lienzo);border:1px solid var(--hilo);border-radius:12px;padding:24px}
 nav.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
 nav.pestanas button{border:1px solid var(--hilo);background:var(--lienzo);border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--tinta2)}
@@ -88,7 +95,7 @@ details.hist summary{cursor:pointer;font-weight:700}
 <body>
 <header class="barra">
   <h1>El Taller</h1>
-  <div class="yo" id="yo"></div>
+  <div style="display:flex;align-items:center"><button id="campana" type="button" hidden title="Sonido y aviso cuando un pedido queda listo">🔔 Avisos</button><div class="yo" id="yo"></div></div>
 </header>
 
 <div id="login" hidden>
@@ -100,6 +107,7 @@ details.hist summary{cursor:pointer;font-weight:700}
   <div id="lerr"></div>
 </div>
 
+<div id="toasts"></div>
 <main class="envoltura" id="app" hidden>
   <div id="avisos"></div>
   <nav class="pestanas" id="pestanas"></nav>
@@ -191,6 +199,7 @@ function arrancar(){
       if(j.guardado === 'archivo' && YO.rol === 'duena') aviso('Los pedidos se están guardando en el servidor (no en la base). Funciona igual; Maki ya lo sabe.');
       if(!PESTANA) PESTANA = PEDIDOS.some(function(p){ return p.estado === 'para-aprobar'; }) ? 'aprobar' : (YO.rol === 'aylen' ? 'personalizada' : 'nuevo');
       pintar();
+      vigia();
     } catch(e){
       $('app').hidden = false;
       if(e.message === 'sin-permiso') aviso('Este correo ('+esc((e.datos||{}).mail||u.email)+') no tiene acceso al Taller. Pedile a Maki que lo agregue.', true);
@@ -211,6 +220,92 @@ $('lpass').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('lbt
 async function recargar(){
   try { var j = await llamar({accion:'listar'}); PEDIDOS = j.pedidos || []; pintar(); }
   catch(e){ aviso('No se pudo actualizar la lista ('+esc(e.message)+').', true); }
+}
+
+/* ---------- avisos: suena y avisa cuando un pedido queda listo (14/12, Jazmín) ----------
+   Mientras el Taller está abierto, cada 30 s mira la lista. Si un pedido pasa a
+   «para-aprobar» (Claude o una diseñadora lo terminó) o a «falta-info», suena una
+   campanita, aparece un cartel abajo a la derecha, el título de la pestaña muestra
+   cuántos hay y, si se dio permiso, llega una notificación del sistema. */
+var VIGIA = null, ANTES = {}, SIN_VER = 0, AUDIO = null;
+var AV_ON = true; try { AV_ON = localStorage.getItem('tallerAvisos') !== 'no'; } catch(e){}
+function fotoEstados(){ var m = {}; PEDIDOS.forEach(function(p){ m[p.id] = p.estado; }); return m; }
+function campana(){
+  var b = $('campana'); if(!b) return; b.hidden = false;
+  b.classList.toggle('on', AV_ON);
+  b.textContent = AV_ON ? '🔔 Avisos prendidos' : '🔕 Avisos apagados';
+}
+function sonar(){
+  try {
+    AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)();
+    if(AUDIO.state === 'suspended') AUDIO.resume();
+    var t = AUDIO.currentTime;
+    [[880,0],[1318.5,0.18]].forEach(function(n){
+      var o = AUDIO.createOscillator(), g = AUDIO.createGain();
+      o.type = 'sine'; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t+n[1]); g.gain.exponentialRampToValueAtTime(0.25, t+n[1]+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+n[1]+0.6);
+      o.connect(g); g.connect(AUDIO.destination); o.start(t+n[1]); o.stop(t+n[1]+0.65);
+    });
+  } catch(e){}
+}
+function titulo(){ document.title = (SIN_VER ? '('+SIN_VER+') ' : '') + 'El Taller · Invítame'; }
+function toast(p, falta){
+  var cont = $('toasts'); if(!cont) return;
+  var nom = nombreEstado(p);
+  var d = document.createElement('div'); d.className = 'toast' + (falta ? ' info' : '');
+  d.innerHTML = '<b>' + (falta ? 'Falta información' : 'Listo para revisar') + ' · ' + esc(p.slug||'') + '</b>' +
+    esc(falta ? 'Hace falta un dato para seguir. Toca para verlo.' : nom + '. Toca para verlo.');
+  d.onclick = function(){ d.remove(); SIN_VER = Math.max(0, SIN_VER-1); titulo();
+    PESTANA = falta ? 'falta' : 'aprobar'; pintar();
+    setTimeout(function(){ var el = document.getElementById('p-'+p.id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }, 80); };
+  cont.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.remove(); }, 60000);
+}
+function notificar(p, falta){
+  try {
+    if(!('Notification' in window) || Notification.permission !== 'granted') return;
+    var n = new Notification(falta ? 'Falta información · '+(p.slug||'') : 'Listo para revisar · '+(p.slug||''),
+      { body: falta ? 'Hace falta un dato para seguir con el pedido.' : nombreEstado(p), tag: 'taller-'+p.id });
+    n.onclick = function(){ window.focus(); n.close(); };
+  } catch(e){}
+}
+function ocupado(){
+  var a = document.activeElement;
+  if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.id !== 'campana') return true;
+  if(PESTANA === 'nuevo') return true;   /* no se borra un pedido a medio escribir */
+  return [].some.call(document.querySelectorAll('#vista textarea, #vista input[type=text]'), function(x){ return x.value.trim() !== ''; });
+}
+async function revisar(){
+  try {
+    var j = await llamar({accion:'listar'}), nuevos = j.pedidos || [], hubo = 0;
+    nuevos.forEach(function(p){
+      var antes = ANTES[p.id];
+      if(antes === undefined || antes === p.estado) return;
+      var falta = p.estado === 'falta-info';
+      if(p.estado !== 'para-aprobar' && !falta) return;
+      hubo++; SIN_VER++;
+      if(AV_ON){ toast(p, falta); notificar(p, falta); }
+    });
+    PEDIDOS = nuevos; ANTES = fotoEstados();
+    if(hubo){ titulo(); if(AV_ON) sonar(); }
+    if(!ocupado()) pintar();
+  } catch(e){}
+}
+function vigia(){
+  ANTES = fotoEstados(); campana(); titulo();
+  if(VIGIA) return;
+  VIGIA = setInterval(revisar, 30000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ SIN_VER = 0; titulo(); revisar(); } });
+  $('campana').onclick = function(){
+    AV_ON = !AV_ON; try { localStorage.setItem('tallerAvisos', AV_ON ? 'si' : 'no'); } catch(e){}
+    campana();
+    if(AV_ON){ sonar(); try { if('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch(e){} }
+  };
+  /* el navegador sólo deja sonar después de un toque: se prepara con el primero */
+  document.addEventListener('pointerdown', function una(){ try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); AUDIO.resume(); } catch(e){}
+    try { if(AV_ON && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch(e){}
+    document.removeEventListener('pointerdown', una); });
 }
 
 /* ---------- pestañas ---------- */
