@@ -50,7 +50,10 @@
         ['texto', 'Texto sobre la tapa del video (vacío = el mismo título)', 'rotuloTapa'],
         ['color', 'Color del texto sobre la tapa del video («Ver video»)', 'colorRotulo']]) },
     { key: 'spotify', tab: 'MUSIC_PASES', casa: 'estilo-spotify', lugar: { abajo: true }, titulo: 'Playlist · diseño (fondo, letra, colores, sin título)', campos: GEN() },
-    { key: 'regalos', tab: 'REGALOS', casa: 'regalo', titulo: 'Mesa de regalos · diseño (fondo, letra, colores, sin título)', campos: GEN() },
+    { key: 'regalos', tab: 'REGALOS', casa: 'regalo', titulo: 'Mesa de regalos · diseño (fondo, letra, colores, sin título)',
+      /* ★ 14/12 (Jazmín, xv-isabella: «por más que le quito el texto de descripción sigue estando»): la frase vacía
+         vuelve a la de fábrica; esta casilla la esconde. Lo pinta /efectos/estilo-secciones.js (opt-in) */
+      campos: GEN([['casilla', 'Sin texto de descripción (no mostrar la frase de debajo del título)', 'sinFrase']]) },
     { key: 'confirmacion', tab: 'CONFIRMACIÓN', casa: 'confirmacion', titulo: 'Confirmar asistencia · diseño (fondo, letra, colores, sin título, sin formulario)',
       /* ★ 23/11 (Jazmín, Promo 2026): «en vez de confirmar asistencia, porque no lo vamos a tener: TU ACCESO A LA FIESTA…». El título se cambia en «CONFIRMAR ASISTENCIA (MENÚ Y TITULOS)» */
       campos: [['casilla', 'Sin confirmación: esconder el formulario (y el aviso del link personal)', 'sinRsvp'],
