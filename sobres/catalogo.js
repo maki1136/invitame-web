@@ -3267,9 +3267,25 @@ window.SOBRES_INVITAME = {
     luz:        2.9,
     luzColor:   "#FFFBF0",
     luzFundido: 0.8
+  },
+  "invierno-copo-plata-video": {
+    nombre:     "Invierno · papel de hielo, lacre de copo, la solapa sube y sale luz (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,eo_5.7,w_720,q_auto:good,vc_h264:main:3.1,ac_none/invitame/sobres/gen22v/invierno-copo-plata-1080.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0.6,w_720,q_auto:best,f_jpg/invitame/sobres/gen22v/invierno-copo-plata-1080.jpg",
+    color:      "#B3BFD8",
+    luz:        3.4,
+    luzColor:   "#F4F9FF",
+    luzFundido: 0.8
   }
 
 };
+
+/* 14/12/2026 · los sobres nuevos que suma el Taller (sobres/extra.php → window.SOBRES_EXTRA).
+   Sólo se AGREGAN ids nuevos: un sobre que ya está en esta lista nunca se pisa. */
+(function () {
+  var x = window.SOBRES_EXTRA || {}, c = window.SOBRES_INVITAME;
+  for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k) && !c[k]) c[k] = x[k];
+})();
 
 
 /* ===== 2. LA PUESTA EN PANTALLA DEL SOBRE =====================================
