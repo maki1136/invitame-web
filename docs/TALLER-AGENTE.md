@@ -24,6 +24,7 @@ Una ruta reemplaza ese valor entero: para tocar algo adentro de un mapa, mandar 
 Cada pedido tiene `sector`: `predisenada` (invitación de catálogo), `personalizada` (diseño exclusivo) o
 `modificacion` (cambio a una invitación que ya existe; los pedidos viejos sin sector son modificaciones). `tipo`
 sigue diciendo si la invitación es de catálogo (`catalogo`) o a medida (`personalizado`). `asignada` dice quién lo hace.
+- **Pedidos con `quitado: true` no se tocan nunca** (14/12: el equipo los quitó de la lista porque ya los resolvió).
 - **Claude toma SOLO los pedidos con `asignada` = «Claude» (o «Plataforma», los viejos).** Los asignados a Aylen,
   Paula, Valeria, Jazmín o Maki los hace esa persona: no se tocan.
 - Los estados por dentro son los mismos; en la pantalla cada sector los nombra distinto (ej. `para-aprobar` =

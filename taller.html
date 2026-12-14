@@ -72,7 +72,7 @@ nav.pestanas button.on .n{background:rgba(255,255,255,.2)}
 .grupo-cab .flecha{transition:transform .15s;font-size:12px;color:var(--tinta2)}
 .grupo.cerrado .flecha{transform:rotate(-90deg)}
 .grupo.cerrado .filas{display:none}
-.fila-p{display:grid;grid-template-columns:56px minmax(0,1.7fr) minmax(0,1fr) 190px 104px 112px;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--hilo)}
+.fila-p{display:grid;grid-template-columns:56px minmax(0,1.7fr) minmax(0,1fr) 190px 104px 112px auto;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--hilo)}
 .fila-p.urgente{box-shadow:inset 4px 0 0 var(--rosa)}
 .fila-p.brillo{background:#FDF0F2}
 .mini-foto{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--lino);display:flex;align-items:center;justify-content:center;font-family:Epilogue,system-ui,sans-serif;font-weight:800;color:var(--uva);font-size:20px}
@@ -87,6 +87,10 @@ nav.pestanas button.on .n{background:rgba(255,255,255,.2)}
 .hace{font-size:12.5px;color:var(--tinta2);white-space:nowrap}
 .ver{border:1px solid #E7C9CF;background:#fff;color:var(--rosaT);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .ver.on{background:var(--uva2);border-color:var(--uva2);color:#fff}
+.quitar{border:0;background:transparent;color:var(--tinta2);font-size:14px;width:30px;height:30px;border-radius:50%;cursor:pointer;opacity:.55}
+.quitar:hover{opacity:1;background:var(--lino)}
+.quitar.volver{width:auto;height:auto;border-radius:999px;border:1px solid var(--hilo);padding:5px 12px;font-weight:700;font-size:12.5px;opacity:1;color:var(--uva)}
+.pie-q{text-align:center;margin:6px 0 20px;font-size:13.5px}
 .detalle{padding:0 16px 14px;border-top:1px dashed var(--hilo);background:#FFFBF7}
 .detalle .pedido{border:0!important;background:transparent;padding:14px 0 0;margin:0}
 .busca-fila{display:flex;gap:10px;align-items:center;margin-bottom:14px}
@@ -96,7 +100,9 @@ nav.pestanas button.on .n{background:rgba(255,255,255,.2)}
 .columnas{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .col{min-width:0}
 /* en columna la fila va compacta: foto, nombre y evento arriba; estado, cuándo y «Ver detalle» abajo */
-.col .fila-p{grid-template-columns:48px minmax(0,1fr) auto auto;row-gap:6px;column-gap:12px}
+.col .fila-p{grid-template-columns:48px minmax(0,1fr) auto auto auto;row-gap:6px;column-gap:10px}
+.col .fila-p .quitar{grid-column:5;grid-row:2}
+.col .fp-ev{grid-column:3/6!important}
 .col .mini-foto{width:48px;height:48px;grid-row:1/3}
 .col .fp-ev{grid-column:3/5;grid-row:1;border:0;padding:0;text-align:right}
 .col .fila-p .pil{grid-column:2;grid-row:2}
@@ -422,7 +428,7 @@ function vigia(){
 }
 
 /* ---------- pestañas ---------- */
-var MIOS = false, ABIERTO = {pend:true, listos:true, cancel:false}, DETALLE = {};
+var VER_QUITADOS = false, MIOS = false, ABIERTO = {pend:true, listos:true, cancel:false}, DETALLE = {};
 var LISTOS = ['terminado','aprobado','entregado'];
 var ICO = {
   todos:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -434,7 +440,7 @@ var ICO = {
 };
 function svg(k){ return '<svg viewBox="0 0 24 24">'+(ICO[k]||'')+'</svg>'; }
 function mio(p){ var n = (YO && YO.nombre || '').toLowerCase(); return n && (String(p.asignada||'').toLowerCase() === n || String(p.creadoPor||'').toLowerCase() === n); }
-function base(){ return MIOS ? PEDIDOS.filter(mio) : PEDIDOS; }
+function base(){ var B = PEDIDOS.filter(function(p){ return VER_QUITADOS ? !!p.quitado : !p.quitado; }); return MIOS ? B.filter(mio) : B; }
 function grupos(){
   var B = base();
   return {
@@ -491,6 +497,8 @@ function filaPedido(p){
   h += '<span class="pil '+esc(p.estado)+'">'+esc(nombreEstado(p))+'</span>';
   h += '<span class="hace" title="'+esc(fecha(p.creado))+'">'+esc(haceCuanto(p.creado))+'</span>';
   h += '<button class="ver'+(abierto?' on':'')+'" data-ver="'+esc(p.id)+'">'+(abierto?'Cerrar':'Ver detalle')+'</button>';
+  h += p.quitado ? '<button class="quitar volver" data-quitar="'+esc(p.id)+'" title="Volver a ponerlo en la lista">Volver a la lista</button>'
+                 : '<button class="quitar" data-quitar="'+esc(p.id)+'" title="Quitar de la lista (no se borra)" aria-label="Quitar de la lista">✕</button>';
   h += '</div>';
   if(abierto) h += '<div class="detalle">'+tarjeta(p)+'</div>';
   return h;
@@ -505,7 +513,7 @@ function pintar(){
   var g = grupos();
   $('lado').hidden = false;
   $('mTodo').classList.toggle('on', !MIOS); $('mMios').classList.toggle('on', MIOS);
-  $('sub').textContent = MIOS ? 'Los pedidos asignados a ti o que cargaste tú.' : 'Gestiona y organiza todos los pedidos de diseño.';
+  $('sub').textContent = VER_QUITADOS ? 'Pedidos quitados de la lista. No se borraron: puedes volver a ponerlos.' : (MIOS ? 'Los pedidos asignados a ti o que cargaste tú.' : 'Gestiona y organiza todos los pedidos de diseño.');
   $('nuevoWrap').hidden = YO.rol === 'aylen';
   var B = base();
   $('resumen').innerHTML =
@@ -530,7 +538,18 @@ function pintar(){
   var h = '<div class="busca-fila"><input class="buscar" id="busca" placeholder="Buscar por invitación, diseño, diseñadora o texto" value="'+esc(BUSCA)+'"><button class="btn sec chico" id="refrescar">Actualizar</button></div>';
   /* 14/12 · Maki: a la izquierda lo pendiente, a la derecha lo listo */
   h += '<div class="columnas"><div class="col">' + grupo('pend','Pendientes','#DD8A2E',pend) + '</div><div class="col">' + grupo('listos','Listos','#2F7A4F',listos,true) + grupo('cancel','Cancelados','#999',canc) + '</div></div>';
+  var nq = PEDIDOS.filter(function(p){ return p.quitado && (!MIOS || mio(p)); }).length;
+  h += VER_QUITADOS ? '<div class="pie-q"><a href="#" id="verQ">← Volver a la lista</a></div>'
+                    : (nq ? '<div class="pie-q"><a href="#" id="verQ">Ver los quitados de la lista ('+nq+')</a></div>' : '');
   $('vista').innerHTML = h;
+  if($('verQ')) $('verQ').onclick = function(e){ e.preventDefault(); VER_QUITADOS = !VER_QUITADOS; ABIERTO.listos = true; ABIERTO.cancel = VER_QUITADOS; pintar(); };
+  Array.prototype.forEach.call($('vista').querySelectorAll('[data-quitar]'), function(b){ b.onclick = async function(){
+    var id = b.dataset.quitar, p = PEDIDOS.filter(function(x){ return x.id === id; })[0]; if(!p) return;
+    var q = !p.quitado; b.disabled = true; DETALLE[id] = false;
+    await guardar(id, {quitado:q});
+    if(q) aviso('Se quitó «'+esc(nombreDe(p))+'» de la lista (no se borró). <a href="#" id="desq">Deshacer</a>');
+    var d = $('desq'); if(d) d.onclick = function(e){ e.preventDefault(); guardar(id, {quitado:false}); };
+  }; });
   Array.prototype.forEach.call($('vista').querySelectorAll('[data-g]'), function(b){ b.onclick = function(){ ABIERTO[b.dataset.g] = !ABIERTO[b.dataset.g]; b.parentNode.classList.toggle('cerrado', !ABIERTO[b.dataset.g]); }; });
   Array.prototype.forEach.call($('vista').querySelectorAll('[data-ver]'), function(b){ b.onclick = function(){ var id = b.dataset.ver; DETALLE[id] = !DETALLE[id]; pintar(); var f = document.getElementById('f-'+id); if(f && DETALLE[id]) f.scrollIntoView({behavior:'smooth', block:'start'}); }; });
   $('busca').oninput = function(){ BUSCA = this.value; var pos = this.selectionStart; pintar(); var b = $('busca'); b.focus(); try{ b.setSelectionRange(pos,pos); }catch(e){} };
