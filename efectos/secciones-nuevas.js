@@ -548,12 +548,24 @@
       var s = document.createElement('select'); s.style.cssText = 'flex:1 1 160px;max-width:230px';
       var lista = [];
       try { if (typeof FONTS === 'object' && FONTS.length) lista = FONTS; } catch (e) {}
+      /* ★ 15/12 (Jazmín, xv-isabella: «que haya un botón en la plataforma para que puedan seleccionar
+         o colocar el link de fonts… es un ajuste general»): toda tipografía de las secciones (Personas,
+         Dónde y cuándo, títulos…) lleva al final «+ Otra de Google Fonts», como las listas del panel.
+         La atiende otraFuente() de admin/3-evento.js (pide el link o el nombre y agrega la opción).
+         Sólo cambia el panel: la invitación ya carga cualquier letra de Google Fonts (pedirFuente). */
+      var OTRA = typeof OTRA_FUENTE === 'string' ? OTRA_FUENTE : '';
       s.innerHTML = '<option value="">Como viene</option>' + lista.map(function (o) {
         return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>';
-      }).join('');
-      s.onchange = function () { es()[k] = s.value || ''; refrescar(); };
+      }).join('') + OTRA;
+      function propia(v) {
+        if (!v || [].some.call(s.options, function (x) { return x.value === v; })) return;
+        var o = document.createElement('option'); o.value = v;
+        o.textContent = String(v).split(',')[0].replace(/["']/g, '').trim() + ' (de Google Fonts)';
+        if (OTRA) s.insertBefore(o, s.lastElementChild); else s.appendChild(o);
+      }
+      s.onchange = function () { if (s.value === '__otra__') return; es()[k] = s.value || ''; refrescar(); };
       f.appendChild(s);
-      syncs.push(function () { var v = es()[k] || ''; if (document.activeElement !== s && s.value !== v) s.value = v; });
+      syncs.push(function () { var v = es()[k] || ''; propia(v); if (document.activeElement !== s && s.value !== v) s.value = v; });
     }
     /* ★ 10/12 (Jazmín, Sofi: «no me carga el video» para el fondo de Vestimenta,
        Galería y Confirmación): el fondo de una sección acepta también un VIDEO
