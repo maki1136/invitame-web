@@ -472,7 +472,7 @@ if ($accion === 'actualizar') {
 }
 
 /* ---------- la invitación: leerla entera, guardar con copia, deshacer (10/12/2026) ---------- */
-function rutaOk($p) { return is_string($p) && preg_match('/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+){0,6}$/', $p); }
+function rutaOk($p) { return is_string($p) && preg_match('/^[A-Za-z0-9_][A-Za-z0-9_-]*(\.[A-Za-z0-9_][A-Za-z0-9_-]*){0,6}$/', $p); }
 function valorEn($fields, $ruta) {
   $segs = explode('.', $ruta); $cur = $fields;
   foreach ($segs as $i => $s) {
