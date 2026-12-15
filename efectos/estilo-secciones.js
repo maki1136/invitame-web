@@ -268,6 +268,34 @@
       poner(b, 'color', bL);
     });
 
+    /* ★ 14/12 (Jazmín, xv-isabella: «¿se puede colocar solo una frase en negrita?»): con la casilla
+       «negritaAst», lo que esté entre *asteriscos* en el texto de vestimenta sale en negrita. Opt-in:
+       sin la casilla el texto queda como siempre. */
+    if (key === 'dresscode') {
+      var negOn = es.negritaAst === true || es.negritaAst === 'true';
+      todos(sec, '#dress-texto, #dc-texto').forEach(function (p) {
+        if (negOn) {
+          var t0 = p.textContent;
+          if (!/\*[^*\n]+\*/.test(t0)) return;   /* ya está en negrita o no hay asteriscos */
+          p.dataset.estNegOrig = t0;
+          p.innerHTML = t0.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/\*([^*\n]+)\*/g, '<strong style="font-weight:700">$1</strong>');
+        } else if (p.dataset.estNegOrig !== undefined) { p.textContent = p.dataset.estNegOrig; delete p.dataset.estNegOrig; }
+      });
+    }
+    /* ★ 14/12 (Jazmín, pilar: «en el form de confirmación, negritas o los renglones con un fondo»):
+       las preguntas en negrita y un fondo en los renglones donde escribe el invitado. Opt-in. */
+    if (key === 'confirmacion') {
+      var negP = es.negritaPreguntas === true || es.negritaPreguntas === 'true';
+      todos(sec, '.rsvpform label').forEach(function (l) { poner(l, 'font-weight', negP ? '700' : ''); });
+      var fRen = colorOk(es.fondoRenglones);
+      todos(sec, '.rsvpform input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), .rsvpform select, .rsvpform textarea').forEach(function (c) {
+        poner(c, 'background-color', fRen);
+        poner(c, 'background-image', fRen ? 'none' : '');
+        poner(c, 'border-radius', fRen ? '10px' : '');
+        poner(c, 'padding-left', fRen ? '12px' : '');
+      });
+    }
     /* ★ 14/12 (Jazmín, xv-isabella): «Sin texto de descripción» en la mesa de regalos. Opt-in. */
     if (key === 'regalos') todos(sec, ':scope > p').forEach(function (p) { poner(p, 'display', es.sinFrase ? 'none' : ''); });
     if (key === 'carta') {

@@ -43,7 +43,9 @@
         ['color', 'Color de la fecha y la hora', 'colorFecha']].concat(GEN()) },
     { key: 'dresscode', tab: 'LUGAR_VEST', casa: 'vestimenta', titulo: 'Vestimenta · diseño (fondo, letra, colores, sin título)',
       /* 3/12 (Jazmín, araceli-y-enzo): «Colores sugeridos / Colores a evitar» con su propia letra */
-      campos: GEN().concat([['fuente', 'Tipografía de «Colores sugeridos / Colores a evitar» (vacío = la del título)', 'fuenteDcTit']]) },
+      campos: GEN().concat([['fuente', 'Tipografía de «Colores sugeridos / Colores a evitar» (vacío = la del título)', 'fuenteDcTit'],
+        /* ★ 14/12 (Jazmín, xv-isabella: «¿se puede colocar solo una frase en negrita?»). Lo pinta /efectos/estilo-secciones.js (opt-in) */
+        ['casilla', 'Negrita: lo que escribas entre *asteriscos* en el texto de vestimenta sale en negrita (ej. *Reservamos el azul para la quinceañera*)', 'negritaAst']]) },
     { key: 'galeria', tab: 'GALERIA_INSTA_VID', casa: 'estilo-galeria', lugar: { arriba: true }, titulo: 'Galería · diseño (fondo, letra, colores, sin título)', campos: GEN() },
     { key: 'video', tab: 'GALERIA_INSTA_VID', casa: 'estilo-video', lugar: { abajo: true }, titulo: 'Nuestro video · diseño (títulos, fondo, letra, colores)',
       campos: GEN([['texto', 'Frase de abajo del título (vacío = «Un ratito de nuestra historia.»)', 'bajada'],
@@ -58,7 +60,10 @@
       /* ★ 23/11 (Jazmín, Promo 2026): «en vez de confirmar asistencia, porque no lo vamos a tener: TU ACCESO A LA FIESTA…». El título se cambia en «CONFIRMAR ASISTENCIA (MENÚ Y TITULOS)» */
       campos: [['casilla', 'Sin confirmación: esconder el formulario (y el aviso del link personal)', 'sinRsvp'],
         ['texto', 'Texto que va en su lugar (ej. La pulsera de acceso se entregará en la entrada del evento…)', 'textoPropio'],
-        ['fuente', 'Tipografía de ese texto', 'fuenteTexto']].concat(GEN()) },
+        ['fuente', 'Tipografía de ese texto', 'fuenteTexto'],
+        /* ★ 14/12 (Jazmín, pilar: «en el form de confirmación, negritas o los renglones con un fondo»). Lo pinta /efectos/estilo-secciones.js (opt-in) */
+        ['casilla', 'Formulario: las preguntas en negrita (Tu nombre, ¿Cuántos asistirán?…)', 'negritaPreguntas'],
+        ['color', 'Formulario: fondo de los renglones donde escribe el invitado (vacío = como viene)', 'fondoRenglones']].concat(GEN()) },
     { key: 'clima', tab: 'LUGAR_VEST', casa: 'estilo-clima', lugar: { abajo: true }, titulo: 'Clima · diseño (fondo, letra, colores, sin título, lugar y botón)',
       /* ★ 20/11 (cesar-helene 11): el clima del lugar de la fiesta, con su nombre y un botón al pronóstico (Yr). Lo pinta /efectos/clima-extra.js */
       campos: [['texto', 'Lugar que se muestra (ej. Ebberup, Dinamarca)', 'lugar'],
