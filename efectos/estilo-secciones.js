@@ -330,6 +330,11 @@
       todos(sec, ':scope > p').forEach(function (p) { if (/\n/.test(p.textContent)) poner(p, 'white-space', 'pre-line'); });
     }
     if (key === 'eventos') {
+      /* ★ 15/12 (Jazmín, becky: «modificar estos títulos… con Orienta»): letra propia de los títulos de
+         cada evento (Ceremonia, Recepción…). Opt-in: vacío = como viene. */
+      var fEvT = es.fuenteEvTit ? String(es.fuenteEvTit).split(',')[0].replace(/["'<>;{}]/g, '').trim() : '';
+      if (fEvT) pedirFuente(fEvT);
+      todos(sec, '#ev1-t, #ev2-t, #ev3-t, .evento h3').forEach(function (el) { poner(el, 'font-family', fEvT ? '"' + fEvT + '", serif' : ''); });
       /* ★ 13/11 (Jazmín, Ornela & Juan Rodolfo): «que en este sector se puedan
          colocar saltos para abajo: fecha y hora / dirección». Con la casilla, se
          respetan los Enter de la descripción y la dirección va en su renglón
@@ -395,6 +400,11 @@
     }
     if (key === 'padres') {
       todos(sec, '.padres .nm').forEach(function (el) { poner(el, 'color', colorOk(es.colorNombre) || tx); });
+      /* ★ 15/12 (Jazmín, becky: «cambiar la tipografía de los nombres de las personas importantes, una más ancha»):
+         letra propia de los nombres. Opt-in: vacío = como viene. */
+      var fNm = es.fuenteNombre ? String(es.fuenteNombre).split(',')[0].replace(/["'<>;{}]/g, '').trim() : '';
+      if (fNm) pedirFuente(fNm);
+      todos(sec, '.padres .nm').forEach(function (el) { poner(el, 'font-family', fNm ? '"' + fNm + '", serif' : ''); });
       todos(sec, '.padres .rl').forEach(function (el) { poner(el, 'color', colorOk(es.colorRel) || tx); });
       /* ★ el tamaño de las fotitos (la plataforma vieja las tenía de 250 px, de a una por renglón) */
       var ft2 = parseInt(es.fotoTam, 10) || 0, g = sec.querySelector('.padres');
