@@ -69,7 +69,9 @@
     ["'Libre Baskerville',serif","Baskerville"],["'Bodoni Moda',serif","Bodoni Moda"],["'Italiana',serif","Italiana"],
     /* 12/11 (Jazmín): «la tipografía Lucida Handwriting». Lucida es de Microsoft y no se
        puede servir en la web (los iPhone no la tienen): va Merienda, la parecida libre. */
-    ["'Merienda',cursive","Lucida Handwriting (parecida: Merienda)"]];
+    ["'Merienda',cursive","Lucida Handwriting (parecida: Merienda)"],
+    /* 15/12 (Jazmín, becky: «una un poco más ancha», la clienta pidió Orienta para títulos y nombres) */
+    ["'Orienta',sans-serif","Orienta"]];
   /* La última opción de toda lista de tipografías: pegar un link o un nombre de
      Google Fonts (Jazmín: «no podemos colocar links de Fonts»). La atiende
      otraFuente() en 3-evento.js. */

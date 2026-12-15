@@ -31,6 +31,8 @@
   var BLOQUES = [
     { key: 'eventos', tab: 'LUGAR_VEST', casa: 'eventos', titulo: 'Dónde y cuándo · diseño (fondo, letra, colores, sin título, renglones)',
       campos: [['casilla', 'Respetar los renglones (Enter) de la descripción y poner la dirección en un renglón aparte', 'renglones'],
+        /* ★ 15/12 (Jazmín, becky): letra de los títulos de cada evento (Ceremonia, Recepción…) */
+        ['fuente', 'Tipografía de los títulos de cada evento (Ceremonia, Recepción…; vacío = como viene)', 'fuenteEvTit'],
         /* ★ 20/11 (cesar-helene 05-01 y 09-01): en los boletos la línea punteada cruzaba «CEREMONIA» y las direcciones */
         ['casilla', 'Boletos (Pase de abordar): la línea punteada va entre la foto y el texto, sin cruzar letras (también en los hoteles)', 'corteJusto'],
         /* ★ 23/11 (Jazmín, Promo 2026): «Ver mapa» → «Cómo llegar», «Agendar» → «Agendar la fecha», uno abajo del otro, fecha más grande. Lo hace /efectos/eventos-acceso.js */
@@ -109,7 +111,7 @@
         ['imagen', 'Medallón (foto redonda con el objeto al medio): reemplaza los puntitos del itinerario y el adorno de los títulos, y va arriba del pase', 'medallon']]) },
     { key: 'padres', tab: 'PERSONAS', casa: 'estilo-padres', lugar: { arriba: true }, titulo: 'Personas · diseño (tamaño de las fotos, letra y colores)',
       campos: SIN_TIT.concat([['rango', 'Tamaño de las fotos (250 = como la plataforma vieja)', 'fotoTam', 60, 250, 'px']].concat(BASE_FONDO, BASE_TIT,
-        [['color', 'Color de los nombres', 'colorNombre'], ['color', 'Color de la relación (Padres de…)', 'colorRel'], ['color', 'Color de la frase', 'colorTexto']])) },
+        [['fuente', 'Tipografía de los nombres (vacío = como viene)', 'fuenteNombre'], ['color', 'Color de los nombres', 'colorNombre'], ['color', 'Color de la relación (Padres de…)', 'colorRel'], ['color', 'Color de la frase', 'colorTexto']])) },
     { key: 'hashtag', tab: 'GALERIA_INSTA_VID', casa: 'estilo-hashtag', lugar: { arriba: true }, titulo: 'Instagram · títulos, diseño (logo, letra y colores)',
       /* 6/11 (Jazmín, Alejandra): «hay que cambiarle el título al sector de insta, dice "Nuestro hashtag"» */
       campos: SIN_TIT.concat([['texto', 'Título de la sección (dice «Nuestro Hashtag»)', 'titulo'], ['texto', 'Sobretítulo (arriba del título)', 'sobretitulo']].concat(BASE_FONDO, BASE_TIT, [['color', 'Color de la frase', 'colorTexto'], ['color', 'Color del hashtag', 'colorHashtag'],
