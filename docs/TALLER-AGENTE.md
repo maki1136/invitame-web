@@ -85,8 +85,10 @@ sigue diciendo si la invitación es de catálogo (`catalogo`) o a medida (`perso
      opt-in) y volvé a correrlo. **Con «NO PUBLICAR» no se publica nunca**: nota en el pedido con qué invitación y qué sección
      cambió, y estado `en-proceso`. Solo con «Todo igual: se puede publicar.» se publica con
      `gh api -X POST repos/maki1136/invitame-web/actions/workflows/publicar.yml/dispatches -f ref=main -f 'inputs[motivo]=...' -f 'inputs[urgencia]=no'`
-     **sólo de lunes a viernes antes de las 20 h de Argentina** (fin de semana = fiestas). Fuera de ese horario, dejar el pedido
-     `en-proceso` con la nota «Queda listo, se publica el lunes». Después usar la función en la invitación con `guardar_evento`.
+     **de lunes a sábado, a cualquier hora** (15/12, Maki: «no toques las invitaciones que están en funcionamiento, eso es lo
+     más importante; pero si te piden un arreglo de una invitación, hacelo»). Sólo los **domingos** no se publica (el botón lo
+     rechaza): ahí dejar el pedido `en-proceso` con la nota «Queda listo, se publica el lunes». Después usar la función en la
+     invitación con `guardar_evento` y dejar el pedido en Listos.
    - **Necesita un sobre, fondo o foto nuevos hechos con IA (Flow)**: hacé todo lo demás del pedido y después
      `actualizar` con `estado: "en-proceso"`, `flow: "pendiente"` y una nota que diga EXACTAMENTE qué hay que generar
      (qué es, colores, referencia = qué adjunto, dónde va en la invitación). Lo toma la tarea de la Mac mini (abajo).
