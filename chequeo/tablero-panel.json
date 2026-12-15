@@ -1,8 +1,8 @@
 {
- "cuando": "2026-12-14T21:13:52.142Z",
+ "cuando": "2026-12-15T18:01:47.297Z",
  "slug": "camila-y-tomas",
- "total": 978,
- "verde": 961,
+ "total": 981,
+ "verde": 964,
  "amarillo": 2,
  "rojo": 15,
  "gris": 0,
@@ -4596,6 +4596,17 @@
   },
   {
    "tab": "LUGAR_VEST",
+   "bloque": "casa-vestimenta",
+   "control": "(sin rótulo)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.estiloSec.dresscode.negritaAst",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
    "bloque": "itinerario-selector",
    "control": "Con dibujitos en cada momento (iglesia, copas, baile…)",
    "tipo": "checkbox",
@@ -6672,6 +6683,17 @@
   {
    "tab": "CONFIRMACIÓN",
    "bloque": "casa-confirmacion",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.confirmacion.fondoRenglones",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "CONFIRMACIÓN",
+   "bloque": "casa-confirmacion",
    "control": "Como viene",
    "tipo": "text",
    "guarda": true,
@@ -6776,9 +6798,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.tamTexto",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7230,6 +7251,17 @@
    "control": "(sin rótulo)",
    "tipo": "checkbox",
    "guarda": true,
+   "dato": "fx.estiloSec.confirmacion.negritaPreguntas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "CONFIRMACIÓN",
+   "bloque": "casa-confirmacion",
+   "control": "(sin rótulo)",
+   "tipo": "checkbox",
+   "guarda": true,
    "dato": "fx.estiloSec.confirmacion.sinTitulo",
    "llega": true,
    "seVe": true,
@@ -7265,8 +7297,9 @@
    "guarda": true,
    "dato": "c_habilitar-aviso-por-mail",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
