@@ -521,7 +521,8 @@ function eventoCrudo($slug) {
 }
 function parchear($slug, $rutas, $fields) {
   global $FS, $auth;
-  $q = array(); foreach ($rutas as $r) $q[] = 'updateMask.fieldPaths=' . rawurlencode($r);
+  /* Firestore pide comillas invertidas en los tramos con guion (ej. `c_dresscode-texto`) */
+  $q = array(); foreach ($rutas as $r) { $r = implode('.', array_map(function ($t) { return preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $t) ? $t : '`' . $t . '`'; }, explode('.', $r))); $q[] = 'updateMask.fieldPaths=' . rawurlencode($r); }
   aObjetos($fields);
   list($r, $c) = pedir($FS . 'inv_eventos/' . rawurlencode($slug) . '?' . implode('&', $q), 'PATCH', json_encode(array('fields' => (object)$fields)), $auth);
   return array($c >= 200 && $c < 300, $c, substr((string)$r, 0, 300));
