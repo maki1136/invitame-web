@@ -8,8 +8,9 @@
 #               hace push a `main` a mano: sólo este botón.
 #
 #  Qué hace este botón:
-#   1. Se NIEGA de viernes 20:00 a domingo 23:59 (hora de Argentina): son los
-#      días de fiesta. Para una urgencia real: `urgencia: si` y queda anotado.
+#   1. Se NIEGA los domingos (hora de Argentina). Desde el 15/12/2026 (OK de Maki) se
+#      publica de lunes a sábado a cualquier hora: el control de las entregadas cuida que
+#      ninguna invitación en funcionamiento cambie. Urgencia de domingo: `urgencia: si`.
 #   2. Corre el chequeo de sintaxis de los .js y .php que cambiaron.
 #   3. Guarda la versión que está en vivo con una etiqueta `vivo-AAAAMMDD-HHMM`
 #      (la «versión buena» a la que se puede volver).
@@ -48,10 +49,9 @@ jobs:
           dia=$(TZ=America/Argentina/Buenos_Aires date +%u)   # 1=lun … 5=vie 6=sab 7=dom
           hora=$(TZ=America/Argentina/Buenos_Aires date +%H)
           bloqueado=no
-          if [ "$dia" = "5" ] && [ "$hora" -ge 20 ]; then bloqueado=si; fi
-          if [ "$dia" = "6" ] || [ "$dia" = "7" ]; then bloqueado=si; fi
+          if [ "$dia" = "7" ]; then bloqueado=si; fi
           if [ "$bloqueado" = "si" ] && [ "$URG" != "si" ]; then
-            echo "::error::Fin de semana de fiestas: no se publica de viernes 20:00 a domingo. Si es una urgencia, volvé a correrlo con urgencia = si."
+            echo "::error::Los domingos no se publica. Si es una urgencia, volvé a correrlo con urgencia = si."
             exit 1
           fi
           echo "dia=$dia hora=$hora bloqueado=$bloqueado urgencia=$URG"
