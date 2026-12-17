@@ -508,7 +508,7 @@
     P + '.tl .it .d{ color:' + TINTA2 + '!important; }',
     P + '.tl > .it::before{',
     '  content:""!important;',
-    '  width:16px!important; height:16px!important; left:-29px!important;',
+    '  width:16px!important; height:16px!important;',
     '  border-radius:50%!important;',
     '  background-image:' + H + '!important;',
     '  background-size:contain!important; background-repeat:no-repeat!important;',
@@ -768,8 +768,20 @@
        caía 6 px AFUERA del panel (.it::before en left:-29px con sólo 22 px
        de relleno). Ahora el relleno izquierdo es 56 px y la vía punteada se
        corre a 34 px: marca y vía quedan centradas, adentro del panel. */
-    P + '.tl{ padding:26px 24px 26px 56px!important; }',
-    P + '.tl::before, ' + P + '.tl > .tl-prog{ left:34px!important; }',
+    P + '.tl:not(.tl-centro) > .it::before{ left:-29px!important; }',
+    P + '.tl:not(.tl-centro){ padding:26px 24px 26px 56px!important; }',
+    P + '.tl:not(.tl-centro)::before, ' + P + '.tl:not(.tl-centro) > .tl-prog{ left:34px!important; }',
+
+    /* 5e · ★ 17/12/2026 (Taller, Karla y Cristopher): «el itinerario acomodado
+       de esta forma» = el ZIGZAG de la Bohemia. Sólo si la invitación eligió
+       `fx.itinerario.estilo = 'centro'` (el motor le pone `.tl-centro`): la vía
+       va al medio y cada marca de 16 px queda centrada sobre ella, a 26 px del
+       borde de su ficha, igual que el motor con su marca de 11 px.
+       Las invitaciones con 'izquierda' o sin estilo quedan igual que antes. */
+    P + '.tl.tl-centro{ padding:26px 14px!important; }',
+    P + '.tl.tl-centro::before, ' + P + '.tl.tl-centro > .tl-prog{ left:50%!important; margin-left:-1px!important; }',
+    P + '.tl.tl-centro > .it:nth-child(odd)::before{ left:auto!important; right:-34px!important; top:50%!important; margin-top:-8px!important; }',
+    P + '.tl.tl-centro > .it:nth-child(even)::before{ right:auto!important; left:-34px!important; top:50%!important; margin-top:-8px!important; }',
 
     /* 5d · ¿ALGUNA DUDA?, CON LA ONDA DE PERLAS: papel claro en vez de foto
        con velo oscuro, la pieza dibujada al medio (el corazón de olivo en
