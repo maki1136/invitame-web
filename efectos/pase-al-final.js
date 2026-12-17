@@ -6,6 +6,11 @@
    EL DATO
      fx.estiloSec.pase.alFinal  → el pase va al final, justo antes del pie.
    PANEL: MUSIC_PASES → «Pase del invitado · diseño» → «Pase al final».
+   ★ 17/12 (Taller, becky): «que luego de la confirmación de asistencia aparezca el
+     sector de pases con código QR de cada invitado».
+     fx.estiloSec.pase.trasConfirmacion → el pase va justo después de la
+     confirmación (si también está «al final», gana «al final»).
+     Casilla en el mismo bloque: «Pase justo después de la confirmación».
    ⚠️ Con las casillas apagadas NO HACE NADA: ninguna invitación entregada cambia.
    ============================================================================ */
 (function () {
@@ -20,8 +25,13 @@
   var marca = null;
   function pase() {
     var p = document.querySelector('section.pase'); if (!p) return;
-    var quiere = si((es().pase || {}).alFinal);
-    if (quiere) {
+    var cfg = es().pase || {};
+    var quiere = si(cfg.alFinal);
+    var conf = !quiere && si(cfg.trasConfirmacion) ? document.querySelector('.frame > section[data-sec="confirmacion"]') : null;
+    if (conf && conf.parentNode) {
+      if (!marca) { marca = document.createComment('lugar-del-pase'); p.parentNode.insertBefore(marca, p); }
+      if (p.previousElementSibling !== conf) conf.parentNode.insertBefore(p, conf.nextSibling);
+    } else if (quiere) {
       var pie = document.querySelector('.footer'); if (!pie || !pie.parentNode) return;
       if (!marca) { marca = document.createComment('lugar-del-pase'); p.parentNode.insertBefore(marca, p); }
       /* va antes del pie, después de la última sección visible */

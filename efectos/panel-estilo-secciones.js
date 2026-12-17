@@ -158,7 +158,9 @@
         ['casilla', 'Sacar el nombre', 'sinNombre'], ['casilla', 'Sacar la cantidad de personas', 'sinPersonas'],
         ['casilla', 'Sacar la mesa', 'sinMesa'],
         /* ★ 24/11 (Jazmín, any-luismi): «que el sector de pases aparezca al final de la invitación». Lo hace /efectos/pase-al-final.js */
-        ['casilla', 'Pase al final de la invitación (antes del pie)', 'alFinal'], ['casilla', 'Sacar el estado del pase («Habilitado»)', 'sinEstado']]) },
+        ['casilla', 'Pase al final de la invitación (antes del pie)', 'alFinal'],
+        /* ★ 17/12 (Taller, becky): el pase justo después de la confirmación. Lo hace /efectos/pase-al-final.js */
+        ['casilla', 'Pase justo después de la confirmación de asistencia', 'trasConfirmacion'], ['casilla', 'Sacar el estado del pase («Habilitado»)', 'sinEstado']]) },
     /* 10/11 (Línea Roja · White Swan): portada en video oscuro, la letra va limpia
        sobre el terciopelo. Lo pinta /efectos/portada-limpia.js; sin la casilla no cambia nada. */
     /* ★ 24/11 (Jazmín: «esta muestra en dos idiomas, español e inglés»). Lo pinta /efectos/bilingue.js */
