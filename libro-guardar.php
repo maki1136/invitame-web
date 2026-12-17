@@ -118,6 +118,14 @@ foreach (array('sinCuenta', 'lluvia') as $k) if (array_key_exists($k, $L)) $lib[
 if (array_key_exists('maxPersonas', $L)) { $m = (int)$L['maxPersonas']; $lib['maxPersonas'] = ($m >= 1 && $m <= 20) ? $m : ''; }
 foreach (array('marmol', 'tela') as $k) if (array_key_exists($k, $L)) $lib[$k] = urlOk($L[$k]);
 if (isset($L['portada']) && is_array($L['portada'])) { $p = $foto($L['portada']); $p['nombres'] = (($L['portada']['nombres'] ?? '') === 'abajo') ? 'abajo' : ''; $lib['portada'] = $p; }
+/* 17/12: letras de la tapa (opt-in) */
+if (isset($L['tapa']) && is_array($L['tapa'])) {
+  $t = array();
+  $tam = (string)($L['tapa']['tam'] ?? ''); $t['tam'] = in_array($tam, array('', '85', '100', '120'), true) ? $tam : '';
+  $col = (string)($L['tapa']['color'] ?? ''); $t['color'] = preg_match('/^#[0-9a-fA-F]{3,8}$/', $col) ? $col : '';
+  $fu = (string)($L['tapa']['fuente'] ?? ''); $t['fuente'] = in_array($fu, array('', 'cinzel', 'playfair', 'bodoni', 'garamond', 'montserrat', 'pinyon', 'vibes'), true) ? $fu : '';
+  $lib['tapa'] = $t;
+}
 if (isset($L['prologo']) && is_array($L['prologo'])) $lib['prologo'] = array('texto' => limpio1($L['prologo']['texto'] ?? '', 1500), 'firma' => unaLinea($L['prologo']['firma'] ?? '', 80));
 if (isset($L['anillo']) && is_array($L['anillo'])) { $a = $foto($L['anillo']); $a['frase'] = unaLinea($L['anillo']['frase'] ?? '', 160); $lib['anillo'] = $a; }
 if (isset($L['final']) && is_array($L['final'])) { $f = $foto($L['final']); foreach (array('kick' => 60, 'titulo' => 80, 'frase' => 200) as $k => $max) $f[$k] = unaLinea($L['final'][$k] ?? '', $max); $lib['final'] = $f; }
