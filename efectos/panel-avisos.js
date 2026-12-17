@@ -24,7 +24,10 @@
         S.interruptor(caja, R('avisos.encendido', 'Mostrar los avisos'),
           function () { return S.on(a().encendido); }, function (v) { a().encendido = v; }),
         S.texto(caja, R('avisos.titulo', 'Título de los avisos'), 'Avisos importantes',
-          function () { return a().titulo; }, function (v) { a().titulo = v; }, false, 70)
+          function () { return a().titulo; }, function (v) { a().titulo = v; }, false, 70),
+        /* ★ 17/12 (Taller, becky): los avisos justo después del pase del invitado */
+        S.interruptor(caja, R('avisos.trasPase', 'Poner los avisos justo después del pase del invitado'),
+          function () { return S.on(a().trasPase); }, function (v) { a().trasPase = v; })
       ];
       syncs.push(S.lista(caja, R('avisos.items', 'Avisos (ícono y texto)'), 6,
         [{ k: 'icono', tipo: 'select', ops: ICONOS, ancho: '0 1 160px' },

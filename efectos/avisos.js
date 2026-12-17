@@ -42,7 +42,13 @@
     S.cuerpo(sec, '<div class="sn-avisos">' + items.map(function (a) {
       return '<div class="sn-card sn-a">' + svg(a.i) + '<span>' + S.esc(a.t) + '</span></div>';
     }).join('') + '</div>');
-    S.colocar(sec, KEY, function () {
+    /* ★ 17/12 (Taller, becky): fx.avisos.trasPase → los avisos van justo después del
+       pase del invitado (y el pase, con su casilla, después de la confirmación).
+       Apagado, como siempre: secOrden o después del menú / itinerario. */
+    var pase = S.on(c.trasPase) ? document.querySelector('.frame > section.pase') : null;
+    if (pase && pase.parentNode) {
+      if (sec.previousElementSibling !== pase) pase.parentNode.insertBefore(sec, pase.nextSibling);
+    } else S.colocar(sec, KEY, function () {
       var m = S.secDe('menu') || S.secDe('itinerario');
       return m ? { despues: m } : null;
     });
