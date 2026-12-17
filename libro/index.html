@@ -176,6 +176,14 @@ html[data-estilo="dulce"]{--tinta:#5a3a40;--tit:#8a4a5a;--oro:#b5737c;--papel:#f
 html[data-estilo="dulce"] .lacre{background:radial-gradient(circle at 35% 30%,#f6c3cb,#d77f8f 45%,#b05a6a 75%,#8e4352)}
 html[data-estilo="dulce"] .lacre span{color:#6e2a38;text-shadow:0 1px 0 rgba(255,220,225,.7)}
 html[data-estilo="dulce"] .pag.foto::before{opacity:.45}
+/* ── 17/12/2026 LETRAS DE LA TAPA a elección (Taller, Jazmín: «poder cambiarle de color, tamaño y fuente a los textos de la portada, está media ilegible»).
+   L.tapa = {tam, color, fuente}. Sin L.tapa (todas las de antes) no cambia nada.
+   · tam: '' automático de siempre · 85/100/120 = los nombres pueden ir en varios renglones (un nombre por renglón si hace falta) y se achican solo si no entran.
+   · color: el de las letras y la rayita de la tapa. · fuente: otra letra para los nombres (se carga sólo si se elige). ── */
+.libro3d .foil.libre span{display:block;max-width:84%;margin:0 auto}
+.libro3d .foil.con-color,html[data-estilo] .libro3d .foil.con-color{color:var(--tapa-color)}
+.libro3d .foil.con-color .raya,html[data-estilo] .libro3d .foil.con-color .raya{background:var(--tapa-color)}
+.libro3d .foil.con-fuente span{font-family:var(--tapa-fuente),'Cormorant SC',serif}
 </style>
 </head>
 <body>
@@ -421,6 +429,19 @@ function cuenta(){const c=$('cuenta');if(!c||!M||!M.f)return;if(M.L.sinCuenta){c
  c.innerHTML=`<div><strong>${Math.floor(v/864e5)}</strong><small>días</small></div><div><strong>${p(Math.floor(v/36e5)%24)}</strong><small>horas</small></div><div><strong>${p(Math.floor(v/6e4)%60)}</strong><small>min</small></div><div><strong>${p(Math.floor(v/1e3)%60)}</strong><small>seg</small></div>`}
 setInterval(cuenta,1000);
 
+/* letras de la tapa a elección (L.tapa, opt-in: sin dato queda todo como siempre) */
+var TAPA={libre:false,tam:100};
+var TAPA_FUENTES={cinzel:['Cinzel','Cinzel:wght@500'],playfair:['Playfair Display','Playfair+Display:wght@500'],bodoni:['Bodoni Moda','Bodoni+Moda:wght@500'],
+ garamond:['Cormorant Garamond',''],montserrat:['Montserrat','Montserrat:wght@500'],pinyon:['Pinyon Script',''],vibes:['Great Vibes','Great+Vibes']};
+function tapaLetras(T){T=T&&typeof T==='object'?T:{};const fo=document.querySelector('.libro3d .foil');if(!fo)return;
+ const tam=parseInt(T.tam,10);TAPA={libre:tam>=50&&tam<=200,tam:tam>=50&&tam<=200?tam:100};fo.classList.toggle('libre',TAPA.libre);
+ const col=/^#[0-9a-f]{3,8}$/i.test(String(T.color||''))?T.color:'';fo.classList.toggle('con-color',!!col);if(col)fo.style.setProperty('--tapa-color',col);else fo.style.removeProperty('--tapa-color');
+ const F=TAPA_FUENTES[T.fuente]||null;fo.classList.toggle('con-fuente',!!F);
+ if(F){fo.style.setProperty('--tapa-fuente',"'"+F[0]+"'");
+  if(F[1]&&!document.getElementById('tapa-f-'+T.fuente)){const k=document.createElement('link');k.id='tapa-f-'+T.fuente;k.rel='stylesheet';
+   k.href='https://fonts.googleapis.com/css2?family='+F[1]+'&display=swap';k.onload=()=>{try{document.fonts.load("40px '"+F[0]+"'").then(ajustar,ajustar)}catch(e){ajustar()}};document.head.appendChild(k)}}
+ else fo.style.removeProperty('--tapa-fuente')}
+
 /* ningún texto se corta: se achica hasta entrar */
 function ajusta(el,cabe){if(!el)return;el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(!cabe(el)&&fs>11&&n++<40){fs-=1;el.style.fontSize=fs+'px'}}
 function ajustar(){if(!H)return;
@@ -430,7 +451,11 @@ function ajustar(){if(!H)return;
   if(cen){const ps=[...cen.querySelectorAll('.prologo,.lug h3,.lug p')];ps.forEach(e=>e.style.fontSize='');let k=0;
    while(cen.scrollHeight>cen.clientHeight+2&&k++<30)ps.forEach(e=>{e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)-1)+'px'})}
   p.querySelectorAll('.nombres h1').forEach(h=>ajusta(h,()=>h.scrollWidth<=h.clientWidth+1&&h.offsetHeight<=H*.3))});
- ['foil-1','foil-2'].forEach(id=>{const s=$(id);if(s){s.style.fontSize='';const fo=s.parentNode;ajusta(s,()=>s.scrollWidth<=fo.clientWidth*.82)}});
+ ['foil-1','foil-2'].forEach(id=>{const s=$(id);if(!s)return;s.style.fontSize='';const fo=s.parentNode;
+  if(!(TAPA&&TAPA.libre)){ajusta(s,()=>s.scrollWidth<=fo.clientWidth*.82);return}
+  /* L.tapa.tam: varios renglones; se achica sólo si una palabra no entra a lo ancho o el nombre ocupa demasiado alto */
+  let fs=parseFloat(getComputedStyle(s).fontSize)*TAPA.tam/100,n=0;s.style.fontSize=fs+'px';const alto=fo.clientHeight*(M&&M.n2?.3:.56);
+  while((s.scrollWidth>s.clientWidth+1||s.offsetHeight>alto)&&fs>11&&n++<90){fs-=1;s.style.fontSize=fs+'px'}});
  document.querySelectorAll('.ap-nom').forEach(h=>ajusta(h,()=>h.scrollWidth<=h.clientWidth+1))}
 
 // motas de luz
@@ -525,6 +550,7 @@ function construir(ev){
  document.querySelectorAll('.ap-nom').forEach(e=>e.innerHTML=nombresH(M));
  document.querySelectorAll('.ap-fecha').forEach(e=>e.textContent=fechaCorta(M));
  $('foil-1').textContent=M.n1;$('foil-2').textContent=M.n2;{const am=$('foil-2').previousElementSibling;if(am&&am.tagName==='EM')am.style.display=M.n2?'':'none';$('foil-2').style.display=M.n2?'':'none'}$('foil-anio').textContent=M.anio;
+ tapaLetras(L.tapa);
  const ai=$('ap-foto');if(pf)ai.src=cl(pf,800);ai.style.display=pf?'':'none';ai.parentNode.classList.toggle('abajo',!!(pf&&L.portada.nombres==='abajo'));
  // regalos
  const op=[];

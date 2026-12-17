@@ -90,6 +90,23 @@
       (u ? ' <button type="button" class="btn-c" data-quitar="' + ruta + '">Quitar</button>' : '') +
       '<div data-estado="' + ruta + '" style="' + S.ay + '">' + (u ? (p ? 'Con profundidad 3D.' : 'Sin 3D (va plana). <a href="#" data-3d="' + ruta + '">Calcular el 3D</a>') : (ayuda || 'Vertical, como de celular.')) + '</div></div></div>';
   }
+  /* ★ 17/12 (Taller, Jazmín): tamaño, color y letra de los textos de la tapa. Opt-in: vacío = como siempre. */
+  function opciones(ruta, actual, ops) {
+    return '<select data-l="' + ruta + '" style="width:100%">' + ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(actual || '') === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+  }
+  function tapaLetras(L) {
+    var T = L.tapa || {}, col = String(T.color || '');
+    var pre = [['', 'El del estilo (como siempre)'], ['#7a3546', 'Rosa oscuro'], ['#b76e79', 'Rosa viejo'], ['#5b3a73', 'Lila oscuro'], ['#a8844b', 'Dorado'], ['#8a6a2e', 'Dorado oscuro'], ['#3a2a1f', 'Café'], ['#1f2a44', 'Azul marino'], ['#2f4a3a', 'Verde oscuro'], ['#000000', 'Negro'], ['#ffffff', 'Blanco']];
+    if (col && !pre.some(function (o) { return o[0].toLowerCase() === col.toLowerCase(); })) pre.push([col, 'Otro (' + col + ')']);
+    return '<label style="' + S.lab + '">Las letras de la tapa: tamaño de los nombres</label>' +
+      opciones('tapa.tam', T.tam, [['', 'Automático (como siempre: en un renglón)'], ['85', 'Mediano, en varios renglones'], ['100', 'Grande, un nombre por renglón'], ['120', 'Más grande, un nombre por renglón']]) +
+      '<div style="' + S.ay + '">Si el nombre es largo y en un renglón queda chiquito, elige «Grande». Si una palabra no entra, se achica sola.</div>' +
+      '<label style="' + S.lab + '">Color de las letras de la tapa</label>' +
+      '<div style="display:flex;gap:8px;align-items:center"><div style="flex:1">' + opciones('tapa.color', col, pre) + '</div>' +
+      '<input type="color" data-l="tapa.color" value="' + esc(/^#[0-9a-f]{6}$/i.test(col) ? col : '#7a3546') + '" title="Otro color" style="width:44px;height:32px;padding:0;border:0;background:none"></div>' +
+      '<label style="' + S.lab + '">Letra de los nombres en la tapa</label>' +
+      opciones('tapa.fuente', T.fuente, [['', 'La de siempre (Cormorant)'], ['cinzel', 'Cinzel (romana, elegante)'], ['playfair', 'Playfair Display (clásica)'], ['bodoni', 'Bodoni (moderna, contraste)'], ['garamond', 'Cormorant Garamond (fina)'], ['montserrat', 'Montserrat (sin adornos)'], ['pinyon', 'Pinyon Script (manuscrita)'], ['vibes', 'Great Vibes (manuscrita)']]);
+  }
   function seccion(ir, titulo, html) { return '<div data-ir="' + ir + '" style="border-top:1px solid rgba(0,0,0,.08);margin-top:14px;padding-top:4px"><div style="' + S.h + '">' + titulo + '</div>' + html + '</div>'; }
 
   function html() {
@@ -109,6 +126,7 @@
         [['', 'Clásico (lino blanco y mármol)'], ['cuento', 'Cuento de hadas (lila, oro y destellos · XV)'], ['dulce', 'Dulce (rosa, flores y perlas · carta de mamá)']]
           .map(function (o) { return '<option value="' + o[0] + '"' + ((L.estilo || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
       '<div style="' + S.ay + '">Cambia la mesa de la apertura, la tela y las letras de la tapa, el papel de las páginas y les suma destellos. Si subes un fondo o una tela propios, mandan esos.</div>' +
+      tapaLetras(L) +
       fondo('El fondo (mármol con flores)', 'marmol') + fondo('La tela de la tapa (lino blanco)', 'tela'));
     h += seccion('portada', '2 · La portada',
       foto('Foto de los novios', 'portada', 'La foto principal, vertical. Es también la que se ve al compartir el link.') +
