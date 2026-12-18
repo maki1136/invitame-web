@@ -112,7 +112,7 @@ $L = isset($d['libro']) && is_array($d['libro']) ? $d['libro'] : array();
 $foto = function ($o) { $o = is_array($o) ? $o : array(); return array('foto' => urlOk($o['foto'] ?? ''), 'prof' => urlOk($o['prof'] ?? '')); };
 $lib = array('on' => true);
 foreach (array('estilo' => 20, 'tipo' => 10, 'titulo' => 80, 'compartirTit' => 120, 'compartirDesc' => 200, 'fechaKick' => 60, 'fechaTit' => 140,
-               'lluviaTxt' => 160, 'rsvpA' => 2, 'limite' => 12) as $k => $max) if (array_key_exists($k, $L)) $lib[$k] = unaLinea($L[$k], $max);
+               'lluviaTxt' => 160, 'msjTit' => 80, 'rsvpA' => 2, 'limite' => 12) as $k => $max) if (array_key_exists($k, $L)) $lib[$k] = unaLinea($L[$k], $max);
 if (isset($lib['estilo']) && !in_array($lib['estilo'], array('', 'cuento', 'dulce'), true)) $lib['estilo'] = '';
 foreach (array('sinCuenta', 'lluvia') as $k) if (array_key_exists($k, $L)) $lib[$k] = !empty($L[$k]);
 if (array_key_exists('maxPersonas', $L)) { $m = (int)$L['maxPersonas']; $lib['maxPersonas'] = ($m >= 1 && $m <= 20) ? $m : ''; }
