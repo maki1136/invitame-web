@@ -46,7 +46,9 @@
 
     /* Los textos se pueden cambiar desde el panel. */
     var titulo = String(cfg.titulo || 'Las fotos de la fiesta');
-    var bajada = String(cfg.bajada || 'Toma tus fotos y mira las de todos, en el momento.');
+    /* 18/12: con la galería privada el invitado no ve las de los demás: no se le promete */
+    var privada = (cfg.privada === true || cfg.privada === 'on' || cfg.privada === 'true');
+    var bajada = String(cfg.bajada || (privada ? 'Toma tus fotos y compártelas con nosotros.' : 'Toma tus fotos y mira las de todos, en el momento.'));
     var boton  = String(cfg.boton  || 'Entrar a la galería');
 
     /* El color lo pone la invitación; si no hay, el uva de la marca. */
