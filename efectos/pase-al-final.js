@@ -41,7 +41,24 @@
     }
   }
 
-  function aplicar() { try { pase(); } catch (e) {} }
+  /* ★ 18/12 (Taller, becky): «el sector personalizado aparece y desaparece».
+     Las colecciones con raspadita (acuarela, perlas, bella…) bajan el pase abajo
+     de la raspadita cada 1,2 s (moverPase) y esto lo devolvía cada 2 s: el pase
+     saltaba de lugar. Con una casilla prendida, un MutationObserver sobre el marco
+     lo vuelve a su lugar en el mismo instante (antes de pintar), así nunca se ve
+     fuera de lugar. Con las casillas apagadas no se instala: nada cambia. */
+  var obs = null;
+  function vigilar() {
+    var cfg = es().pase || {};
+    var on = si(cfg.alFinal) || si(cfg.trasConfirmacion);
+    var fr = document.querySelector('.frame');
+    if (on && fr && !obs && window.MutationObserver) {
+      obs = new MutationObserver(function () { try { pase(); } catch (e) {} });
+      obs.observe(fr, { childList: true });
+    } else if (!on && obs) { obs.disconnect(); obs = null; }
+  }
+
+  function aplicar() { try { pase(); vigilar(); } catch (e) {} }
   var n = 0, t = setInterval(function () { aplicar(); if (++n > 60) clearInterval(t); }, 400);
   setInterval(aplicar, 2000);
   addEventListener('message', function () { setTimeout(aplicar, 150); setTimeout(aplicar, 800); });
