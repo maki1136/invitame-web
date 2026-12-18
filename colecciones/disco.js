@@ -966,6 +966,8 @@
   /* 28/9: el pase con el QR va ABAJO de la raspadita (regla de armado §5 · pase).
      Perlas lo baja con su propio JS y el motor no: Disco lo dejaba pegado a la portada. */
   function moverPase() {
+    /* 18/12 (Taller, becky): si el pase se mudó (después de la confirmación o al final), no se pelea con él: si no, la página rebotaba al scrollear. Sin esas casillas, igual que siempre. */
+    if (window.__invPaseMudado && window.__invPaseMudado()) return;
     var pase = document.querySelector('.pase');
     var rasp = document.querySelector('.sec.scratch-sec');
     if (!pase || !rasp) return;

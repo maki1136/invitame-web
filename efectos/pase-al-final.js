@@ -21,6 +21,16 @@
   function si(v) { return v === true || v === 'true' || v === 1 || v === '1'; }
   function es() { try { return ((window.INVEV || {}).fx || {}).estiloSec || {}; } catch (e) { return {}; } }
 
+  /* ★ 18/12 (Taller, becky): «sigue mal, al mover el scroll rebota». La colección bajaba
+     el pase abajo de la raspadita cada 1,2 s y el observador de abajo lo devolvía: con el
+     pase a la vista (link de cada invitado) la página daba saltos al scrollear. Las
+     colecciones preguntan esto en su moverPase y, si el pase está mudado, no lo tocan.
+     Con las casillas apagadas devuelve false: nada cambia. */
+  window.__invPaseMudado = function () {
+    var cfg = es().pase || {};
+    return si(cfg.alFinal) || si(cfg.trasConfirmacion);
+  };
+
   /* ---- el pase al final ---- */
   var marca = null;
   function pase() {

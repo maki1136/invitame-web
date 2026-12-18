@@ -820,6 +820,8 @@
   /* 🔴 EL PASE CON EL QR VA ABAJO DE LA RASPADITA (y del ticket con voz, si
      está). Lo baja LA COLECCIÓN; `devolverPase()` sólo corre si estaba puesta. */
   function moverPase() {
+    /* 18/12 (Taller, becky): si el pase se mudó (después de la confirmación o al final), no se pelea con él: si no, la página rebotaba al scrollear. Sin esas casillas, igual que siempre. */
+    if (window.__invPaseMudado && window.__invPaseMudado()) return;
     try {
       var pase = document.querySelector('.pase');
       var rasp = document.querySelector('.sec.scratch-sec');
