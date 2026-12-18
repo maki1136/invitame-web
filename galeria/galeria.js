@@ -442,11 +442,35 @@ function sacarProvisoria(f) {
     return;
   }
 }
+/* ---------- galería privada (18/12/2026) ----------------------------------
+   Jazmín, meli3001: «los invitados sólo quiero que vean las fotos que suben
+   ellos, no de todos. Las únicas personas que pueden tener acceso a todo que
+   sean los administradores». Se prende en el panel (fx.galeria.privada) y lo
+   contesta /galeria-privada.php. Con eso prendido, acá cada invitado ve sólo
+   SUS fotos, audios y mensajes; moderar.html y el panel de los novios ven todo.
+   Si la pregunta falla, la galería sigue como siempre (todas las galerías
+   que no lo pidieron no pueden quedar rotas por esto). */
+let PRIVADA = false;
+function preguntarPrivada() {
+  return Promise.race([
+    fetch('/galeria-privada.php?g=' + encodeURIComponent(GID), { cache: 'no-store' })
+      .then((r) => r.json()).then((j) => { PRIVADA = !!(j && j.ok && j.privada); })
+      .catch(() => {}),
+    new Promise((res) => setTimeout(res, 5000))
+  ]);
+}
+function esMio(x) {
+  if (!x || !x.autor || !AUTOR) return false;
+  if (x.autor.token && AUTOR.token) return x.autor.token === AUTOR.token;
+  return x.autor.nombre === AUTOR.nombre;
+}
+
 function escucharFotos() {
   const q = query(collection(db, 'gal_fotos', GID, 'items'), where('estado', '==', 'aprobada'));
   onSnapshot(q, (snap) => {
-    const docs = [];
+    let docs = [];
     snap.forEach((d) => docs.push(Object.assign({ id: d.id }, d.data())));
+    if (PRIVADA) docs = docs.filter(esMio);
     docs.sort((a, b) => (b.tsms || 0) - (a.tsms || 0));
     TODAS.fotos = docs; pintarDescargas();
     const g = $('grilla');
@@ -742,8 +766,9 @@ function resetAudio() {
 function escucharFirmas() {
   const q = query(collection(db, 'gal_firmas', GID, 'items'), where('estado', '==', 'aprobada'));
   onSnapshot(q, (snap) => {
-    const filas = [];
+    let filas = [];
     snap.forEach((d) => filas.push(Object.assign({ id: d.id }, d.data())));
+    if (PRIVADA) filas = filas.filter(esMio);
     filas.sort((a, b) => (b.tsms || 0) - (a.tsms || 0));
     TODAS.firmas = filas; pintarDescargas();
     $('firmas-titulo').hidden = !filas.length;
@@ -924,6 +949,7 @@ function pintarVentana(ev) {
   if (esInApp()) $('gal-inapp').hidden = false;
 
   idb = await abrirIDB().catch(() => null);
+  await preguntarPrivada();
 
   conseguirAutor(ev, (autor) => {
     AUTOR = autor;

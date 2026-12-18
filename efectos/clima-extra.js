@@ -82,6 +82,24 @@
       if (/^#[0-9a-f]{3,8}$/i.test(colT)) { pt.style.setProperty('color', colT, 'important'); pt.style.setProperty('-webkit-text-fill-color', colT, 'important'); }
     } else if (pt) pt.remove();
 
+    /* 2d · ★ 18/12 (Jazmín, karla-y-cristopher: «que se vea solo 35 pero sin que diga
+       lluvia»). Dos casillas opt-in: `soloMaxima` saca la mínima («/ 24°») y
+       `sinEstado` saca la palabra («Lluvia», «Nublado»…) y su dibujo. Va por CSS con
+       una marca en la sección, porque el motor reescribe la tarjeta cuando llega el
+       pronóstico. Con las dos apagadas no se toca nada. */
+    var on = function (v) { return v === true || v === 'true' || v === 1 || v === '1'; };
+    var marcas = [['data-clima-solomax', on(c.soloMaxima)], ['data-clima-sinestado', on(c.sinEstado)]];
+    marcas.forEach(function (m) {
+      if (m[1]) { if (!sec.hasAttribute(m[0])) sec.setAttribute(m[0], ''); }
+      else if (sec.hasAttribute(m[0])) sec.removeAttribute(m[0]);
+    });
+    if ((on(c.soloMaxima) || on(c.sinEstado)) && !document.getElementById('clima-extra-css')) {
+      var stc = document.createElement('style'); stc.id = 'clima-extra-css';
+      stc.textContent = '#clima-sec[data-clima-solomax] #clima-temp span{display:none!important}' +
+        '#clima-sec[data-clima-sinestado] #clima-desc,#clima-sec[data-clima-sinestado] #clima-ico{display:none!important}';
+      (document.head || document.documentElement).appendChild(stc);
+    }
+
     /* 3 · el botón al pronóstico */
     var u = urlOk(c.link), b = document.getElementById('clima-btn');
     if (u) {

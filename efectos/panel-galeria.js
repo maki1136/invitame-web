@@ -240,6 +240,10 @@
          y nadie podía probar la galería, ni había forma de apagarlo. */
     caja.appendChild(grupo('', tilde(d, 'muestra', 'Es una muestra: la galería queda abierta siempre para que la prueben')));
     caja.appendChild(grupo('', tilde(d, 'vidriera', 'Sólo mostrar la sección, sin dejar entrar')));
+    /* 18/12/2026 (Jazmín, meli3001): «los invitados sólo vean las fotos que suben
+       ellos; a todo sólo entran los administradores». Lo lee /galeria-privada.php
+       y la galería filtra; moderar.html y el panel de los novios siguen viendo todo. */
+    caja.appendChild(grupo('', tilde(d, 'privada', 'Galería privada: cada invitado ve sólo sus fotos, audios y mensajes (todo lo ven sólo los administradores)')));
 
     var links = document.createElement('div');
 

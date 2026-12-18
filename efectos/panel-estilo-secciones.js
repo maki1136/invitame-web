@@ -72,7 +72,10 @@
         ['texto', 'Coordenadas del clima (ej. 55.1023, 10.0371 · vacío = las del mapa de la ceremonia)', 'coords'],
         ['texto', 'Link del botón (ej. el pronóstico de Yr) · sin link no hay botón', 'link'],
         ['texto', 'Texto del botón (vacío = «Ver pronóstico»)', 'boton'],
-        ['texto', 'Texto descriptivo antes del botón (ej. Te recomendamos revisar el pronóstico unos días antes…)', 'texto']].concat(GEN()) },
+        ['texto', 'Texto descriptivo antes del botón (ej. Te recomendamos revisar el pronóstico unos días antes…)', 'texto'],
+        /* ★ 18/12 (Jazmín, karla-y-cristopher: «solo 35 sin que diga lluvia»). Lo pinta /efectos/clima-extra.js */
+        ['casilla', 'Mostrar sólo la temperatura máxima (sin la mínima)', 'soloMaxima'],
+        ['casilla', 'Sin el estado del tiempo (no dice «Lluvia», «Nublado»… ni su dibujo)', 'sinEstado']].concat(GEN()) },
     { key: 'filtro', tab: 'EFECTOS', casa: 'estilo-filtro', lugar: { abajo: true }, titulo: 'El filtro · diseño (letra, colores, tamaño, sin título)', campos: GEN() },
     { key: 'live', tab: 'EFECTOS', casa: 'estilo-live', lugar: { abajo: true }, titulo: 'Las fotos de la fiesta (Live) · diseño (letra, colores, tamaño, sin título)', campos: GEN() },
     { key: 'contacto', tab: 'CONFIRMACIÓN', casa: 'estilo-contacto', lugar: { abajo: true }, titulo: '¿Alguna duda? · diseño (fondo, letra, colores, sin título)', campos: GEN() },
