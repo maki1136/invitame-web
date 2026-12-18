@@ -213,7 +213,7 @@ html[data-estilo="dulce"] .pag.foto::before{opacity:.45}
     <label>Tu nombre<input id="r-nom" placeholder="Nombre y apellido"></label>
     <div class="sino"><button data-v="si" class="on">Sí, ahí estaré</button><button data-v="no">No podré ir</button></div>
     <label id="r-cant-l">¿Cuántos asistirán?<select id="r-cant"></select></label>
-    <label>Un mensaje para los novios<textarea id="r-msj" rows="2" placeholder="Opcional"></textarea></label>
+    <label><span id="r-msj-t">Un mensaje para los novios</span><textarea id="r-msj" rows="2" placeholder="Opcional"></textarea></label>
     <a class="boton oscuro" href="#" id="r-env">Enviar por WhatsApp</a>
   </div></div>
   <div id="apertura">
@@ -559,6 +559,8 @@ function construir(ev){
  if(M.clabe)op.push('<div class="opc"><b>Transferencia</b><span>'+[M.banco,M.titular,esc(M.etq)+' '+esc(M.clabe)].filter(Boolean).map((x,i)=>i<2?esc(x):x).join(' · ')+'</span><a href="#" data-copia="'+esc(digitos(M.clabe)||M.clabe)+'">Copiar '+esc(M.etq)+'</a></div>');
  $('reg-opc').innerHTML=op.join('');
  // confirmación
+ /* 18/12 (Taller, Naomi XV): título opcional del mensaje en la confirmación (fx.libro.msjTit). Vacío, queda «Un mensaje para los novios». */
+ $('r-msj-t').textContent=String(L.msjTit||'').trim()||'Un mensaje para los novios';
  const lim=fechaDe(L.limite);$('r-limite').textContent=lim?'Por favor confirma antes del '+lim.getDate()+' de '+MES[lim.getMonth()]+' de '+lim.getFullYear()+'.':'Nos encantará saber si nos acompañas.';
  $('r-cant').innerHTML=Array.from({length:M.maxP},(_,i)=>'<option'+(i===Math.min(1,M.maxP-1)?' selected':'')+'>'+(i+1)+'</option>').join('');
  // música
