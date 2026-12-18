@@ -1,8 +1,8 @@
 {
- "cuando": "2026-12-18T21:32:31.512Z",
+ "cuando": "2026-12-18T21:52:35.473Z",
  "total": 55,
- "verde": 48,
- "rojo": 7,
+ "verde": 45,
+ "rojo": 10,
  "gris": 0,
  "items": [
   {
@@ -113,8 +113,27 @@
   {
    "slug": "elena-y-julian",
    "ver": "2026-09-14",
-   "estado": "verde",
-   "dif": [],
+   "estado": "rojo",
+   "dif": [
+    "fondo: previa «» · publicada «video»",
+    "nombres: previa «\"Rouge Script\", cursive 54px rgb(251, 247, 239)» · publicada «\"Bodoni Moda\", Didot, Ge 33.54px rgb(47, 59, 50)»",
+    "sección #1: previa «rgb(78, 102, 81)/rgb(238, 230, 214)» · publicada «rgba(0, 0, 0, 0)/rgb(58, 69, 61)»",
+    "sección #2: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61)» · publicada «—»",
+    "sección eventos: previa «rgb(78, 102, 81)/rgb(238, 230, 214)» · publicada «rgba(250, 248, 242, 0.5)/rgb(238, 230, 214)»",
+    "sección hospedaje: previa «rgb(78, 102, 81)/rgb(238, 230, 214)» · publicada «rgba(250, 248, 242, 0.5)/rgb(238, 230, 214)»",
+    "sección padres: previa «rgb(78, 102, 81)/rgb(238, 230, 214)» · publicada «rgba(250, 248, 242, 0.5)/rgb(238, 230, 214)»",
+    "sección galeria: previa «rgb(250, 248, 242)/rgb(58, 69, 61)» · publicada «rgba(0, 0, 0, 0)/rgb(58, 69, 61)»",
+    "sección trivia: previa «rgb(78, 102, 81)/rgb(238, 230, 214)» · publicada «rgba(250, 248, 242, 0.5)/rgb(238, 230, 214)»",
+    "sección regalos: previa «rgb(239, 243, 236)/rgb(58, 69, 61)» · publicada «rgba(0, 0, 0, 0)/rgb(58, 69, 61)»",
+    "sección hashtag: previa «rgb(78, 102, 81)/rgb(47, 59, 50)» · publicada «rgba(250, 248, 242, 0.5)/rgb(47, 59, 50)»",
+    "sección confirmacion: previa «rgb(78, 102, 81)/rgb(238, 230, 214)» · publicada «rgba(250, 248, 242, 0.5)/rgb(238, 230, 214)»",
+    "sección share-sec: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61)» · publicada «oculta»",
+    "sección contacto-sec: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61)» · publicada «rgba(250, 248, 242, 0.075)/rgb(58, 69, 61)»",
+    "sección pv-sec: previa «—» · publicada «rgba(0, 0, 0, 0)/rgb(58, 69, 61)»",
+    "sección #3: previa «—» · publicada «rgba(0, 0, 0, 0)/rgb(238, 230, 214)»",
+    "sección filtro-sec: previa «—» · publicada «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo»",
+    "sección gal-seccion: previa «—» · publicada «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo»"
+   ],
    "error": ""
   },
   {
@@ -296,7 +315,7 @@
     "sección spotify: previa «rgba(231, 233, 236, 0.55)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.5)/rgb(58, 69, 61)»",
     "sección regalos: previa «rgba(231, 233, 236, 0.55)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.5)/rgb(58, 69, 61)»",
     "sección filtro-sec: previa «rgba(231, 233, 236, 0.55)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.5)/rgb(58, 69, 61)»",
-    "sección gal-seccion: previa «rgba(231, 233, 236, 0.55)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.55)/rgb(58, 69, 61) ~velo»"
+    "sección gal-seccion: previa «rgba(231, 233, 236, 0.55)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.5)/rgb(58, 69, 61)»"
    ],
    "error": ""
   },
@@ -331,8 +350,10 @@
   {
    "slug": "paloma-mis15",
    "ver": "2026-09-14",
-   "estado": "verde",
-   "dif": [],
+   "estado": "rojo",
+   "dif": [
+    "sección contacto-sec: previa «rgba(249, 238, 242, 0.28)/rgb(62, 44, 37)» · publicada «rgba(246, 240, 228, 0.28)/rgb(62, 44, 37)»"
+   ],
    "error": ""
   },
   {
@@ -397,8 +418,10 @@
   {
    "slug": "valentina-y-emiliano",
    "ver": "2026-09-14",
-   "estado": "verde",
-   "dif": [],
+   "estado": "rojo",
+   "dif": [
+    "sección clima: previa «oculta» · publicada «rgba(238, 230, 214, 0.6)/rgb(58, 69, 61) ~velo»"
+   ],
    "error": ""
   },
   {
