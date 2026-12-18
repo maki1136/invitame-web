@@ -234,9 +234,15 @@
     var marco = elMarco();
     if (!marco) return null;
     var ultimo = null, h = marco.children;
+    /* 18/12 (Taller, becky): si el pase se mudó abajo (después de la confirmación o al
+       final), deja de ser parte de la entrada; si no, la carta lo perseguía y se peleaba
+       cada segundo con los avisos (todo saltaba). Sólo con esas casillas prendidas. */
+    var pc = {}; try { pc = ((window.INVEV || {}).fx || {}).estiloSec.pase || {}; } catch (e) {}
+    var on = function (v) { return v === true || v === 'true' || v === 1 || v === '1'; };
+    var paseMudado = on(pc.alFinal) || on(pc.trasConfirmacion);
     for (var i = 0; i < h.length; i++) {
       var c = ' ' + String(h[i].className || '') + ' ';
-      if (c.indexOf(' portada ') >= 0 || c.indexOf(' pase ') >= 0 ||
+      if (c.indexOf(' portada ') >= 0 || (c.indexOf(' pase ') >= 0 && !paseMudado) ||
           c.indexOf(' scratch-sec ') >= 0) ultimo = h[i];
     }
     return ultimo;
