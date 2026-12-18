@@ -96,6 +96,28 @@
       if (!sinInvitado()) return;
       var p = document.querySelector('[data-sec="confirmacion"] p');
       var txt = 'Para confirmar tu asistencia, abre el link personal que te enviaron.';
+      /* ★ 18/12/2026 (Taller, Paula · karla-y-cristopher): «agregar en la
+         confirmación: Sabemos que muchos de ustedes viajarán…». La frase ya
+         estaba, pero sólo la veían los invitados con su link personal; con el
+         link general salía el aviso de arriba. OPT-IN con
+         fx.rsvp.fraseSiempre === true (panel → CONFIRMACIÓN): con el link
+         general se ve la frase propia y, abajo, el aviso del link personal.
+         Sin la casilla, todo igual que antes. */
+      var propia = String(ev['c_frase-para-seccion-confirmacion'] || '').trim();
+      if (p && propia && ev.fx && ev.fx.rsvp && ev.fx.rsvp.fraseSiempre === true) {
+        if (/Esta es una muestra/.test(p.textContent) || p.textContent === txt) p.textContent = propia;
+        if (p.textContent === propia) {
+          var nota = document.getElementById('cf-link-nota');
+          if (!nota) {
+            nota = document.createElement('p');
+            nota.id = 'cf-link-nota';
+            nota.style.cssText = 'font-size:.86em;opacity:.8;margin-top:.6em';
+            p.parentNode.insertBefore(nota, p.nextSibling);
+          }
+          if (nota.textContent !== txt) nota.textContent = txt;
+        }
+        return;
+      }
       if (p && /Esta es una muestra/.test(p.textContent) && p.textContent !== txt) p.textContent = txt;
     } catch (e) {}
   }
