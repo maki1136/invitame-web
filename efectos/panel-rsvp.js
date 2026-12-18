@@ -222,6 +222,29 @@
     filaG.appendChild(chkG); filaG.appendChild(txG);
     caja.appendChild(filaG);
 
+    /* ★ 18/12/2026 — Taller (Paula, karla-y-cristopher): la «Frase para sección
+       confirmación» sólo la veían los invitados con su link personal. Con esto
+       también se ve con el link general (abajo sigue el aviso del link personal).
+       Lo hace /efectos/rsvp-muestra.js. Opt-in: fx.rsvp.fraseSiempre. */
+    var filaF = document.createElement('label');
+    filaF.style.cssText = 'display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;margin:10px 0 0;cursor:pointer';
+    var chkF = document.createElement('input');
+    chkF.type = 'checkbox';
+    chkF.id = 'rsvp-frase-siempre-panel';
+    chkF.checked = !!datos(d).fraseSiempre;
+    chkF.style.cssText = 'margin-top:2px';
+    chkF.onchange = function () {
+      var b = borrador() || d;
+      datos(b).fraseSiempre = !!chkF.checked;
+      refrescar();
+    };
+    var txF = document.createElement('span');
+    txF.innerHTML = 'Mostrar la frase de confirmación también con el link general<br><span style="font-weight:400;opacity:.62;font-size:11px">' +
+      'Sin la casilla, con el link general la sección dice «abre el link personal que te enviaron». Con la casilla se ve la ' +
+      '«Frase para sección confirmación» y, abajo, ese aviso.</span>';
+    filaF.appendChild(chkF); filaF.appendChild(txF);
+    caja.appendChild(filaF);
+
     /* ★ 9/11/2026 — Jazmín: «en el pack Estándar, ¿pueden eliminar la cantidad?» */
     var filaC = document.createElement('label');
     filaC.style.cssText = 'display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;margin:10px 0 0;cursor:pointer';
@@ -279,6 +302,8 @@
       if (f && document.activeElement !== f && f.value !== String(r.limite || '')) f.value = String(r.limite || '');
       var c = document.getElementById('rsvp-restric-panel');
       if (c && c.checked !== !!r.restricciones) c.checked = !!r.restricciones;
+      var fs = document.getElementById('rsvp-frase-siempre-panel');
+      if (fs && fs.checked !== !!r.fraseSiempre) fs.checked = !!r.fraseSiempre;
       var gc = document.getElementById('rsvp-sincant-panel');
       if (gc && gc.checked !== !!r.sinCantidad) gc.checked = !!r.sinCantidad;
       var mx = document.getElementById('rsvp-max-panel');
