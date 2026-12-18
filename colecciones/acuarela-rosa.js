@@ -220,6 +220,8 @@ function coleccion(V) {
      que Perlas y Sirena; `devolverPase()` corre SÓLO si esta colección lo movió. */
   var estabaPuesta = false;
   function moverPase() {
+    /* 18/12 (Taller, becky): si el pase se mudó (después de la confirmación o al final), no se pelea con él: si no, la página rebotaba al scrollear. Sin esas casillas, igual que siempre. */
+    if (window.__invPaseMudado && window.__invPaseMudado()) return;
     try {
       var pase = document.querySelector('.pase');
       var rasp = document.querySelector('.sec.scratch-sec');

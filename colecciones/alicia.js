@@ -902,6 +902,8 @@
         a la suya. Medido en Bella con layout-shift: la raspadita saltaba 300 px
         por segundo en `ximena-y-andres`. */
   function moverPase() {
+    /* 18/12 (Taller, becky): si el pase se mudó (después de la confirmación o al final), no se pelea con él: si no, la página rebotaba al scrollear. Sin esas casillas, igual que siempre. */
+    if (window.__invPaseMudado && window.__invPaseMudado()) return;
     try {
       var pase = document.querySelector('.pase');
       var rasp = document.querySelector('.sec.scratch-sec');

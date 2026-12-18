@@ -1539,6 +1539,8 @@
 
   /* el pase con el QR va ABAJO de la raspadita, como en Perlas */
   function moverPase() {
+    /* 18/12 (Taller, becky): si el pase se mudó (después de la confirmación o al final), no se pelea con él: si no, la página rebotaba al scrollear. Sin esas casillas, igual que siempre. */
+    if (window.__invPaseMudado && window.__invPaseMudado()) return;
     var pase = document.querySelector('.pase');
     var rasp = document.querySelector('.sec.scratch-sec');
     if (!pase || !rasp) return;

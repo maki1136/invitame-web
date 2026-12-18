@@ -881,6 +881,8 @@
      y ahí mismo te dan tu pase»). Cantera no lo traía y el pase quedaba pegado a la portada. Mismo
      movimiento de nodo que perlas.js; se deshace en sacar(). 23/9/2026. */
   function moverPase() {
+    /* 18/12 (Taller, becky): si el pase se mudó (después de la confirmación o al final), no se pelea con él: si no, la página rebotaba al scrollear. Sin esas casillas, igual que siempre. */
+    if (window.__invPaseMudado && window.__invPaseMudado()) return;
     var pase = document.querySelector('.pase');
     var rasp = document.querySelector('.sec.scratch-sec');
     if (!pase || !rasp) return;
