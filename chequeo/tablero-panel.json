@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-18T21:37:34.572Z",
+ "cuando": "2026-12-18T21:21:52.434Z",
  "slug": "camila-y-tomas",
  "total": 988,
- "verde": 972,
- "amarillo": 1,
+ "verde": 971,
+ "amarillo": 2,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -7419,8 +7419,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
