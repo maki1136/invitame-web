@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-18T21:21:52.434Z",
+ "cuando": "2026-12-18T16:43:56.419Z",
  "slug": "camila-y-tomas",
- "total": 988,
- "verde": 971,
- "amarillo": 2,
+ "total": 985,
+ "verde": 969,
+ "amarillo": 1,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -4743,28 +4743,6 @@
    "control": "(sin rótulo)",
    "tipo": "checkbox",
    "guarda": true,
-   "dato": "fx.estiloSec.clima.soloMaxima",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "LUGAR_VEST",
-   "bloque": "casa-estilo-clima",
-   "control": "(sin rótulo)",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.estiloSec.clima.sinEstado",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "LUGAR_VEST",
-   "bloque": "casa-estilo-clima",
-   "control": "(sin rótulo)",
-   "tipo": "checkbox",
-   "guarda": true,
    "dato": "fx.estiloSec.clima.sinTitulo",
    "llega": true,
    "seVe": true,
@@ -7352,9 +7330,8 @@
    "guarda": true,
    "dato": "c_habilitar-aviso-por-mail",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7364,8 +7341,9 @@
    "guarda": true,
    "dato": "c_ocultar-formulario",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7419,9 +7397,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -10658,17 +10635,6 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.galeria.vidriera",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "EFECTOS",
-   "bloque": "galeria-ajustes",
-   "control": "Galería privada: cada invitado ve sólo sus fotos, audios y mensajes (todo lo ven sólo los ",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.galeria.privada",
    "llega": true,
    "seVe": true,
    "estado": "verde"
