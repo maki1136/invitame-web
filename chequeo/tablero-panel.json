@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-18T22:38:39.011Z",
+ "cuando": "2026-12-19T00:44:47.510Z",
  "slug": "camila-y-tomas",
- "total": 988,
- "verde": 972,
- "amarillo": 1,
+ "total": 989,
+ "verde": 971,
+ "amarillo": 3,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -1910,17 +1910,6 @@
   },
   {
    "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2135,6 +2124,17 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7259,6 +7259,18 @@
   {
    "tab": "CONFIRMACIÓN",
    "bloque": "rsvp-selector",
+   "control": "Mostrar la frase de confirmación también con el link generalSin la casilla, con el link ge",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.rsvp.fraseSiempre",
+   "llega": true,
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+  },
+  {
+   "tab": "CONFIRMACIÓN",
+   "bloque": "rsvp-selector",
    "control": "Sin «¿Cuántos asistirán?»El formulario queda con nombre, sí/no y mensaje. Con el link gene",
    "tipo": "checkbox",
    "guarda": true,
@@ -7352,8 +7364,9 @@
    "guarda": true,
    "dato": "c_habilitar-aviso-por-mail",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7374,9 +7387,8 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7419,8 +7431,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",

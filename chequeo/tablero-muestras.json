@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-18T22:52:19.865Z",
+ "cuando": "2026-12-19T01:00:47.903Z",
  "total": 55,
  "verde": 47,
  "rojo": 8,
@@ -8,8 +8,10 @@
   {
    "slug": "abril-mis15",
    "ver": "2026-09-14",
-   "estado": "verde",
-   "dif": [],
+   "estado": "rojo",
+   "dif": [
+    "sección contacto-sec: previa «rgba(249, 238, 242, 0.28)/rgb(74, 58, 40)» · publicada «rgba(248, 240, 220, 0.28)/rgb(74, 58, 40)»"
+   ],
    "error": ""
   },
   {
@@ -203,15 +205,15 @@
    "dif": [
     "sección #1: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
     "sección pv-sec: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
-    "sección carta: previa «rgba(231, 233, 236, 0.3)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
+    "sección carta: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
     "sección frase: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
-    "sección itinerario: previa «rgba(231, 233, 236, 0.3)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
+    "sección itinerario: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
     "sección dresscode: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
     "sección galeria: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
-    "sección spotify: previa «rgba(231, 233, 236, 0.5)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
-    "sección regalos: previa «rgba(231, 233, 236, 0.5)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
-    "sección filtro-sec: previa «rgba(231, 233, 236, 0.5)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
-    "sección gal-seccion: previa «rgba(231, 233, 236, 0.5)/rgb(58, 69, 61) ~velo» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»"
+    "sección spotify: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
+    "sección regalos: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
+    "sección filtro-sec: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»",
+    "sección gal-seccion: previa «rgba(231, 233, 236, 0.15)/rgb(58, 69, 61)» · publicada «rgba(21, 20, 26, 0.15)/rgb(58, 69, 61)»"
    ],
    "error": ""
   },
@@ -369,28 +371,8 @@
   {
    "slug": "renata-y-patricio",
    "ver": "2026-09-14",
-   "estado": "rojo",
-   "dif": [
-    "nombres: previa «\"Cormorant Garamond\", \"E 33px rgb(74, 70, 66)» · publicada «\"Rouge Script\", cursive 54px rgb(247, 247, 241)»",
-    "sección #1: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61)» · publicada «rgba(236, 231, 214, 0.15)/rgb(58, 69, 61)»",
-    "sección pv-sec: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61)» · publicada «rgba(236, 231, 214, 0.15)/rgb(58, 69, 61)»",
-    "sección #3: previa «rgba(0, 0, 0, 0)/rgb(245, 241, 233)» · publicada «rgba(70, 59, 82, 0.15)/rgb(236, 231, 214)»",
-    "sección carta: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo» · publicada «rgba(236, 231, 214, 0.15)/rgb(58, 69, 61)»",
-    "sección eventos: previa «rgba(0, 0, 0, 0)/rgb(245, 241, 233)» · publicada «rgb(70, 59, 82)/rgb(236, 231, 214)»",
-    "sección itinerario: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo» · publicada «rgba(236, 231, 214, 0.15)/rgb(58, 69, 61)»",
-    "sección hospedaje: previa «rgba(0, 0, 0, 0)/rgb(245, 241, 233)» · publicada «rgb(70, 59, 82)/rgb(236, 231, 214)»",
-    "sección dresscode: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61)» · publicada «rgba(236, 231, 214, 0.15)/rgb(58, 69, 61)»",
-    "sección padres: previa «rgba(0, 0, 0, 0)/rgb(245, 241, 233)» · publicada «rgb(70, 59, 82)/rgb(236, 231, 214)»",
-    "sección galeria: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61)» · publicada «color(srgb 0.92549 0.905882 0.839216 / 0.15)/rgb(58, 69, 61)»",
-    "sección trivia: previa «rgba(0, 0, 0, 0)/rgb(245, 241, 233)» · publicada «rgb(70, 59, 82)/rgb(236, 231, 214)»",
-    "sección regalos: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo» · publicada «color(srgb 0.92549 0.905882 0.839216 / 0.15)/rgb(58, 69, 61)»",
-    "sección hashtag: previa «rgba(0, 0, 0, 0)/rgb(247, 247, 241)» · publicada «rgb(70, 59, 82)/rgb(247, 247, 241)»",
-    "sección spotify: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo» · publicada «rgba(236, 231, 214, 0.15)/rgb(58, 69, 61)»",
-    "sección confirmacion: previa «rgba(0, 0, 0, 0)/rgb(245, 241, 233)» · publicada «color(srgb 0.27451 0.231373 0.321569)/rgb(236, 231, 214)»",
-    "sección filtro-sec: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo» · publicada «—»",
-    "sección gal-seccion: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo» · publicada «—»",
-    "sección contacto-sec: previa «rgba(0, 0, 0, 0)/rgb(58, 69, 61) ~velo» · publicada «rgba(236, 231, 214, 0.15)/rgb(58, 69, 61)»"
-   ],
+   "estado": "verde",
+   "dif": [],
    "error": ""
   },
   {
