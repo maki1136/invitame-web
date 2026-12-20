@@ -1,8 +1,8 @@
-CHEQUEO DE SERVICIOS — 2026-12-19 19:00 UTC
+CHEQUEO DE SERVICIOS — 2026-12-20 19:07 UTC
 🔴 HAY 1 COSA(S) MAL
 
-MAL    Cloudinary (plan Small PAYG): 72.8 de 60 créditos = 121% → PASADO DEL PLAN. Cloudinary puede deshabilitar la cuenta y las invitaciones se quedan sin fotos ni videos. Subir de plan HOY.
-BIEN   Galería en vivo: 0.002 GB de 60 GB este mes = 0%
+MAL    Cloudinary (plan Small PAYG): 72.6 de 60 créditos = 121% → PASADO DEL PLAN. Cloudinary puede deshabilitar la cuenta y las invitaciones se quedan sin fotos ni videos. Subir de plan HOY.
+BIEN   Galería en vivo: 0.008 GB de 60 GB este mes = 0%
 BIEN   Firebase: contesta bien
 BIEN   Servidor: la invitación y el paquete de módulos llegan enteros (1713 KB)
 BIEN   Caché de fotos: prendida y entregando (r2)
