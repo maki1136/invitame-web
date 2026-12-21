@@ -114,7 +114,7 @@
       '@keyframes ppLat{0%,100%{opacity:.45}50%{opacity:1}}',
       '#pp-ap.vuela .pp-avion{transform:translate(230%,-420%) rotate(10deg) scale(.6)}',
       '#pp-ap.vuela .pp-hilo{opacity:0;transform:scaleX(.2)}',
-      '#pp-ap.vuela .pp-toca,#pp-ap.vuela .pp-ap-kick{opacity:0}',
+      '#pp-ap.vuela .pp-toca,#pp-ap.vuela .pp-ap-kick{opacity:0;animation:none}',
       '#pp-ap.baja .pp-libro{transform:translateY(118%)}',
 
       /* ───── PORTADA = PASE DE ABORDAR ───── */
@@ -210,6 +210,7 @@
       H + '.rsvpform{background:var(--pp-crema) !important;border:1px solid #ecdcd4 !important;border-radius:8px !important;box-shadow:0 8px 24px rgba(120,60,70,.1) !important;padding:18px 18px 14px !important;text-align:left !important}',
       H + '.rsvpform label{font-family:Montserrat,sans-serif !important;font-size:8px !important;letter-spacing:.26em !important;text-transform:uppercase !important;color:var(--pp-tinta) !important}',
       H + '.rsvpform input, ' + H + '.rsvpform textarea, ' + H + '.rsvpform select{background:transparent !important;border:0 !important;border-bottom:1px solid #d9c3bd !important;border-radius:0 !important;color:var(--pp-tinta) !important;font-family:"Cormorant Garamond",serif !important;font-style:italic;font-size:16px !important}',
+      H + '.rsvpform .rsvp-fila .et{font-size:9px !important;letter-spacing:.12em !important;white-space:nowrap}',
       '.pp-checkin-sub{font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--pp-tinta);text-align:center;margin-top:-4px}',
 
       /* ───── CIERRE ───── */
@@ -396,7 +397,7 @@
       var html =
         '<div class="pp-ev-campos">' +
           (i === 0 ? '<div class="pp-c3"><div class="pp-lab">Vuelo</div><div class="pp-val pp-gr">XV · <span style="font-family:Pinyon Script,cursive;color:' + ORO + '">' + esc(nombre()) + '</span></div></div>' : '') +
-          '<div><div class="pp-lab">Fecha</div><div class="pp-val">' + esc(dia) + '</div></div>' +
+          '<div class="pp-c3"><div class="pp-lab">Fecha</div><div class="pp-val">' + esc(dia) + '</div></div>' +
           '<div><div class="pp-lab">' + esc(t('horaLab', 'Abordaje')) + '</div><div class="pp-val">' + esc(hora) + '</div></div>' +
           '<div class="pp-c3"><div class="pp-lab">Destino</div><div class="pp-val pp-gr">' + esc(sub || dir.split(',')[0]) + '</div></div>' +
         '</div><div class="pp-dir">' + esc(dir) + '</div>';
