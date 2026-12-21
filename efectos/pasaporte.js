@@ -437,7 +437,7 @@
       var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { w.classList.add('abierto'); io.disconnect(); } }); }, { threshold: 0.45 });
       io.observe(w);
     }
-    w.querySelector('b').textContent = e.regTitulo || 'Mesa de regalos';
+    w.querySelector('b').textContent = t('regaloCarta', 'Mesa de regalos');
     w.querySelector('span').textContent = txt;
     var num = String(e.reg_liverpool || '').match(/(\d{6,})\D*$/);
     var n = sec.querySelector('.pp-evento-num');
@@ -488,6 +488,13 @@
   function forzar() {
     $$('section.sec h2').forEach(function (h) { pon(h, ESTILO.h2); });
     $$('section.sec .kick, section.pase .t').forEach(function (k) { pon(k, ESTILO.kick); });
+    /* las secciones de color pleno (banda-tematica las pinta inline): sobre el mármol */
+    $$('section.sec.verde').forEach(function (s) {
+      if (s.hasAttribute('data-pp-verde')) return;
+      s.setAttribute('data-pp-verde', ''); s.setAttribute('data-banda-propia', '');   /* banda-tematica la saltea */
+      s.style.removeProperty('background-color'); s.style.removeProperty('background-image');
+      var dc = s.querySelector(':scope > .inv-banda-deco'); if (dc) dc.remove();
+    });
     $$('section.sec .btn, .evento .btnrow > *, #reg-btns a, section.sec a.wsp, .tv-btn, #filtro-abrir, #gal-entrar, .si-como > button').forEach(function (b) { pon(b, ESTILO.btn); });
   }
   function desforzar() {
@@ -503,6 +510,7 @@
     var hj = document.getElementById(HOJA_ID); if (hj) hj.remove();
     $$('.pp-pase,.pp-carta,.pp-vent,.pp-equipaje,.pp-regalo,.pp-evento-num,.pp-fin,.pp-ev-franja,.pp-ev-campos-w,.pp-ev-pie,.pp-toca-fotos,.pp-checkin-sub,.pp-ruta,.pp-nube').forEach(function (x) { x.remove(); });
     $$('[data-pp-personas]').forEach(function (x) { x.removeAttribute('data-pp-personas'); });
+    $$('[data-pp-verde]').forEach(function (x) { x.removeAttribute('data-pp-verde'); x.removeAttribute('data-banda-propia'); });
     desforzar();
   }
   function pintar() {
