@@ -701,6 +701,7 @@
     '/efectos/papeleria.js',           /* 23/11: diseño de tarjetas de papelería (fx.papeleria, apagado por defecto) */
     '/efectos/panel-papeleria.js',     /* 23/11: su interruptor, en PRINCIPAL */
     '/efectos/panel-banda.js',         /* 26/11: la banda de la temática (fx.tematica.banda), en PRINCIPAL */
+    '/efectos/panel-pasaporte.js',     /* 21/12: la temática Pasaporte (fx.pasaporte), en PRINCIPAL */
     '/efectos/panel-avisos.js',        /* 19/10: el bloque de los avisos, debajo del menú */
     '/efectos/estilo-secciones.js',    /* 4/11: fondo, letra y colores que SÍ mandan en carta, raspadita, hospedaje, personas, itinerario, Instagram y cierre */
     '/efectos/vestimenta-dibujo.js', /* 12/11: catálogo de dibujos de vestimenta (antes del panel) */
@@ -936,6 +937,7 @@
 
     /* ⚠️ EL ÚLTIMO DE TODOS, Y TIENE QUE SERLO. Mueve nodos y esconde
        secciones: necesita que todo lo demás ya haya terminado de armar. */
+    '/efectos/pasaporte.js',           /* 21/12: temática Pasaporte — XV de viaje (opt-in, fx.pasaporte.on) */
     '/efectos/reglas-duras.js'         /* la frase no se pinta suelta, la carta va arriba, el video y la playlist nunca crudos */
   ];
 
