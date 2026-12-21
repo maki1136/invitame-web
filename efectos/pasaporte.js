@@ -85,6 +85,7 @@
       H + 'body section.sec h2, ' + H + 'body section.sec h2 *{font-family:"Pinyon Script",cursive !important;font-weight:400 !important;font-style:normal !important;color:#8a6428 !important;-webkit-text-fill-color:#8a6428 !important;font-size:46px !important;line-height:1.15 !important;letter-spacing:0 !important;text-transform:none !important;text-shadow:0 1px 0 rgba(255,255,255,.6) !important}',
       H + 'body section.sec .kick, ' + H + 'body section.pase .t{font-family:Montserrat,sans-serif !important;font-style:normal !important;font-weight:500 !important;font-size:10.5px !important;line-height:1.6 !important;letter-spacing:.32em !important;text-transform:uppercase !important;color:var(--pp-rosa2) !important;-webkit-text-fill-color:var(--pp-rosa2) !important}',
       H + '#reg-adorno{display:none !important}',
+      H + '.hotel, ' + H + '.hotel *:not(a):not(button){color:var(--pp-tinta) !important;-webkit-text-fill-color:var(--pp-tinta) !important}',
       H + '.sec .kick{font-family:Montserrat,sans-serif !important;font-size:10.5px !important;letter-spacing:.32em !important;text-transform:uppercase !important;color:var(--pp-rosa2) !important}',
       H + '.sec p, ' + H + '.sec .addr, ' + H + '.sec .sub{color:var(--pp-tinta) !important;font-family:"Cormorant Garamond",serif !important}',
       H + 'body .sec .btn, ' + H + 'body .sec a.btn, ' + H + 'body .sec button.btn, ' + H + 'body .evento .btnrow > *, ' + H + 'body #reg-btns a, ' + H + 'body .sec a.wsp, ' + H + 'body .tv-btn, ' + H + 'body #filtro-abrir, ' + H + 'body #gal-entrar, ' + H + 'body .sec .si-como button{background:var(--pp-rosa2) !important;color:#fff !important;border:0 !important;border-radius:6px !important;font-family:Montserrat,sans-serif !important;font-size:11px !important;letter-spacing:.18em !important;text-transform:uppercase !important;box-shadow:0 6px 14px rgba(207,109,139,.25) !important}',
@@ -169,6 +170,7 @@
       '.pp-vent .pp-v-t{font-family:"Pinyon Script",cursive;font-size:42px;margin:16px 0 10px;color:'+ORO+'}',
       '.pp-cuenta{display:flex;justify-content:center;gap:8px}',
       '.pp-cuenta div{background:'+BOTON+';color:#fff;width:62px;padding:9px 0 7px;border-radius:4px}',
+      H + '.pp-cuenta div b, ' + H + '.pp-cuenta div span{color:#fff !important;-webkit-text-fill-color:#fff !important}',
       '.pp-cuenta b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;line-height:1}',
       '.pp-cuenta span{font-family:Montserrat,sans-serif;font-size:7.5px;letter-spacing:.22em;text-transform:uppercase}',
 
@@ -383,7 +385,9 @@
     var ms = Math.max(0, d - new Date()), s = Math.floor(ms / 1000);
     var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
     var L = ['Días', 'Horas', 'Min', 'Seg'];
-    box.innerHTML = v.map(function (n, i) { return '<div><b>' + dos(n) + '</b><span>' + L[i] + '</span></div>'; }).join('');
+    /* se reusan las cajitas: rehacerlas cada segundo las dejaba sin estilo medible un instante */
+    if (box.children.length !== 4) box.innerHTML = L.map(function (l) { return '<div><b></b><span>' + l + '</span></div>'; }).join('');
+    v.forEach(function (n, i) { var bb = box.children[i].firstChild; var tx = dos(n); if (bb.textContent !== tx) bb.textContent = tx; });
   }
 
   function vuelo() {
