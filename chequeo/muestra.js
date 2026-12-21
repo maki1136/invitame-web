@@ -302,6 +302,14 @@
      lugar: `.padres` es un grid con DOS columnas fijas (`168px 168px`), así
      que la tercera persona cae sola en un segundo renglón. */
   regla('personas-una-fila', 'Personas: todas en la misma línea', function () {
+    /* 21/12/2026 · temática Pasaporte: las personas van DENTRO de la carta
+       («Con la bendición de mi mamá…»), como en la referencia. Se mide eso. */
+    if (document.documentElement.hasAttribute('data-pasaporte') && document.querySelector('[data-pp-personas]')) {
+      var nmp = [].slice.call(document.querySelectorAll('.pp-carta .pp-c-nm')).filter(function (x) { return visible(x) && x.textContent.trim(); });
+      var esp = (((window.INVEV || {}).personas) || []).length;
+      return nmp.length === esp ? { pasa: true, nota: 'temática Pasaporte: las ' + esp + ' personas están en la carta' }
+                                : { pasa: false, nota: 'temática Pasaporte: en la carta hay ' + nmp.length + ' de ' + esp + ' personas', detalle: ['faltan personas en .pp-carta'] };
+    }
     var cont = document.querySelector('.padres');
     if (!cont) return { pasa: true, nota: 'esta invitación no tiene Personas' };
     var tar = [].slice.call(cont.children).filter(ubicable);
@@ -741,6 +749,12 @@
      Falla si la sección está y no hay ninguno, si el dibujo elegido no se pintó
      (máscara vacía, color transparente, catálogo sin cargar) o si se ven los dos. */
   regla('regalo-visible', 'Mesa de regalos tiene su regalo (dibujo o foto) arriba del título', function () {
+    /* 21/12/2026 · temática Pasaporte: el regalo es el sobre con lacre del que sale la tarjeta */
+    if (document.documentElement.hasAttribute('data-pasaporte')) {
+      var so = document.querySelector('.pp-regalo img');
+      return so && visible(so) && so.naturalWidth > 0 ? { pasa: true, nota: 'temática Pasaporte: el sobre con lacre está cargado' }
+                                                     : { pasa: false, nota: 'temática Pasaporte: el sobre de regalos no se ve', detalle: ['sin .pp-regalo img'] };
+    }
     var sec = document.querySelector('[data-sec=regalos]');
     if (!sec || !ubicable(sec)) return { pasa: true, nota: 'esta invitación no muestra Mesa de regalos' };
     var r = ((window.INVEV || {}).fx || {}).regalo || {};
@@ -769,6 +783,13 @@
      (sin el desplazamiento de la animación de salida): el último renglón tiene
      que terminar por lo menos 4 px arriba del borde del bolsillo (`.cf-front`). */
   regla('carta-fuera-del-bolsillo', 'El último renglón de la carta queda afuera del bolsillo del sobre', function () {
+    /* 21/12/2026 · temática Pasaporte: la carta es una tarjeta (sin bolsillo); el texto tiene que verse entero, arriba de las flores */
+    if (document.documentElement.hasAttribute('data-pasaporte') && document.querySelector('.pp-carta')) {
+      var tx = document.querySelector('.pp-carta .pp-c-x'), fl = document.querySelector('.pp-carta .pp-c-flores');
+      if (!tx || !tx.textContent.trim() || !visible(tx)) return { pasa: false, nota: 'temática Pasaporte: la carta no tiene texto visible', detalle: ['sin texto'] };
+      var ok = !fl || tx.getBoundingClientRect().bottom <= fl.getBoundingClientRect().top + 2;
+      return ok ? { pasa: true, nota: 'temática Pasaporte: el texto de la carta queda entero, arriba de las flores' } : { pasa: false, nota: 'el texto de la carta pisa las flores', detalle: ['texto sobre .pp-c-flores'] };
+    }
     var sec = document.getElementById('carta-sec');
     if (!sec || !ubicable(sec)) return { pasa: true, nota: 'esta invitación no tiene carta' };
     var hoja = sec.querySelector('.cf-letter'), frente = sec.querySelector('.cf-front'), p = document.getElementById('cf-texto');

@@ -43,7 +43,9 @@
     nube1:     CL + 'f_auto,q_auto,w_420/invitame/pasaporte/png-nube0-1.png',
     nube2:     CL + 'f_auto,q_auto,w_360/invitame/pasaporte/png-nube2-1.png'
   };
-  var ORO = '#c29a55', ROSA = '#d98ba0', ROSA2 = '#cf6d8b', TINTA = '#6e5a5d', CREMA = '#fdf8f1';
+  /* colores medidos para que pasen el piso de contraste sobre el mármol (#f6dcd8) y la tarjeta crema:
+     oro 4,1 (títulos grandes, piso 4) · rosa 5,2 (sobretítulos) · botón 5,7 con letra blanca · tinta 6,2 */
+  var ORO = '#8a6428', ROSA = '#a24a63', ROSA2 = '#93405a', TINTA = '#5e4b4e', CREMA = '#fdf8f1', BOTON = '#a24a63';
 
   function cfg() { try { return ((window.INVEV || {}).fx || {}).pasaporte || {}; } catch (e) { return {}; } }
   function ev() { return window.INVEV || {}; }
@@ -80,7 +82,7 @@
       /* todas las secciones sobre el mármol, sin color pleno */
       H + '.sec, ' + H + '.sec.verde, ' + H + 'section.pase{background:transparent !important;background-image:none !important;box-shadow:none !important}',
       H + '.sec .inv-banda-deco, ' + H + '.sec .adorno{display:none !important}',
-      H + 'body section.sec h2, ' + H + 'body section.sec h2 *{font-family:"Pinyon Script",cursive !important;font-weight:400 !important;font-style:normal !important;color:#bf9450 !important;-webkit-text-fill-color:#bf9450 !important;font-size:46px !important;line-height:1.15 !important;letter-spacing:0 !important;text-transform:none !important;text-shadow:0 1px 0 rgba(255,255,255,.6) !important}',
+      H + 'body section.sec h2, ' + H + 'body section.sec h2 *{font-family:"Pinyon Script",cursive !important;font-weight:400 !important;font-style:normal !important;color:#8a6428 !important;-webkit-text-fill-color:#8a6428 !important;font-size:46px !important;line-height:1.15 !important;letter-spacing:0 !important;text-transform:none !important;text-shadow:0 1px 0 rgba(255,255,255,.6) !important}',
       H + 'body section.sec .kick, ' + H + 'body section.pase .t{font-family:Montserrat,sans-serif !important;font-style:normal !important;font-weight:500 !important;font-size:10.5px !important;line-height:1.6 !important;letter-spacing:.32em !important;text-transform:uppercase !important;color:var(--pp-rosa2) !important;-webkit-text-fill-color:var(--pp-rosa2) !important}',
       H + '#reg-adorno{display:none !important}',
       H + '.sec .kick{font-family:Montserrat,sans-serif !important;font-size:10.5px !important;letter-spacing:.32em !important;text-transform:uppercase !important;color:var(--pp-rosa2) !important}',
@@ -125,7 +127,7 @@
       '.pp-pase .pp-foto{width:43%;aspect-ratio:3/4;margin:16px auto 10px;padding:5px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.12);border:1px solid #eee}',
       '.pp-pase .pp-foto img{width:100%;height:100%;object-fit:cover;display:block}',
       '.pp-pase .pp-k{font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--pp-tinta)}',
-      '.pp-pase .pp-n{font-family:"Pinyon Script",cursive;font-size:48px;line-height:1.05;margin:2px 0;background:linear-gradient(100deg,#b08040,#e9c98a 45%,#b98b45);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}',
+      '.pp-pase .pp-n{font-family:"Pinyon Script",cursive;font-size:48px;line-height:1.05;margin:2px 0;color:'+ORO+'}',
       '.pp-pase .pp-ap{font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:10px}',
       '.pp-pase .pp-f{font-size:22px;letter-spacing:.12em;color:#5a4a4c}',
       '.pp-pase .pp-dh{font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;margin-top:3px}',
@@ -164,25 +166,25 @@
       /* ───── VENTANILLA + CUENTA ───── */
       '.pp-vent{padding:40px 0 30px;text-align:center}',
       '.pp-vent .pp-v-img{width:min(58vw,250px);display:block;margin:0 auto;filter:drop-shadow(0 12px 20px rgba(90,40,50,.18))}',
-      '.pp-vent .pp-v-t{font-family:"Pinyon Script",cursive;font-size:42px;margin:16px 0 10px;color:#bf9450}',
+      '.pp-vent .pp-v-t{font-family:"Pinyon Script",cursive;font-size:42px;margin:16px 0 10px;color:'+ORO+'}',
       '.pp-cuenta{display:flex;justify-content:center;gap:8px}',
-      '.pp-cuenta div{background:rgba(217,139,160,.85);color:#fff;width:62px;padding:9px 0 7px;border-radius:4px}',
+      '.pp-cuenta div{background:'+BOTON+';color:#fff;width:62px;padding:9px 0 7px;border-radius:4px}',
       '.pp-cuenta b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;line-height:1}',
       '.pp-cuenta span{font-family:Montserrat,sans-serif;font-size:7.5px;letter-spacing:.22em;text-transform:uppercase}',
 
       /* ───── DÓNDE Y CUÁNDO = DATOS DEL VUELO ───── */
       H + '.evento{background:var(--pp-crema) !important;border-radius:12px !important;box-shadow:0 8px 24px rgba(120,60,70,.13) !important;overflow:hidden !important;border:0 !important;text-align:left !important;max-width:360px;margin-left:auto !important;margin-right:auto !important}',
       H + '.evento .ph{display:none !important}',
-      H + '.evento .pp-ev-franja{background:linear-gradient(180deg,#e7a6b7,#d98ba0);color:#fff;text-align:center;font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;padding:12px 6px}',
+      H + '.evento .pp-ev-franja{background:'+BOTON+';color:#fff;text-align:center;font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;padding:12px 6px}',
       H + '.evento .bd{padding:14px 20px 10px !important}',
       H + '.evento h3{display:none !important}',
       H + '.evento .pp-ev-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:2px 0 10px}',
       H + '.evento .pp-ev-campos .pp-c3{grid-column:1/-1}',
-      H + '.evento .pp-lab{font-family:Montserrat,sans-serif;font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;color:#a99396}',
+      H + '.evento .pp-lab{font-family:Montserrat,sans-serif;font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;color:#7a6668}',
       H + '.evento .pp-val{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--pp-tinta)}',
       H + '.evento .pp-val.pp-gr{font-size:22px}',
       H + '.evento .sub, ' + H + '.evento .addr{display:none !important}',
-      H + '.evento .pp-dir{font-family:"Cormorant Garamond",serif;font-size:13.5px;color:#8b7779;margin-top:-6px}',
+      H + '.evento .pp-dir{font-family:"Cormorant Garamond",serif;font-size:13.5px;color:#6c595b;margin-top:-6px}',
       H + '.evento .pp-ev-pie{position:relative;height:60px;margin:6px -20px -10px;border-top:1.5px dashed #e3cfc8;background:url(' + IMG.guirnalda + ') 80% 70%/70% auto no-repeat;mix-blend-mode:multiply}',
       H + '.evento .pp-ev-pie svg{position:absolute;left:24px;top:18px;width:20px;height:20px;color:var(--pp-oro)}',
 
@@ -202,7 +204,7 @@
       '.pp-regalo .pp-r-carta span{display:block;font-family:"Cormorant Garamond",serif;font-size:13.5px;line-height:1.35;color:var(--pp-tinta)}',
       '.pp-regalo img{position:relative;z-index:2;width:100%;display:block;filter:drop-shadow(0 10px 16px rgba(90,40,50,.18))}',
       '.pp-evento-num{text-align:center;margin:12px 0 10px}',
-      '.pp-evento-num div{font-family:Montserrat,sans-serif;font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:#a99396}',
+      '.pp-evento-num div{font-family:Montserrat,sans-serif;font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:#7a6668}',
       '.pp-evento-num b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px;letter-spacing:.12em;color:var(--pp-tinta)}',
       H + 'section.pp-regalos-sec > p.reveal{display:none !important}',
 
@@ -216,7 +218,7 @@
       /* ───── CIERRE ───── */
       '.pp-fin{text-align:center;padding:50px 0 70px;position:relative}',
       '.pp-fin .pp-fin-t{font-family:"Pinyon Script",cursive;font-size:40px;color:var(--pp-oro);line-height:1.1}',
-      '.pp-fin .pp-fin-n{font-family:"Pinyon Script",cursive;font-size:60px;line-height:1;background:linear-gradient(100deg,#b08040,#e9c98a 45%,#b98b45);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}',
+      '.pp-fin .pp-fin-n{font-family:"Pinyon Script",cursive;font-size:60px;line-height:1;color:'+ORO+'}',
       '.pp-fin .pp-fin-f{font-family:"Cormorant Garamond",serif;font-size:18px;letter-spacing:.2em;color:var(--pp-tinta);margin-top:6px}'
     ].join('\n');
   }
@@ -477,9 +479,9 @@
      fuertes que esta hoja (y cambian según la colección de base). Para que la
      temática se vea igual sobre cualquiera, esos tres van INLINE con prioridad. */
   var ESTILO = {
-    h2: { 'font-family': '"Pinyon Script",cursive', 'font-style': 'normal', 'font-weight': '400', 'color': '#bf9450', '-webkit-text-fill-color': '#bf9450', 'font-size': '46px', 'letter-spacing': '0', 'text-transform': 'none', 'line-height': '1.15' },
+    h2: { 'font-family': '"Pinyon Script",cursive', 'font-style': 'normal', 'font-weight': '400', 'color': ORO, '-webkit-text-fill-color': ORO, 'font-size': '46px', 'letter-spacing': '0', 'text-transform': 'none', 'line-height': '1.15' },
     kick: { 'font-family': 'Montserrat,sans-serif', 'font-style': 'normal', 'font-weight': '500', 'font-size': '10.5px', 'letter-spacing': '.32em', 'text-transform': 'uppercase', 'color': ROSA2, '-webkit-text-fill-color': ROSA2 },
-    btn: { 'background': ROSA2, 'color': '#fff', '-webkit-text-fill-color': '#fff', 'border': '0', 'border-radius': '6px', 'font-family': 'Montserrat,sans-serif', 'font-style': 'normal', 'font-size': '10.5px', 'letter-spacing': '.18em', 'text-transform': 'uppercase', 'box-shadow': '0 6px 14px rgba(207,109,139,.25)' }
+    btn: { 'background': BOTON, 'color': '#fff', '-webkit-text-fill-color': '#fff', 'border': '0', 'border-radius': '6px', 'font-family': 'Montserrat,sans-serif', 'font-style': 'normal', 'font-size': '10.5px', 'letter-spacing': '.18em', 'text-transform': 'uppercase', 'box-shadow': '0 6px 14px rgba(207,109,139,.25)' }
   };
   function pon(el, st) {
     if (!el) return;
