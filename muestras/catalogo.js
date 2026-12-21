@@ -1168,6 +1168,19 @@
       paleta:  ["#f5efe6", "#dfcbb2", "#85ced1", "#2a7477"],
       tipos:   ["boda"]
     },
+    /* 21/12/2026 · Maki: reel DhI1dOLyUpL («Si tu hija cumple XV en 2027»).
+       Temática Pasaporte (fx.pasaporte): pasaporte con avión que despega,
+       pase de abordar, ventanilla, equipaje, sobre de regalos y Check-in. */
+    'web-pasaporte-rosa': {
+      nombre:  "Pasaporte rosa · XV de viaje",
+      bajada:  "Abre con un pasaporte y un avioncito que despega; cada sección es parte del viaje.",
+      muestra: 'valentina-pasaporte-mis15',
+      foto:    '/formulario/disenos/valentina-pasaporte-mis15.webp',
+      color:   '#d98ba0',
+      color2:  '#6e5a5d',
+      paleta:  ["#fdf8f1", "#f3d3d6", "#d98ba0", "#c29a55"],
+      tipos:   ["xv"]
+    },
   };
 
   /* ★★ 19/10/2026 — UNA FILA POR TIPO DE EVENTO  ★★
