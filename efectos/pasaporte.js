@@ -423,7 +423,7 @@
     }
     w.querySelector('.pp-eq-k').textContent = t('equipajeLab', 'Código de vestimenta');
     w.querySelector('.pp-eq-v').textContent = cod;
-    nube(sec, IMG.nube2, 'width:120px;right:-20px;top:40px');
+    nube(sec, IMG.nube2, 'width:110px;right:-34px;top:150px');
   }
 
   function regalos() {
