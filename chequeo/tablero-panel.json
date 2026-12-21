@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-19T19:53:20.913Z",
+ "cuando": "2026-12-21T18:31:43.382Z",
  "slug": "camila-y-tomas",
- "total": 989,
- "verde": 972,
- "amarillo": 2,
+ "total": 1015,
+ "verde": 999,
+ "amarillo": 1,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -315,6 +315,237 @@
    "tipo": "range",
    "guarda": true,
    "dato": "fx.tematica.veloColeccion",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.apKick",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.apKick2",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.apToca",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.franja",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.apellido",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.lugar",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.foto",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.firma",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.tocaFotos",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.ventTitulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.vueloFranja",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.horaLab",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.equipajeLab",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.equipaje",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.rsvpTitulo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.rsvpSub",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.rsvpNombre",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.rsvpSi",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.rsvpNo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.rsvpMensaje",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "text",
+   "guarda": true,
+   "dato": "fx.pasaporte.finTexto",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -1668,6 +1899,28 @@
   },
   {
    "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Usar la temática Pasaporte",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.pasaporte.on",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "pasaporte-selector",
+   "control": "Dejar también la sección de personas aparte (además de la carta)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.pasaporte.personasAparte",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
    "bloque": "casa-diseno",
    "control": "(sin rótulo)",
    "tipo": "checkbox",
@@ -1910,17 +2163,6 @@
   },
   {
    "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2135,6 +2377,17 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -6749,6 +7002,39 @@
   {
    "tab": "CONFIRMACIÓN",
    "bloque": "casa-confirmacion",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.confirmacion.colorPreguntas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "CONFIRMACIÓN",
+   "bloque": "casa-confirmacion",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.confirmacion.colorEscrito",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "CONFIRMACIÓN",
+   "bloque": "casa-confirmacion",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.confirmacion.colorAviso",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "CONFIRMACIÓN",
+   "bloque": "casa-confirmacion",
    "control": "Como viene",
    "tipo": "text",
    "guarda": true,
@@ -7430,9 +7716,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",

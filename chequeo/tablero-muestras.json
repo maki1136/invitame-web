@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-19T20:20:36.263Z",
+ "cuando": "2026-12-21T18:58:37.909Z",
  "total": 55,
- "verde": 47,
+ "verde": 46,
  "rojo": 7,
- "gris": 1,
+ "gris": 2,
  "items": [
   {
    "slug": "abril-mis15",
@@ -170,10 +170,10 @@
   },
   {
    "slug": "julieta-mis15",
-   "ver": "",
-   "estado": "gris",
+   "ver": "2026-09-14",
+   "estado": "verde",
    "dif": [],
-   "error": "page.waitForFunction: Timeout 90000ms exceeded."
+   "error": ""
   },
   {
    "slug": "lucia-y-sebastian",
@@ -184,17 +184,17 @@
   },
   {
    "slug": "luciana-mis15",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "luciana-y-sebastian",
-   "ver": "2026-09-14",
-   "estado": "verde",
+   "ver": "",
+   "estado": "gris",
    "dif": [],
-   "error": ""
+   "error": "page.waitForFunction: Timeout 90000ms exceeded."
   },
   {
    "slug": "lupita-mis15",
