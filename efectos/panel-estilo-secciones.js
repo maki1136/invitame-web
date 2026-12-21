@@ -65,7 +65,11 @@
         ['fuente', 'Tipografía de ese texto', 'fuenteTexto'],
         /* ★ 14/12 (Jazmín, pilar: «en el form de confirmación, negritas o los renglones con un fondo»). Lo pinta /efectos/estilo-secciones.js (opt-in) */
         ['casilla', 'Formulario: las preguntas en negrita (Tu nombre, ¿Cuántos asistirán?…)', 'negritaPreguntas'],
-        ['color', 'Formulario: fondo de los renglones donde escribe el invitado (vacío = como viene)', 'fondoRenglones']].concat(GEN()) },
+        ['color', 'Formulario: fondo de los renglones donde escribe el invitado (vacío = como viene)', 'fondoRenglones'],
+        /* ★ 21/12 (Jazmín, violeta-y-aquiles): el número de personas y el aviso de privacidad salían en blanco. Lo pinta /efectos/estilo-secciones.js (opt-in) */
+        ['color', 'Formulario: color de las preguntas (Tu nombre, ¿Cuántos asistirán?…)', 'colorPreguntas'],
+        ['color', 'Formulario: color de lo que escribe el invitado (nombre, número de personas, mensaje)', 'colorEscrito'],
+        ['color', 'Formulario: color del aviso de privacidad («Tu respuesta sólo la ven los anfitriones…»)', 'colorAviso']].concat(GEN()) },
     { key: 'clima', tab: 'LUGAR_VEST', casa: 'estilo-clima', lugar: { abajo: true }, titulo: 'Clima · diseño (fondo, letra, colores, sin título, lugar y botón)',
       /* ★ 20/11 (cesar-helene 11): el clima del lugar de la fiesta, con su nombre y un botón al pronóstico (Yr). Lo pinta /efectos/clima-extra.js */
       campos: [['texto', 'Lugar que se muestra (ej. Ebberup, Dinamarca)', 'lugar'],

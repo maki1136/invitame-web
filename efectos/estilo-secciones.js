@@ -295,6 +295,14 @@
         poner(c, 'border-radius', fRen ? '10px' : '');
         poner(c, 'padding-left', fRen ? '12px' : '');
       });
+      /* ★ 21/12 (Jazmín, violeta-y-aquiles: «el número de personas aparece en blanco por más que cambie la
+         letra de color, lo mismo con el texto de privacidad»): el corrector de contraste no mira los <select>
+         ni el aviso (tiene un link adentro). Color propio de las preguntas, de lo que escribe el invitado y
+         del aviso. Opt-in: vacío = como viene. */
+      var cPre = colorOk(es.colorPreguntas), cEsc = colorOk(es.colorEscrito), cAvi = colorOk(es.colorAviso);
+      todos(sec, '.rsvpform label').forEach(function (l) { poner(l, 'color', cPre); });
+      todos(sec, '.rsvpform input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), .rsvpform select, .rsvpform textarea').forEach(function (c) { poner(c, 'color', cEsc); });
+      todos(sec, '.rsvpform .iv-priv, .rsvpform .iv-priv a').forEach(function (p) { poner(p, 'color', cAvi); if (p.classList.contains('iv-priv')) poner(p, 'opacity', cAvi ? '1' : ''); });
     }
     /* ★ 14/12 (Jazmín, xv-isabella): «Sin texto de descripción» en la mesa de regalos. Opt-in. */
     if (key === 'regalos') todos(sec, ':scope > p').forEach(function (p) { poner(p, 'display', es.sinFrase ? 'none' : ''); });
