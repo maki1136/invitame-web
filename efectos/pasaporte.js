@@ -383,7 +383,9 @@
     var ms = Math.max(0, d - new Date()), s = Math.floor(ms / 1000);
     var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
     var L = ['Días', 'Horas', 'Min', 'Seg'];
-    box.innerHTML = v.map(function (n, i) { return '<div><b>' + dos(n) + '</b><span>' + L[i] + '</span></div>'; }).join('');
+    /* se reusan las cajitas: rehacerlas cada segundo las dejaba sin estilo medible un instante */
+    if (box.children.length !== 4) box.innerHTML = L.map(function (l) { return '<div><b></b><span>' + l + '</span></div>'; }).join('');
+    v.forEach(function (n, i) { var bb = box.children[i].firstChild; var tx = dos(n); if (bb.textContent !== tx) bb.textContent = tx; });
   }
 
   function vuelo() {
