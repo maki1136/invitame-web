@@ -175,7 +175,7 @@
       /* ───── DÓNDE Y CUÁNDO = DATOS DEL VUELO ───── */
       H + '.evento{background:var(--pp-crema) !important;border-radius:12px !important;box-shadow:0 8px 24px rgba(120,60,70,.13) !important;overflow:hidden !important;border:0 !important;text-align:left !important;max-width:360px;margin-left:auto !important;margin-right:auto !important}',
       H + '.evento .ph{display:none !important}',
-      H + '.evento .pp-ev-franja{background:'+BOTON+';color:#fff;text-align:center;font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;padding:12px 6px}',
+      H + '.evento .pp-ev-franja{background:'+BOTON+' !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-align:center;font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;padding:12px 6px}',
       H + '.evento .bd{padding:14px 20px 10px !important}',
       H + '.evento h3{display:none !important}',
       H + '.evento .pp-ev-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:2px 0 10px}',
