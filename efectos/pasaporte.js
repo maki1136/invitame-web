@@ -40,7 +40,9 @@
     marmol:    CL + 'f_auto,q_auto,w_900/invitame/pasaporte/marmol-a-1.jpg',
     guirnalda: CL + 'c_crop,y_540,h_290,w_768,x_0/f_auto,q_auto,w_700/invitame/pasaporte/guirnalda-a-1.jpg',
     silvestres:CL + 'c_crop,y_600,h_776,w_768,x_0/f_auto,q_auto,w_700/invitame/pasaporte/silvestres-a-1.jpg',
+    cielo:     CL + 'f_auto,q_auto,w_760/invitame/pasaporte/cielo-2.jpg',
     nube1:     CL + 'f_auto,q_auto,w_420/invitame/pasaporte/png-nube0-1.png',
+    nube3:     CL + 'f_auto,q_auto,w_420/invitame/pasaporte/png-nube1-1.png',
     nube2:     CL + 'f_auto,q_auto,w_360/invitame/pasaporte/png-nube2-1.png'
   };
   /* colores medidos para que pasen el piso de contraste sobre el mármol (#f6dcd8) y la tarjeta crema:
@@ -75,7 +77,6 @@
   function css() {
     var H = 'html[data-pasaporte] ';
     return [
-      "@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap');",
       H + '{--pp-oro:' + ORO + ';--pp-rosa:' + ROSA + ';--pp-rosa2:' + ROSA2 + ';--pp-tinta:' + TINTA + ';--pp-crema:' + CREMA + '}',
       /* fondo de mármol (si la invitación no trae su propio video de fondo) */
       H + 'body{background:#f7e9e6 url(' + IMG.marmol + ') center top/100% auto repeat-y fixed !important}',
@@ -91,8 +92,15 @@
       H + 'body .sec .btn, ' + H + 'body .sec a.btn, ' + H + 'body .sec button.btn, ' + H + 'body .evento .btnrow > *, ' + H + 'body #reg-btns a, ' + H + 'body .sec a.wsp, ' + H + 'body .tv-btn, ' + H + 'body #filtro-abrir, ' + H + 'body #gal-entrar, ' + H + 'body .sec .si-como button{background:var(--pp-rosa2) !important;color:#fff !important;border:0 !important;border-radius:6px !important;font-family:Montserrat,sans-serif !important;font-size:11px !important;letter-spacing:.18em !important;text-transform:uppercase !important;box-shadow:0 6px 14px rgba(207,109,139,.25) !important}',
 
       /* nubes y avioncitos sueltos */
-      '.pp-nube{position:absolute;pointer-events:none;opacity:.9;z-index:0;animation:ppDeriva 16s ease-in-out infinite alternate}',
-      '@keyframes ppDeriva{from{transform:translateX(-8px)}to{transform:translateX(14px)}}',
+      '.pp-nube{position:absolute;pointer-events:none;opacity:.9;z-index:0;animation:ppDeriva 11s ease-in-out infinite alternate}',
+      '@keyframes ppDeriva{from{transform:translateX(-26px)}to{transform:translateX(34px)}}',
+      /* el cielo de atrás: nubes que cruzan y un avioncito que pasa cada tanto (detrás de todo) */
+      '#pp-cielo{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}',
+      '#pp-cielo .pc-n{position:absolute;left:0;opacity:.75;will-change:transform;animation:ppCruza linear infinite}',
+      '@keyframes ppCruza{from{transform:translateX(-45vw)}to{transform:translateX(110vw)}}',
+      'html[data-pasaporte] body section{position:relative;z-index:1}',
+      'html[data-pasaporte],html[data-pasaporte] body{overflow-x:hidden}',
+      /* ruta punteada con el avión que la recorre */
       '.pp-avioncito{position:absolute;width:22px;height:22px;pointer-events:none;z-index:1;color:var(--pp-oro)}',
       '.pp-ruta{display:block;width:78%;max-width:320px;height:70px;margin:8px auto 0;position:relative;z-index:1}',
       H + '.sec{position:relative;overflow:hidden}',
@@ -136,7 +144,7 @@
       '.pp-pase .pp-corte{position:relative;margin:12px 0 0;border-top:1.5px dashed #e3cfc8;height:0}',
       '.pp-pase .pp-corte:before,.pp-pase .pp-corte:after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#f3dedb}',
       '.pp-pase .pp-corte:before{left:-9px}.pp-pase .pp-corte:after{right:-9px}',
-      '.pp-pase .pp-talon{position:relative;height:92px;background:url(' + IMG.guirnalda + ') center 60%/108% auto no-repeat;mix-blend-mode:multiply}',
+      '.pp-pase .pp-talon{position:relative;height:84px;background:url(' + IMG.guirnalda + ') center 62%/64% auto no-repeat;mix-blend-mode:multiply;opacity:.9}',
       '.pp-pase .pp-talon svg{position:absolute;right:22%;top:8px;width:20px;height:20px;color:var(--pp-oro)}',
       '.pp-pase .pp-in{opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}',
       '.pp-pase.vivo .pp-in{opacity:1;transform:none}',
@@ -166,7 +174,14 @@
 
       /* ───── VENTANILLA + CUENTA ───── */
       '.pp-vent{padding:40px 0 30px;text-align:center}',
-      '.pp-vent .pp-v-img{width:min(58vw,250px);display:block;margin:0 auto;filter:drop-shadow(0 12px 20px rgba(90,40,50,.18))}',
+      '.pp-vent .pp-v-box{position:relative;width:min(58vw,250px);margin:0 auto}',
+      '.pp-vent .pp-v-img{width:100%;display:block;position:relative;z-index:2;filter:drop-shadow(0 12px 20px rgba(90,40,50,.18))}',
+      /* adentro de la ventanilla pasan las nubes (va encima del cielo de la foto, debajo del borde) */
+      '.pp-vent .pp-v-cielo{position:absolute;z-index:3;left:17.5%;top:18.5%;width:63%;height:65%;border-radius:44%/30%;overflow:hidden;background:url(' + IMG.cielo + ') 0 50%/auto 100% repeat-x;animation:ppCielo 22s linear infinite;box-shadow:inset 0 0 18px rgba(120,80,90,.35)}',
+      '.pp-vent .pp-v-cielo i{position:absolute;width:70%;height:30%;top:30%;left:0;background:url(' + IMG.nube3 + ') center/contain no-repeat;opacity:.9;animation:ppNubeV 6s linear infinite}',
+      '.pp-vent .pp-v-cielo i + i{top:58%;width:55%;animation-duration:9s;animation-delay:-4s}',
+      '@keyframes ppCielo{from{background-position:0 50%}to{background-position:-760px 50%}}',
+      '@keyframes ppNubeV{from{transform:translateX(150%)}to{transform:translateX(-160%)}}',
       '.pp-vent .pp-v-t{font-family:"Pinyon Script",cursive;font-size:42px;margin:16px 0 10px;color:'+ORO+'}',
       '.pp-cuenta{display:flex;justify-content:center;gap:8px}',
       '.pp-cuenta div{background:'+BOTON+';color:#fff;width:62px;padding:9px 0 7px;border-radius:4px}',
@@ -174,7 +189,27 @@
       '.pp-cuenta b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;line-height:1}',
       '.pp-cuenta span{font-family:Montserrat,sans-serif;font-size:7.5px;letter-spacing:.22em;text-transform:uppercase}',
 
-      /* ───── DÓNDE Y CUÁNDO = DATOS DEL VUELO ───── */
+      /* ───── DÓNDE Y CUÁNDO = DATOS DEL VUELO (un solo pase) ───── */
+      H + 'section .evento{display:none !important}',
+      '.pp-vuelo{position:relative;width:min(86vw,350px);margin:18px auto 10px;background:var(--pp-crema);border-radius:16px;box-shadow:0 10px 28px rgba(120,60,70,.14);overflow:hidden;text-align:left;color:var(--pp-tinta)}',
+      '.pp-vuelo .pp-vf{background:'+BOTON+';color:#fff;-webkit-text-fill-color:#fff;text-align:center;font-family:Montserrat,sans-serif;font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;padding:16px 8px}',
+      '.pp-vuelo .pp-vb{padding:6px 24px 14px}',
+      '.pp-vuelo .pp-vr{padding:14px 0 12px;border-bottom:1px solid #eadcd4}',
+      '.pp-vuelo .pp-vsin{border-bottom:0}',
+      '.pp-vuelo .pp-lab{font-family:Montserrat,sans-serif;font-size:7.5px;letter-spacing:.28em;text-transform:uppercase;color:#7a6668;margin-bottom:4px}',
+      '.pp-vuelo .pp-val{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--pp-tinta)}',
+      '.pp-vuelo .pp-gr{font-size:23px}',
+      '.pp-vuelo .pp-vn{font-family:"Pinyon Script",cursive;color:'+ORO+';font-size:27px}',
+      '.pp-vuelo .pp-vcols{display:flex;justify-content:space-between;gap:8px}',
+      '.pp-vuelo .pp-vcols > div{flex:1}',
+      '.pp-vuelo .pp-dir{font-family:"Cormorant Garamond",serif;font-size:13.5px;color:#6c595b;margin-top:3px;line-height:1.3}',
+      '.pp-vuelo .pp-votra{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13.5px;color:#6c595b;margin:-2px 0 10px}',
+      '.pp-vuelo .pp-vbtn{display:flex;flex-direction:column;gap:9px;margin:6px 0 6px}',
+      '.pp-vuelo .pp-vb-btn{display:block;text-align:center;padding:12px 10px !important;text-decoration:none}',
+      '.pp-vuelo .pp-vpie{position:relative;height:74px;border-top:1.5px dashed #e3cfc8;background:url(' + IMG.guirnalda + ') 92% 70%/46% auto no-repeat;mix-blend-mode:multiply}',
+      '.pp-vuelo .pp-vpie:before,.pp-vuelo .pp-vpie:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#f3dedb}',
+      '.pp-vuelo .pp-vpie:before{left:-10px}.pp-vuelo .pp-vpie:after{right:-10px}',
+      '.pp-vuelo .pp-vpie svg{position:absolute;left:26px;top:24px;width:22px;height:22px;color:'+ORO+'}',
       H + '.evento{background:var(--pp-crema) !important;border-radius:12px !important;box-shadow:0 8px 24px rgba(120,60,70,.13) !important;overflow:hidden !important;border:0 !important;text-align:left !important;max-width:360px;margin-left:auto !important;margin-right:auto !important}',
       H + '.evento .ph{display:none !important}',
       H + '.evento .pp-ev-franja{background:'+BOTON+' !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-align:center;font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;padding:12px 6px}',
@@ -228,9 +263,29 @@
   function avionSvg() {
     return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-1.7l-8-5V3.3c0-.8-.7-1.5-1.5-1.5S10 2.5 10 3.3v5.5l-8 5v1.7l8-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13z" transform="rotate(45 12 12)"/></svg>';
   }
+  var AVION_P = '<path d="M9 7.5v-1l-4-2.5V1.2C5 .8 4.7.5 4.3.5S3.5.8 3.5 1.2V4L-.5 6.5v1l4-1.2v2.8l-1 .7v.8l1.8-.5 1.8.5v-.8l-1-.7V6.3z" transform="translate(-4.3 -5) rotate(90 4.3 5)"/>';
+  /* la ruta punteada con el corazón, y un avioncito que la recorre (SMIL: anda en iPhone y Android) */
   function rutaSvg() {
-    return '<svg class="pp-ruta" viewBox="0 0 320 70" aria-hidden="true"><path d="M4 52 C 60 20, 110 62, 150 40 C 168 30, 160 8, 146 14 C 132 20, 146 40, 168 40 C 210 40, 250 12, 300 24" fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-dasharray="3 5" stroke-linecap="round"/><g transform="translate(296 16) rotate(20)" fill="#c29a55"><path d="M9 7.5v-1l-4-2.5V1.2C5 .8 4.7.5 4.3.5S3.5.8 3.5 1.2V4L-.5 6.5v1l4-1.2v2.8l-1 .7v.8l1.8-.5 1.8.5v-.8l-1-.7V6.3z" transform="rotate(90 4 5)"/></g></svg>';
+    var d = 'M4 52 C 60 20, 110 62, 150 40 C 168 30, 160 8, 146 14 C 132 20, 146 40, 168 40 C 210 40, 250 12, 300 24';
+    return '<svg class="pp-ruta" viewBox="0 0 320 70" aria-hidden="true"><path d="' + d + '" fill="none" stroke="#c9a46a" stroke-width="1.4" stroke-dasharray="3 5" stroke-linecap="round"/>' +
+      '<g fill="' + ORO + '" opacity="0"><g transform="scale(1.5)">' + AVION_P + '</g>' +
+      '<animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="' + d + '"/>' +
+      '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" dur="7s" repeatCount="indefinite"/></g></svg>';
   }
+  /* el cielo de atrás de toda la invitación: nubes que cruzan y un avión que pasa */
+  function cieloFondo() {
+    if (document.getElementById('pp-cielo')) return;
+    var c = document.createElement('div'); c.id = 'pp-cielo';
+    var N = [[IMG.nube1, 12, 150, 48, -6], [IMG.nube2, 46, 120, 64, -30], [IMG.nube3, 74, 170, 56, -44], [IMG.nube1, 30, 90, 80, -60]];
+    c.innerHTML = N.map(function (n) { return '<img class="pc-n" alt="" src="' + n[0] + '" style="top:' + n[1] + '%;width:' + n[2] + 'px;animation-duration:' + n[3] + 's;animation-delay:' + n[4] + 's">'; }).join('') +
+      '<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><path id="pp-ruta-cielo" d="M-30 640 C 90 560, 160 600, 230 470 S 360 300, 430 260" fill="none" stroke="#c9a46a" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="3 6"/>' +
+      '<g fill="#b08a4a" opacity="0"><g transform="scale(2.2)">' + AVION_P + '</g><animateMotion dur="12s" repeatCount="indefinite" rotate="auto"><mpath href="#pp-ruta-cielo"/></animateMotion>' +
+      '<animate attributeName="opacity" values="0;.9;.9;0;0" keyTimes="0;.06;.55;.62;1" dur="12s" repeatCount="indefinite"/></g></svg>';
+    /* va adentro del marco de la invitación (que tiene su propio fondo), antes de las secciones */
+    var fr = (document.querySelector('section.portada') || {}).parentNode || document.body;
+    fr.insertBefore(c, fr.firstChild);
+  }
+
 
   /* ─────────────────────────── apertura ─────────────────────────── */
   var apHecha = false;
@@ -245,14 +300,16 @@
       '<div class="pp-ap-kick">' + esc(t('apKick', 'Una invitación')) + '<i>' + esc(t('apKick2', 'para ti')) + '</i></div>' +
       '<div class="pp-escena">' +
         '<div class="pp-pase-atras"></div>' +
-        '<div class="pp-libro"><img alt="" src="' + IMG.pasaporte + '"><div class="pp-nom">' + esc(nombre()) + '</div></div>' +
+        '<div class="pp-libro"><img alt="" style="width:100%;height:100%;display:block" src="' + IMG.pasaporte + '"><div class="pp-nom">' + esc(nombre()) + '</div></div>' +
         '<div class="pp-hilo"></div>' +
-        '<img class="pp-avion" alt="" src="' + IMG.avion + '">' +
+        '<img class="pp-avion" alt="" style="position:absolute;width:30%" src="' + IMG.avion + '">' +
         '<canvas></canvas>' +
       '</div>' +
       '<div class="pp-toca">' + esc(t('apToca', 'Toca el avión para despegar')) + '</div>';
     document.body.appendChild(ap);
     ubicar(ap);
+    [120, 400, 1200, 2500].forEach(function (ms) { setTimeout(function () { if (!ap.classList.contains('vuela')) ubicar(ap); }, ms); });
+    window.addEventListener('resize', function () { if (!ap.classList.contains('vuela')) ubicar(ap); });
     var abierto = false;
     ap.addEventListener('click', function () {
       if (abierto) { cerrar(ap); return; }
@@ -270,7 +327,10 @@
   function ubicar(ap) {
     var card = $('.pp-pase'), vw = window.innerWidth, vh = window.innerHeight;
     var r = card ? card.getBoundingClientRect() : { left: vw * 0.12, top: vh * 0.15, width: vw * 0.76, height: vh * 0.68 };
-    var W = r.width * 1.02, Hh = W * 819 / 598, L = r.left - r.width * 0.01, T = r.top + 30;
+    /* el pasaporte entra SIEMPRE en la pantalla (iPhone con barras: ~660 px de alto) */
+    var W = Math.min(r.width * 1.02, vw * 0.84, (vh * 0.68) * 598 / 819), Hh = W * 819 / 598;
+    var L = r.left + r.width / 2 - W / 2, T = Math.max(r.top + 30, 70);
+    if (T + Hh > vh - 50) T = Math.max(60, vh - 50 - Hh);
     var atr = ap.querySelector('.pp-pase-atras'), lib = ap.querySelector('.pp-libro'), hi = ap.querySelector('.pp-hilo'), av = ap.querySelector('.pp-avion'), k = ap.querySelector('.pp-ap-kick');
     atr.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;clip-path:inset(0 0 ' + Math.max(0, r.height - (T - r.top) - Hh + 18) + 'px 0 round 12px 12px 0 0)';
     lib.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + W + 'px;height:' + Hh + 'px';
@@ -373,7 +433,7 @@
     var s = $('section.pp-vent');
     if (!s) {
       s = document.createElement('section'); s.className = 'sec pp-vent';
-      s.innerHTML = '<img class="pp-v-img" alt="" src="' + IMG.ventana + '"><div class="pp-v-t"></div><div class="pp-cuenta"></div>' + rutaSvg();
+      s.innerHTML = '<div class="pp-v-box"><div class="pp-v-cielo"><i></i><i></i></div><img class="pp-v-img" alt="" src="' + IMG.ventana + '"></div><div class="pp-v-t"></div><div class="pp-cuenta"></div>' + rutaSvg();
       after.insertAdjacentElement('afterend', s);
       nube(s, IMG.nube1, 'width:140px;left:-30px;top:60%');
     }
@@ -390,31 +450,51 @@
     v.forEach(function (n, i) { var bb = box.children[i].firstChild; var tx = dos(n); if (bb.textContent !== tx) bb.textContent = tx; });
   }
 
+  /* «Datos del vuelo»: UN solo pase de abordar como el de la referencia (vuelo, fecha,
+     los horarios de cada momento en columnas, el destino y los dos botones). Las
+     tarjetas de cada evento quedan ocultas, pero sus botones se reusan. */
   function vuelo() {
     var evs = $$('.evento'); if (!evs.length) return;
-    var e = ev();
-    evs.forEach(function (box, i) {
-      var k = i + 1, tit = e['ev' + k + 't'] || '', sub = e['ev' + k + 'sub'] || '', dir = e['ev' + k + 'dir'] || '', fe = String(e['ev' + k + 'fecha'] || '');
-      var partes = fe.split('·'); var dia = (partes[0] || '').trim(), hora = (partes[1] || '').replace(/\s*h\s*$/i, '').trim();
-      var bd = box.querySelector('.bd'); if (!bd) return;
-      var fr = box.querySelector('.pp-ev-franja');
-      if (!fr) { fr = document.createElement('div'); fr.className = 'pp-ev-franja'; box.insertBefore(fr, box.firstChild); }
-      fr.textContent = (i === 0 ? t('vueloFranja', 'Datos del vuelo') + ' · ' : '') + tit;
-      var html =
-        '<div class="pp-ev-campos">' +
-          (i === 0 ? '<div class="pp-c3"><div class="pp-lab">Vuelo</div><div class="pp-val pp-gr">XV · <span style="font-family:Pinyon Script,cursive;color:' + ORO + '">' + esc(nombre()) + '</span></div></div>' : '') +
-          '<div class="pp-c3"><div class="pp-lab">Fecha</div><div class="pp-val">' + esc(dia) + '</div></div>' +
-          '<div><div class="pp-lab">' + esc(t('horaLab', 'Abordaje')) + '</div><div class="pp-val">' + esc(hora) + '</div></div>' +
-          '<div class="pp-c3"><div class="pp-lab">Destino</div><div class="pp-val pp-gr">' + esc(sub || dir.split(',')[0]) + '</div></div>' +
-        '</div><div class="pp-dir">' + esc(dir) + '</div>';
-      var c = bd.querySelector('.pp-ev-campos-w');
-      if (!c) { c = document.createElement('div'); c.className = 'pp-ev-campos-w'; bd.insertBefore(c, bd.firstChild); }
-      if (c.__h !== html) { c.__h = html; c.innerHTML = html; }
-      if (!box.querySelector('.pp-ev-pie')) { var p = document.createElement('div'); p.className = 'pp-ev-pie'; p.innerHTML = avionSvg(); box.appendChild(p); }
-    });
-    var sec = evs[0].closest('section');
-    if (sec && !sec.querySelector('.pp-ruta')) { var h = sec.querySelector('h2'); if (h) h.insertAdjacentHTML('beforebegin', rutaSvg()); }
-    if (sec) nube(sec, IMG.nube1, 'width:160px;left:-40px;top:20px');
+    var e = ev(), sec = evs[0].closest('section'); if (!sec) return;
+    var n = evs.length, items = [];
+    for (var k = 1; k <= n; k++) {
+      var fe = String(e['ev' + k + 'fecha'] || ''), pr = fe.split('·');
+      items.push({ t: e['ev' + k + 't'] || '', sub: e['ev' + k + 'sub'] || '', dir: e['ev' + k + 'dir'] || '', maps: e['ev' + k + 'maps'] || '',
+                   dia: (pr[0] || '').trim(), hora: (pr[1] || '').replace(/\s*h\s*$/i, '').trim() });
+    }
+    var dest = items[n - 1], lugar = t('lugar', '');
+    for (var q = 0; q < n; q++) if (lugar && (items[q].sub === lugar || items[q].dir.indexOf(lugar) === 0)) { dest = items[q]; break; }
+    var primero = items[0];
+    var otraDir = primero.dir && dest.dir && primero.dir.split(',')[0] !== dest.dir.split(',')[0];
+    var html =
+      '<div class="pp-vf">' + esc(t('vueloFranja', 'Datos del vuelo')) + '</div>' +
+      '<div class="pp-vb">' +
+        '<div class="pp-vr"><div class="pp-lab">Vuelo</div><div class="pp-val pp-gr">XV · <span class="pp-vn">' + esc(nombre()) + '</span></div></div>' +
+        '<div class="pp-vr"><div class="pp-lab">Fecha</div><div class="pp-val">' + esc(primero.dia || fechaLarga()) + '</div></div>' +
+        '<div class="pp-vr pp-vcols">' + items.map(function (x) { return '<div><div class="pp-lab">' + esc(String(x.t).split(/ de | del /i)[0]) + '</div><div class="pp-val">' + esc(x.hora) + '</div></div>'; }).join('') + '</div>' +
+        '<div class="pp-vr pp-vsin"><div class="pp-lab">Destino</div><div class="pp-val pp-gr">' + esc(lugar || dest.sub || dest.dir.split(',')[0]) + '</div><div class="pp-dir">' + esc(dest.dir) + '</div></div>' +
+        (otraDir ? '<div class="pp-votra">' + esc(String(primero.t).split(/ de | del /i)[0]) + ': ' + esc(primero.sub || primero.dir.split(',')[0]) + '</div>' : '') +
+        '<div class="pp-vbtn"></div>' +
+      '</div>' +
+      '<div class="pp-vpie">' + avionSvg() + '</div>';
+    var w = sec.querySelector('.pp-vuelo');
+    if (!w) { w = document.createElement('div'); w.className = 'pp-vuelo'; evs[0].insertAdjacentElement('beforebegin', w); }
+    if (w.__h !== html) {
+      w.__h = html; w.innerHTML = html;
+      var bx = w.querySelector('.pp-vbtn');
+      var mk = function (txt, href) { var a = document.createElement('a'); a.className = 'btn pp-vb-btn'; a.target = '_blank'; a.rel = 'noopener'; a.href = href; a.textContent = txt; bx.appendChild(a); };
+      if (dest.maps) mk(t('vueloMapa', 'Cómo llegar'), dest.maps);
+      /* «Guardar en mi calendario»: el mismo botón «Agendar» del evento, clonado */
+      var ag = [].slice.call(evs[0].querySelectorAll('.btnrow > *')).filter(function (x) { return /agend|calend/i.test(x.textContent); })[0];
+      if (ag) {
+        mk(t('vueloCal', 'Guardar en mi calendario'), ag.getAttribute('href') || '#');
+        var cal = bx.lastChild;
+        cal.addEventListener('click', function (ev2) { var h2 = ag.getAttribute('href'); if (h2 && h2 !== '#') cal.href = h2; else { ev2.preventDefault(); ag.click(); } });
+      }
+      if (otraDir && primero.maps) mk(t('vueloMapa1', 'Cómo llegar a la ' + String(primero.t || 'ceremonia').split(/ de | del /i)[0].toLowerCase()), primero.maps);
+    }
+    if (!sec.querySelector('.pp-ruta')) { var h = sec.querySelector('h2'); if (h) h.insertAdjacentHTML('beforebegin', rutaSvg()); }
+    nube(sec, IMG.nube1, 'width:160px;left:-40px;top:20px');
   }
 
   function equipaje() {
@@ -515,7 +595,8 @@
     var r = document.documentElement; if (!r.hasAttribute('data-pasaporte')) return;
     r.removeAttribute('data-pasaporte');
     var hj = document.getElementById(HOJA_ID); if (hj) hj.remove();
-    $$('.pp-pase,.pp-carta,.pp-vent,.pp-equipaje,.pp-regalo,.pp-evento-num,.pp-fin,.pp-ev-franja,.pp-ev-campos-w,.pp-ev-pie,.pp-toca-fotos,.pp-checkin-sub,.pp-ruta,.pp-nube').forEach(function (x) { x.remove(); });
+    $$('.pp-vuelo,.pp-pase,.pp-carta,.pp-vent,.pp-equipaje,.pp-regalo,.pp-evento-num,.pp-fin,.pp-ev-franja,.pp-ev-campos-w,.pp-ev-pie,.pp-toca-fotos,.pp-checkin-sub,.pp-ruta,.pp-nube').forEach(function (x) { x.remove(); });
+    var pc = document.getElementById('pp-cielo'); if (pc) pc.remove();
     $$('[data-pp-personas]').forEach(function (x) { x.removeAttribute('data-pp-personas'); });
     $$('[data-pp-verde]').forEach(function (x) { x.removeAttribute('data-pp-verde'); x.removeAttribute('data-banda-propia'); });
     desforzar();
@@ -523,8 +604,9 @@
   function pintar() {
     if (!on()) { apagar(); return; }
     var r = document.documentElement; r.setAttribute('data-pasaporte', '');
+    if (!document.getElementById('pp-fuentes')) { var lk = document.createElement('link'); lk.id = 'pp-fuentes'; lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap'; document.head.appendChild(lk); }
     if (!document.getElementById(HOJA_ID)) { var st = document.createElement('style'); st.id = HOJA_ID; st.textContent = css(); document.head.appendChild(st); }
-    var pasos = [portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar];
+    var pasos = [cieloFondo, portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar];
     pasos.forEach(function (f) { try { f(); } catch (e) { try { console.warn('[pasaporte]', f.name, e); } catch (x) {} } });
   }
   window.INVPASAPORTE = { pintar: pintar, IMG: IMG };
