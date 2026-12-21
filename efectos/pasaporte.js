@@ -170,6 +170,7 @@
       '.pp-vent .pp-v-t{font-family:"Pinyon Script",cursive;font-size:42px;margin:16px 0 10px;color:'+ORO+'}',
       '.pp-cuenta{display:flex;justify-content:center;gap:8px}',
       '.pp-cuenta div{background:'+BOTON+';color:#fff;width:62px;padding:9px 0 7px;border-radius:4px}',
+      H + '.pp-cuenta div b, ' + H + '.pp-cuenta div span{color:#fff !important;-webkit-text-fill-color:#fff !important}',
       '.pp-cuenta b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;line-height:1}',
       '.pp-cuenta span{font-family:Montserrat,sans-serif;font-size:7.5px;letter-spacing:.22em;text-transform:uppercase}',
 
