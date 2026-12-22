@@ -138,7 +138,10 @@
       '.pp-carta .pp-c-firma{font-family:"Pinyon Script",cursive;font-size:28px;color:var(--pp-oro);margin:6px 0 10px}',
       '.pp-carta .pp-c-rel{font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;margin-top:10px}',
       '.pp-carta .pp-c-nm{font-style:italic;font-size:16px}',
-      '.pp-carta .pp-c-flores{height:150px;margin:12px -22px 0;background:url(' + IMG.silvestres + ') center bottom/100% auto no-repeat}',
+      /* las flores no se cortan contra el borde: se desvanecen abajo y a los costados, dentro del marco */
+      '.pp-carta .pp-c-flores{height:150px;margin:12px -6px 14px;background:url(' + IMG.silvestres + ') center 70%/108% auto no-repeat;' +
+        '-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 96%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;' +
+        'mask-image:linear-gradient(to bottom,#000 50%,transparent 96%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}',
       '.pp-carta svg{width:26px;height:26px;color:var(--pp-oro)}',
       /* la sección de personas ya va dentro de la carta */
       H + 'section.sec[data-pp-personas]{display:none !important}',
