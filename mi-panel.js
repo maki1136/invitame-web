@@ -753,6 +753,10 @@
           '<div><label>Personas</label><input type="number" id="ep-personas" min="1" max="30"></div>'+
           '<div><label>Número de mesa</label><input type="text" id="ep-mesa" placeholder="—"></div>'+
         '</div>'+
+        /* ★ 22/12 (Jazmín, carolina-y-gustavo-2: «que todos los invitados confirmados
+           aparezcan 2»): cuántos vienen de los que YA confirmaron, corregible a mano. */
+        (e2==='si' ? '<label>Confirmados que vienen</label><input type="number" id="ep-vienen" min="1" max="30">'+
+          '<div class="hint">Lo que contestó el invitado al confirmar. Cámbialo si te avisaron que son más o menos.</div>' : '')+
         '<label>WhatsApp</label><input type="tel" id="ep-tel" placeholder="52 999 123 4567">'+
         '<label>Cantidad de usos</label><input type="number" id="ep-usos" min="1" max="30">'+
         '<div class="hint">Cuántas veces se puede escanear su QR en la puerta. Ya usó '+usados+'.</div>'+
@@ -774,6 +778,7 @@
     q('#ep-mesa').value=nombreMesa(mesaDe(g))||'';
     q('#ep-tel').value=g.tel||'';
     q('#ep-usos').value=max||1;
+    if(q('#ep-vienen')) q('#ep-vienen').value=personasDe(g)||1;
     q('#ep-desc').value=g.restriccion||'';
     q('#ep-msj').value=g.notaNovios||'';
     /* si las personas y los usos eran iguales, se mueven juntos (como al crear) */
@@ -823,6 +828,7 @@
     const desc=q('#ep-desc').value.trim(), msj=q('#ep-msj').value.trim();
     if(desc!==(g.restriccion||'')) datos.desc=desc;
     if(msj!==(g.notaNovios||'')) datos.mensaje=msj;
+    if(q('#ep-vienen')){ const v=Math.max(1,Math.min(30,parseInt(q('#ep-vienen').value,10)||1)); if(v!==personasDe(g)) datos.rsvpPersonas=v; }
     const mesaNueva=q('#ep-mesa').value.trim(), mesaAntes=nombreMesa(mesaDe(g))||'';
     btn.disabled=true; btn.textContent='Guardando…'; err.textContent='';
     try{
@@ -830,7 +836,7 @@
         const r=await fetch('/pase-datos.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});
         const j=await r.json().catch(()=>({}));
         if(!j.ok) throw new Error(j.error||'http'+r.status);
-        ['nombre','pases','usosMax','usos','tel','restriccion','notaNovios'].forEach(k=>{ if(k in j) g[k]=j[k]; });
+        ['nombre','pases','usosMax','usos','tel','restriccion','notaNovios','rsvpPersonas'].forEach(k=>{ if(k in j) g[k]=j[k]; });
       }
       if(mesaNueva!==mesaAntes){
         let ms=mesasDe().slice(), destino='';
