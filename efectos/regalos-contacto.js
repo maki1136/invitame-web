@@ -4,6 +4,7 @@
    Campos (panel REGALOS → «Botones de contacto»):
      reg_wa_n / reg_wa     → botón que abre WhatsApp con ese número
      reg_mail_n / reg_mail → botón que abre el correo (mailto:)
+     reg_otro2_n / reg_otro2_u, reg_otro3_n / reg_otro3_u → dos tiendas libres más (22/12, Ema)
    Van junto a los botones de las tiendas (#reg-btns).
    ⚠️ Vacíos NO HACEN NADA: ninguna invitación entregada cambia.
    ============================================================================ */
@@ -20,6 +21,12 @@
     var mail = String(ev.reg_mail || '').trim();
     if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(mail)) mail = '';
     var html = '';
+    /* 22/12: tiendas libres extra (reg_otro2_*, reg_otro3_*), opt-in: vacías no dibujan nada */
+    [2, 3].forEach(function (k) {
+      var u = String(ev['reg_otro' + k + '_u'] || '').trim();
+      if (!/^https?:\/\//i.test(u)) return;
+      html += '<a class="reg-contacto reg-tienda-extra" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(String(ev['reg_otro' + k + '_n'] || '').trim() || 'Mesa de regalos') + '</a>';
+    });
     if (tel.length >= 8) html += '<a class="reg-contacto" href="https://wa.me/' + tel + '" target="_blank" rel="noopener">' + esc(String(ev.reg_wa_n || '').trim() || 'Escribir por WhatsApp') + '</a>';
     if (mail) html += '<a class="reg-contacto" href="mailto:' + esc(mail) + '">' + esc(String(ev.reg_mail_n || '').trim() || 'Enviar un correo') + '</a>';
     var rs = document.querySelector('[data-sec="regalos"]');
