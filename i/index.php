@@ -1126,6 +1126,37 @@ if ($leyoEvento && isset($data['fields']['fx']['mapValue']['fields']['entradaIma
   }
 }
 
+/* ★ 21/12/2026 — APERTURA DE LA TEMÁTICA PASAPORTE DESDE EL SERVIDOR (Maki, valentina-pasaporte-mis15:
+   «el sobre está puesto con una invitación de 15 atrás del libro… se va superponiendo. No se tiene
+   que ver nada atrás, el sobre tiene que aparecer de una»). El pasaporte la armaba
+   /efectos/pasaporte.js recién al cargar los efectos y en ese rato se veía el sobre de la plataforma.
+   Igual que la entrada con imagen: sale escrita en el HTML desde el primer cuadro, con su hoja
+   /efectos/pasaporte-apertura.css adentro; el módulo la encuentra hecha y le engancha el toque.
+   Opt-in: fx.pasaporte.on. */
+if ($leyoEvento && isset($data['fields']['fx']['mapValue']['fields']['pasaporte']['mapValue']['fields']) && !isset($_GET['preview']) && !isset($_GET['chequeo'])) {
+  $ppF = $data['fields']['fx']['mapValue']['fields']['pasaporte']['mapValue']['fields'];
+  $ppOn = isset($ppF['on']['booleanValue']) && $ppF['on']['booleanValue'] === true;
+  $ppCss = $ppOn ? @file_get_contents(dirname(__DIR__) . '/efectos/pasaporte-apertura.css') : false;
+  if ($ppOn && $ppCss !== false) {
+    $ppTx = function ($k, $def) use ($ppF) { $v = isset($ppF[$k]['stringValue']) ? trim($ppF[$k]['stringValue']) : ''; return htmlspecialchars($v !== '' ? $v : $def, ENT_QUOTES, 'UTF-8'); };
+    $ppNom = htmlspecialchars($nom1 !== '' ? $nom1 : '', ENT_QUOTES, 'UTF-8');
+    $ppCL = 'https://res.cloudinary.com/oc8cgqt4/image/upload/';
+    $ppHtml = '<div id="pp-ap" role="button" aria-label="Abrir la invitación" onclick="window.__ppPend=1"><div class="pp-escena">'
+      . '<div class="pp-ap-kick">' . $ppTx('apKick', 'Una invitación') . '<i>' . $ppTx('apKick2', 'para ti') . '</i></div>'
+      . '<div class="pp-pase-atras"></div>'
+      . '<div class="pp-libro"><img alt="" src="' . $ppCL . 'f_auto,q_auto,w_700/invitame/pasaporte/png-pasaporte-1.png"><div class="pp-nom">' . $ppNom . '</div></div>'
+      . '<div class="pp-hilo"></div>'
+      . '<img class="pp-avion" alt="" src="' . $ppCL . 'f_auto,q_auto,w_260/invitame/pasaporte/png-avion-1.png">'
+      . '<div class="pp-toca">' . $ppTx('apToca', 'Toca el avión para despegar') . '</div>'
+      . '</div></div><script>document.documentElement.classList.add("pp-con-ap")</script>';
+    $ppHead = '<link rel="preload" as="image" href="' . $ppCL . 'f_auto,q_auto,w_700/invitame/pasaporte/png-pasaporte-1.png">'
+      . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Montserrat:wght@500&display=swap">'
+      . '<style id="pp-ap-css">' . $ppCss . '</style>';
+    $tpl = str_replace('</head>', $ppHead . '</head>', $tpl);
+    $tpl = preg_replace_callback('~<body([^>]*)>~i', function ($m) use ($ppHtml) { return '<body' . $m[1] . '>' . $ppHtml; }, $tpl, 1);
+  }
+}
+
 /* ★ 6/11/2026 — EL PASE DE «HUGO Y LUCÍA» EN EL LINK DE UN INVITADO.
    Jazmín (citlalli-y-hedwin-jesus): «le mandé el link a la familia Zavala y
    sale el pase de Hugo y Lucía… al rato ya está correcto».

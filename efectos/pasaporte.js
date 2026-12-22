@@ -38,8 +38,8 @@
     sobre:     CL + 'f_auto,q_auto,w_720/invitame/pasaporte/png-sobre-1.png',
     ventana:   CL + 'f_auto,q_auto,w_620/invitame/pasaporte/png-ventana-1.png',
     marmol:    CL + 'f_auto,q_auto,w_900/invitame/pasaporte/marmol-a-1.jpg',
-    guirnalda: CL + 'c_crop,y_540,h_290,w_768,x_0/f_auto,q_auto,w_700/invitame/pasaporte/guirnalda-a-1.jpg',
-    silvestres:CL + 'c_crop,y_600,h_776,w_768,x_0/f_auto,q_auto,w_700/invitame/pasaporte/silvestres-a-1.jpg',
+    guirnalda: CL + 'f_auto,q_auto,w_700/invitame/pasaporte/png-guirnalda-1.png',
+    silvestres:CL + 'f_auto,q_auto,w_760/invitame/pasaporte/png-silvestres-1.png',
     cielo:     CL + 'f_auto,q_auto,w_760/invitame/pasaporte/cielo-2.jpg',
     nube1:     CL + 'f_auto,q_auto,w_420/invitame/pasaporte/png-nube0-1.png',
     nube3:     CL + 'f_auto,q_auto,w_420/invitame/pasaporte/png-nube1-1.png',
@@ -92,8 +92,8 @@
       H + 'body .sec .btn, ' + H + 'body .sec a.btn, ' + H + 'body .sec button.btn, ' + H + 'body .evento .btnrow > *, ' + H + 'body #reg-btns a, ' + H + 'body .sec a.wsp, ' + H + 'body .tv-btn, ' + H + 'body #filtro-abrir, ' + H + 'body #gal-entrar, ' + H + 'body .sec .si-como button{background:var(--pp-rosa2) !important;color:#fff !important;border:0 !important;border-radius:6px !important;font-family:Montserrat,sans-serif !important;font-size:11px !important;letter-spacing:.18em !important;text-transform:uppercase !important;box-shadow:0 6px 14px rgba(207,109,139,.25) !important}',
 
       /* nubes y avioncitos sueltos */
-      '.pp-nube{position:absolute;pointer-events:none;opacity:.9;z-index:0;animation:ppDeriva 11s ease-in-out infinite alternate}',
-      '@keyframes ppDeriva{from{transform:translateX(-26px)}to{transform:translateX(34px)}}',
+      '.pp-nube{position:absolute;pointer-events:none;opacity:.9;z-index:0;animation:ppDeriva 9s ease-in-out infinite alternate}',
+      '@keyframes ppDeriva{from{transform:translateX(-60px)}to{transform:translateX(70px)}}',
       /* el cielo de atrás: nubes que cruzan y un avioncito que pasa cada tanto (detrás de todo) */
       '#pp-cielo{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}',
       '#pp-cielo .pc-n{position:absolute;left:0;opacity:.75;will-change:transform;animation:ppCruza linear infinite}',
@@ -107,26 +107,6 @@
       H + '.sec > *{position:relative;z-index:1}',
 
       /* ───── APERTURA ───── */
-      '#pp-ap{position:fixed;inset:0;z-index:300;background:#f7e9e6 url(' + IMG.marmol + ') center/cover;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .9s ease}',
-      '#pp-ap.fuera{opacity:0;pointer-events:none}',
-      '#pp-ap .pp-ap-kick{position:absolute;left:0;right:0;text-align:center;color:var(--pp-tinta);font-family:Montserrat,sans-serif;font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;transition:opacity .6s}',
-      '#pp-ap .pp-ap-kick i{display:block;font-family:"Pinyon Script",cursive;font-style:normal;text-transform:none;letter-spacing:0;font-size:30px;color:var(--pp-oro);margin-top:4px}',
-      '#pp-ap .pp-escena{position:absolute;inset:0}',
-      '#pp-ap .pp-pase-atras{position:absolute;background:var(--pp-crema);border-radius:12px;box-shadow:0 10px 30px rgba(120,60,70,.16);overflow:hidden;transition:clip-path 1.25s cubic-bezier(.55,.05,.4,1)}',
-      '#pp-ap .pp-pase-atras:before{content:"";position:absolute;left:0;right:0;top:0;height:27px;background:var(--pp-rosa)}',
-      '#pp-ap.baja .pp-pase-atras{clip-path:inset(0 0 0 0 round 12px) !important}',
-      '#pp-ap .pp-libro{position:absolute;transition:transform 1.25s cubic-bezier(.55,.05,.4,1)}',
-      '#pp-ap .pp-libro img{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 22px rgba(110,50,60,.25))}',
-      '#pp-ap .pp-libro .pp-nom{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-family:"Pinyon Script",cursive;font-size:clamp(40px,13vw,58px);line-height:1;background:linear-gradient(100deg,#b08040,#f1d9a0 40%,#c39b58 60%,#e9cc8e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(90,40,20,.25))}',
-      '#pp-ap .pp-hilo{position:absolute;height:2px;background:linear-gradient(90deg,#b8914e,#f0d79e,#b8914e);box-shadow:0 1px 1px rgba(80,40,20,.3);transition:opacity .5s,transform .6s}',
-      '#pp-ap .pp-avion{position:absolute;filter:drop-shadow(0 6px 6px rgba(90,40,30,.35));transition:transform 1.6s cubic-bezier(.45,0,.25,1),opacity .4s 1.3s;will-change:transform}',
-      '#pp-ap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}',
-      '#pp-ap .pp-toca{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--pp-rosa2);animation:ppLat 1.8s ease-in-out infinite}',
-      '@keyframes ppLat{0%,100%{opacity:.45}50%{opacity:1}}',
-      '#pp-ap.vuela .pp-avion{transform:translate(230%,-420%) rotate(10deg) scale(.6)}',
-      '#pp-ap.vuela .pp-hilo{opacity:0;transform:scaleX(.2)}',
-      '#pp-ap.vuela .pp-toca,#pp-ap.vuela .pp-ap-kick{opacity:0;animation:none}',
-      '#pp-ap.baja .pp-libro{transform:translateY(118%)}',
 
       /* ───── PORTADA = PASE DE ABORDAR ───── */
       H + 'section.portada{background:transparent !important;min-height:100vh;display:flex;align-items:center;justify-content:center}',
@@ -144,7 +124,7 @@
       '.pp-pase .pp-corte{position:relative;margin:12px 0 0;border-top:1.5px dashed #e3cfc8;height:0}',
       '.pp-pase .pp-corte:before,.pp-pase .pp-corte:after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#f3dedb}',
       '.pp-pase .pp-corte:before{left:-9px}.pp-pase .pp-corte:after{right:-9px}',
-      '.pp-pase .pp-talon{position:relative;height:84px;background:url(' + IMG.guirnalda + ') center 62%/64% auto no-repeat;mix-blend-mode:multiply;opacity:.9}',
+      '.pp-pase .pp-talon{position:relative;height:86px;background:url(' + IMG.guirnalda + ') center 64%/70% auto no-repeat}',
       '.pp-pase .pp-talon svg{position:absolute;right:22%;top:8px;width:20px;height:20px;color:var(--pp-oro)}',
       '.pp-pase .pp-in{opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}',
       '.pp-pase.vivo .pp-in{opacity:1;transform:none}',
@@ -158,7 +138,7 @@
       '.pp-carta .pp-c-firma{font-family:"Pinyon Script",cursive;font-size:28px;color:var(--pp-oro);margin:6px 0 10px}',
       '.pp-carta .pp-c-rel{font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;margin-top:10px}',
       '.pp-carta .pp-c-nm{font-style:italic;font-size:16px}',
-      '.pp-carta .pp-c-flores{height:120px;margin:10px -22px 0;background:url(' + IMG.silvestres + ') center bottom/100% auto no-repeat;mix-blend-mode:multiply}',
+      '.pp-carta .pp-c-flores{height:150px;margin:12px -22px 0;background:url(' + IMG.silvestres + ') center bottom/100% auto no-repeat}',
       '.pp-carta svg{width:26px;height:26px;color:var(--pp-oro)}',
       /* la sección de personas ya va dentro de la carta */
       H + 'section.sec[data-pp-personas]{display:none !important}',
@@ -177,10 +157,11 @@
       '.pp-vent .pp-v-box{position:relative;width:min(58vw,250px);margin:0 auto}',
       '.pp-vent .pp-v-img{width:100%;display:block;position:relative;z-index:2;filter:drop-shadow(0 12px 20px rgba(90,40,50,.18))}',
       /* adentro de la ventanilla pasan las nubes (va encima del cielo de la foto, debajo del borde) */
-      '.pp-vent .pp-v-cielo{position:absolute;z-index:3;left:17.5%;top:18.5%;width:63%;height:65%;border-radius:44%/30%;overflow:hidden;background:url(' + IMG.cielo + ') 0 50%/auto 100% repeat-x;animation:ppCielo 22s linear infinite;box-shadow:inset 0 0 18px rgba(120,80,90,.35)}',
-      '.pp-vent .pp-v-cielo i{position:absolute;width:70%;height:30%;top:30%;left:0;background:url(' + IMG.nube3 + ') center/contain no-repeat;opacity:.9;animation:ppNubeV 6s linear infinite}',
-      '.pp-vent .pp-v-cielo i + i{top:58%;width:55%;animation-duration:9s;animation-delay:-4s}',
-      '@keyframes ppCielo{from{background-position:0 50%}to{background-position:-760px 50%}}',
+      '.pp-vent .pp-v-cielo{position:absolute;z-index:3;left:17.5%;top:18.5%;width:63%;height:65%;border-radius:44%/30%;overflow:hidden;box-shadow:inset 0 0 18px rgba(120,80,90,.35)}',
+      '.pp-vent .pp-v-cielo b{position:absolute;left:0;top:0;height:100%;width:400%;background:url(' + IMG.cielo + ') 0 0/25% 100% repeat-x;animation:ppCielo 7s linear infinite}',
+      '.pp-vent .pp-v-cielo i{position:absolute;width:70%;height:30%;top:30%;left:0;background:url(' + IMG.nube3 + ') center/contain no-repeat;opacity:.95;animation:ppNubeV 3.6s linear infinite}',
+      '.pp-vent .pp-v-cielo i + i{top:58%;width:55%;animation-duration:5.2s;animation-delay:-2s}',
+      '@keyframes ppCielo{from{transform:translateX(0)}to{transform:translateX(-25%)}}',
       '@keyframes ppNubeV{from{transform:translateX(150%)}to{transform:translateX(-160%)}}',
       '.pp-vent .pp-v-t{font-family:"Pinyon Script",cursive;font-size:42px;margin:16px 0 10px;color:'+ORO+'}',
       '.pp-cuenta{display:flex;justify-content:center;gap:8px}',
@@ -206,7 +187,7 @@
       '.pp-vuelo .pp-votra{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13.5px;color:#6c595b;margin:-2px 0 10px}',
       '.pp-vuelo .pp-vbtn{display:flex;flex-direction:column;gap:9px;margin:6px 0 6px}',
       '.pp-vuelo .pp-vb-btn{display:block;text-align:center;padding:12px 10px !important;text-decoration:none}',
-      '.pp-vuelo .pp-vpie{position:relative;height:74px;border-top:1.5px dashed #e3cfc8;background:url(' + IMG.guirnalda + ') 92% 70%/46% auto no-repeat;mix-blend-mode:multiply}',
+      '.pp-vuelo .pp-vpie{position:relative;height:74px;border-top:1.5px dashed #e3cfc8;background:url(' + IMG.guirnalda + ') 90% 62%/50% auto no-repeat}',
       '.pp-vuelo .pp-vpie:before,.pp-vuelo .pp-vpie:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#f3dedb}',
       '.pp-vuelo .pp-vpie:before{left:-10px}.pp-vuelo .pp-vpie:after{right:-10px}',
       '.pp-vuelo .pp-vpie svg{position:absolute;left:26px;top:24px;width:22px;height:22px;color:'+ORO+'}',
@@ -222,15 +203,17 @@
       H + '.evento .pp-val.pp-gr{font-size:22px}',
       H + '.evento .sub, ' + H + '.evento .addr{display:none !important}',
       H + '.evento .pp-dir{font-family:"Cormorant Garamond",serif;font-size:13.5px;color:#6c595b;margin-top:-6px}',
-      H + '.evento .pp-ev-pie{position:relative;height:60px;margin:6px -20px -10px;border-top:1.5px dashed #e3cfc8;background:url(' + IMG.guirnalda + ') 80% 70%/70% auto no-repeat;mix-blend-mode:multiply}',
+      H + '.evento .pp-ev-pie{position:relative;height:60px;margin:6px -20px -10px;border-top:1.5px dashed #e3cfc8;background:url(' + IMG.guirnalda + ') 86% 62%/52% auto no-repeat}',
       H + '.evento .pp-ev-pie svg{position:absolute;left:24px;top:18px;width:20px;height:20px;color:var(--pp-oro)}',
 
       /* ───── VESTIMENTA = TU EQUIPAJE ───── */
       '.pp-equipaje{position:relative;width:min(56vw,230px);margin:6px auto 14px}',
-      '.pp-equipaje img{width:100%;display:block;filter:drop-shadow(0 12px 18px rgba(90,40,50,.2));transform-origin:50% 2%;animation:ppMece 5s ease-in-out infinite}',
+      '.pp-equipaje .pp-eq-m{position:relative;transform-origin:50% 2%;animation:ppMece 5s ease-in-out infinite}',
+      '.pp-equipaje img{width:100%;display:block;filter:drop-shadow(0 12px 18px rgba(90,40,50,.2))}',
       '@keyframes ppMece{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}',
-      '.pp-equipaje .pp-eq-txt{position:absolute;left:18%;right:18%;top:56%;transform:translateY(-50%);text-align:center;animation:ppMece 5s ease-in-out infinite;transform-origin:50% -120%}',
-      '.pp-equipaje .pp-eq-k{font-family:Montserrat,sans-serif;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:var(--pp-tinta)}',
+      /* el texto va DENTRO de la ventanita de la etiqueta (23 %–81 % de ancho, 55 %–91 % de alto) y se mece con ella */
+      '.pp-equipaje .pp-eq-txt{position:absolute;left:26%;right:22%;top:73%;transform:translateY(-50%);text-align:center}',
+      '.pp-equipaje .pp-eq-k{font-family:Montserrat,sans-serif;font-size:6.5px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:var(--pp-tinta)}',
       '.pp-equipaje .pp-eq-v{font-family:"Cormorant Garamond",serif;font-size:21px;color:#4f4244;margin-top:2px;line-height:1.1}',
 
       /* ───── REGALOS = SOBRE CON LACRE ───── */
@@ -289,59 +272,53 @@
 
   /* ─────────────────────────── apertura ─────────────────────────── */
   var apHecha = false;
-  function apertura() {
-    if (apHecha || $('#pp-ap')) return;
-    if (/[?&](preview|chequeo)=1/.test(location.search) && !/[?&]ppap=1/.test(location.search)) { apHecha = true; return; }
-    var env = document.getElementById('env');
-    if (!env || env.classList.contains('gone') || getComputedStyle(env).display === 'none') { apHecha = true; return; }
-    apHecha = true;
-    var ap = document.createElement('div'); ap.id = 'pp-ap';
-    ap.innerHTML =
-      '<div class="pp-ap-kick">' + esc(t('apKick', 'Una invitación')) + '<i>' + esc(t('apKick2', 'para ti')) + '</i></div>' +
-      '<div class="pp-escena">' +
+  var CSS_AP = '/efectos/pasaporte-apertura.css';
+  /* el mismo HTML que escribe i/index.php: si el servidor ya la puso, se la usa
+     tal cual; si no (otra página), se arma igual. Se ubica sólo con CSS. */
+  function apHtml() {
+    return '<div class="pp-escena">' +
+        '<div class="pp-ap-kick">' + esc(t('apKick', 'Una invitación')) + '<i>' + esc(t('apKick2', 'para ti')) + '</i></div>' +
         '<div class="pp-pase-atras"></div>' +
-        '<div class="pp-libro"><img alt="" style="width:100%;height:100%;display:block" src="' + IMG.pasaporte + '"><div class="pp-nom">' + esc(nombre()) + '</div></div>' +
+        '<div class="pp-libro"><img alt="" src="' + IMG.pasaporte + '"><div class="pp-nom">' + esc(nombre()) + '</div></div>' +
         '<div class="pp-hilo"></div>' +
-        '<img class="pp-avion" alt="" style="position:absolute;width:30%" src="' + IMG.avion + '">' +
-        '<canvas></canvas>' +
-      '</div>' +
-      '<div class="pp-toca">' + esc(t('apToca', 'Toca el avión para despegar')) + '</div>';
-    document.body.appendChild(ap);
-    ubicar(ap);
-    [120, 400, 1200, 2500].forEach(function (ms) { setTimeout(function () { if (!ap.classList.contains('vuela')) ubicar(ap); }, ms); });
-    window.addEventListener('resize', function () { if (!ap.classList.contains('vuela')) ubicar(ap); });
+        '<img class="pp-avion" alt="" src="' + IMG.avion + '">' +
+        '<div class="pp-toca">' + esc(t('apToca', 'Toca el avión para despegar')) + '</div>' +
+      '</div><canvas></canvas>';
+  }
+  function apertura() {
+    if (apHecha) return;
+    var ap = document.getElementById('pp-ap');
+    if (!ap) {
+      if (/[?&](preview|chequeo)=1/.test(location.search) && !/[?&]ppap=1/.test(location.search)) { apHecha = true; return; }
+      var env = document.getElementById('env');
+      if (!env || env.classList.contains('gone') || getComputedStyle(env).display === 'none') { apHecha = true; return; }
+      if (!document.getElementById('pp-ap-css')) { var lk = document.createElement('link'); lk.id = 'pp-ap-css'; lk.rel = 'stylesheet'; lk.href = CSS_AP; document.head.appendChild(lk); }
+      ap = document.createElement('div'); ap.id = 'pp-ap'; ap.innerHTML = apHtml();
+      document.body.appendChild(ap);
+    } else {
+      var nm = ap.querySelector('.pp-nom'); if (nm && nm.textContent !== nombre()) nm.textContent = nombre();
+      if (!ap.querySelector('canvas')) ap.appendChild(document.createElement('canvas'));
+    }
+    apHecha = true;
+    document.documentElement.classList.add('pp-con-ap');
     var abierto = false;
-    ap.addEventListener('click', function () {
+    function abrir() {
       if (abierto) { cerrar(ap); return; }
       abierto = true;
-      /* abre el sobre de la plataforma por debajo: arranca la música y la invitación */
       try { var b = document.getElementById('btn-ingresar'); if (b) b.click(); else if (window.abrir) window.abrir(); } catch (e) {}
       estela(ap);
       requestAnimationFrame(function () { ap.classList.add('vuela'); });
-      setTimeout(function () { ap.classList.add('baja'); }, 1350);
-      setTimeout(function () { cerrar(ap); }, 2750);
-    });
-  }
-  /* el pase de atrás queda EXACTO donde va a estar el de la portada: al irse el
-     pasaporte, se cambia uno por el otro sin salto */
-  function ubicar(ap) {
-    var card = $('.pp-pase'), vw = window.innerWidth, vh = window.innerHeight;
-    var r = card ? card.getBoundingClientRect() : { left: vw * 0.12, top: vh * 0.15, width: vw * 0.76, height: vh * 0.68 };
-    /* el pasaporte entra SIEMPRE en la pantalla (iPhone con barras: ~660 px de alto) */
-    var W = Math.min(r.width * 1.02, vw * 0.84, (vh * 0.68) * 598 / 819), Hh = W * 819 / 598;
-    var L = r.left + r.width / 2 - W / 2, T = Math.max(r.top + 30, 70);
-    if (T + Hh > vh - 50) T = Math.max(60, vh - 50 - Hh);
-    var atr = ap.querySelector('.pp-pase-atras'), lib = ap.querySelector('.pp-libro'), hi = ap.querySelector('.pp-hilo'), av = ap.querySelector('.pp-avion'), k = ap.querySelector('.pp-ap-kick');
-    atr.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;clip-path:inset(0 0 ' + Math.max(0, r.height - (T - r.top) - Hh + 18) + 'px 0 round 12px 12px 0 0)';
-    lib.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + W + 'px;height:' + Hh + 'px';
-    hi.style.cssText = 'left:' + (L - 14) + 'px;width:' + (W + 28) + 'px;top:' + (T + Hh * 0.52) + 'px';
-    var aw = W * 0.34; av.style.cssText = 'width:' + aw + 'px;left:' + (L + W / 2 - aw / 2) + 'px;top:' + (T + Hh * 0.52 - aw * 0.52) + 'px';
-    k.style.top = Math.max(16, r.top - 74) + 'px';
+      setTimeout(function () { ap.classList.add('baja'); }, 1300);
+      setTimeout(function () { cerrar(ap); }, 2100);
+    }
+    ap.removeAttribute('onclick'); ap.addEventListener('click', abrir);
+    if (window.__ppPend) abrir();
   }
   function cerrar(ap) {
     if (ap.__c) return; ap.__c = true;
     var env = document.getElementById('env');
     try { if (env) { env.classList.add('gone'); env.style.display = 'none'; } document.body.classList.add('inv-open'); } catch (e) {}
+    document.documentElement.classList.remove('pp-con-ap');
     try { window.scrollTo(0, 0); } catch (e) {}
     var p = $('.pp-pase'); if (p) setTimeout(function () { p.classList.add('vivo'); }, 250);
     ap.classList.add('fuera');
@@ -433,7 +410,7 @@
     var s = $('section.pp-vent');
     if (!s) {
       s = document.createElement('section'); s.className = 'sec pp-vent';
-      s.innerHTML = '<div class="pp-v-box"><div class="pp-v-cielo"><i></i><i></i></div><img class="pp-v-img" alt="" src="' + IMG.ventana + '"></div><div class="pp-v-t"></div><div class="pp-cuenta"></div>' + rutaSvg();
+      s.innerHTML = '<div class="pp-v-box"><div class="pp-v-cielo"><b></b><i></i><i></i></div><img class="pp-v-img" alt="" src="' + IMG.ventana + '"></div><div class="pp-v-t"></div><div class="pp-cuenta"></div>' + rutaSvg();
       after.insertAdjacentElement('afterend', s);
       nube(s, IMG.nube1, 'width:140px;left:-30px;top:60%');
     }
@@ -504,7 +481,7 @@
     var w = sec.querySelector('.pp-equipaje');
     if (!w) {
       w = document.createElement('div'); w.className = 'pp-equipaje';
-      w.innerHTML = '<img alt="" src="' + IMG.etiqueta + '"><div class="pp-eq-txt"><div class="pp-eq-k"></div><div class="pp-eq-v"></div></div>';
+      w.innerHTML = '<div class="pp-eq-m"><img alt="" src="' + IMG.etiqueta + '"><div class="pp-eq-txt"><div class="pp-eq-k"></div><div class="pp-eq-v"></div></div></div>';
       h.insertAdjacentElement('afterend', w);
     }
     w.querySelector('.pp-eq-k').textContent = t('equipajeLab', 'Código de vestimenta');
@@ -606,7 +583,7 @@
     var r = document.documentElement; r.setAttribute('data-pasaporte', '');
     if (!document.getElementById('pp-fuentes')) { var lk = document.createElement('link'); lk.id = 'pp-fuentes'; lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap'; document.head.appendChild(lk); }
     if (!document.getElementById(HOJA_ID)) { var st = document.createElement('style'); st.id = HOJA_ID; st.textContent = css(); document.head.appendChild(st); }
-    var pasos = [cieloFondo, portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar];
+    var pasos = [cfg().cielo === true ? cieloFondo : function () {}, portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar];
     pasos.forEach(function (f) { try { f(); } catch (e) { try { console.warn('[pasaporte]', f.name, e); } catch (x) {} } });
   }
   window.INVPASAPORTE = { pintar: pintar, IMG: IMG };

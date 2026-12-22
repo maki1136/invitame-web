@@ -1,0 +1,39 @@
+/* ===== APERTURA DE LA TEMÁTICA PASAPORTE (21/12/2026) ========================
+   La usan DOS: i/index.php la escribe en el HTML desde el primer cuadro (así no
+   se ve ningún otro sobre detrás) y efectos/pasaporte.js la pide si no está.
+   Todo se ubica sólo con CSS: lo que pinta el servidor y lo que arma el módulo
+   quedan IDÉNTICOS y no hay salto. El pasaporte entra siempre en la pantalla.
+   ============================================================================ */
+#pp-ap{position:fixed;inset:0;z-index:2147483100;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:#f6e2df url(https://res.cloudinary.com/oc8cgqt4/image/upload/f_auto,q_auto,w_900/invitame/pasaporte/marmol-a-1.jpg) center/cover;
+  transition:opacity .9s ease}
+#pp-ap.fuera{opacity:0;pointer-events:none}
+#pp-ap .pp-escena{position:absolute;left:50%;top:52%;
+  width:min(76vw,330px,calc(66vh * 0.73),calc(66svh * 0.73));aspect-ratio:598/819;transform:translate(-50%,-50%)}
+#pp-ap .pp-ap-kick{position:absolute;left:-20%;right:-20%;bottom:calc(100% + 34px);text-align:center;color:#5e4b4e;
+  font:500 9.5px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;transition:opacity .6s}
+#pp-ap .pp-ap-kick i{display:block;font-family:"Pinyon Script",cursive;font-style:normal;text-transform:none;letter-spacing:0;font-size:30px;line-height:1.1;color:#8a6428;margin-top:4px}
+#pp-ap .pp-pase-atras{position:absolute;left:3%;right:3%;top:-7%;height:30%;background:#fdf8f1;border-radius:12px 12px 4px 4px;
+  box-shadow:0 6px 16px rgba(120,60,70,.14);overflow:hidden}
+#pp-ap .pp-pase-atras:before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:#a24a63}
+#pp-ap .pp-libro{position:absolute;inset:0;transition:transform 1.25s cubic-bezier(.55,.05,.4,1)}
+#pp-ap .pp-libro img{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 22px rgba(110,50,60,.25))}
+#pp-ap .pp-nom{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:"Pinyon Script",cursive;
+  font-size:clamp(34px,12vw,54px);line-height:1;color:#d9b56e;
+  background:linear-gradient(100deg,#b08040,#f1d9a0 40%,#c39b58 60%,#e9cc8e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(90,40,20,.25))}
+#pp-ap .pp-hilo{position:absolute;left:-5%;right:-5%;top:52%;height:2px;background:linear-gradient(90deg,#b8914e,#f0d79e,#b8914e);
+  box-shadow:0 1px 1px rgba(80,40,20,.3);transition:opacity .5s,transform .6s}
+#pp-ap .pp-avion{position:absolute;width:34%;left:33%;top:41%;filter:drop-shadow(0 6px 6px rgba(90,40,30,.35));
+  transition:transform 1.6s cubic-bezier(.45,0,.25,1),opacity .4s 1.3s;will-change:transform;animation:ppFlota 2.6s ease-in-out infinite}
+@keyframes ppFlota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
+#pp-ap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pp-ap .pp-toca{position:absolute;left:-20%;right:-20%;top:calc(100% + 26px);text-align:center;font:500 10px/1.4 Montserrat,Arial,sans-serif;
+  letter-spacing:.3em;text-transform:uppercase;color:#93405a;animation:ppLat 1.8s ease-in-out infinite}
+@keyframes ppLat{0%,100%{opacity:.45}50%{opacity:1}}
+#pp-ap.vuela .pp-avion{animation:none;transform:translate(230%,-420%) rotate(10deg) scale(.6)}
+#pp-ap.vuela .pp-hilo{opacity:0;transform:scaleX(.2)}
+#pp-ap.vuela .pp-toca,#pp-ap.vuela .pp-ap-kick{opacity:0;animation:none}
+#pp-ap.baja .pp-libro{transform:translateY(125%)}
+/* mientras está la apertura no se ve nada de atrás: ni el sobre de la plataforma ni el cartel de espera */
+html.pp-con-ap #env,html.pp-con-ap #iv-espera{visibility:hidden!important}
