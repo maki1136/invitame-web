@@ -127,6 +127,15 @@
     var fu = campo('reg_otro_u', 'Su link', 'https://…');
     hijos.push(fn, fu); caja.appendChild(fn); caja.appendChild(fu);
 
+    /* ★ 22/12 (Jazmín, Ema: «hay uno para colocar otra tienda pero esta persona
+       tiene 2 más»). Dos tiendas libres más. Las dibuja /efectos/regalos-contacto.js */
+    [['reg_otro2_n', 'Otra tienda más: cómo se llama', 'Ej: Swarovski'],
+     ['reg_otro2_u', 'Su link', 'https://…'],
+     ['reg_otro3_n', 'Y otra más: cómo se llama', 'Ej: Sanborns'],
+     ['reg_otro3_u', 'Su link', 'https://…']].forEach(function (c) {
+      var f = campo(c[0], c[1], c[2]); hijos.push(f); caja.appendChild(f);
+    });
+
     /* ★ 24/11 (Jazmín, César & Helene: «pide que en regalos haya dos botones:
        uno con el contacto y otro con un mail»). Los dibuja /efectos/regalos-contacto.js */
     var sep2 = chico(document.createElement('div'),

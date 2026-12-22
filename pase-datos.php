@@ -192,6 +192,18 @@ if (array_key_exists('desc', $in))
 if (array_key_exists('mensaje', $in))
   $fields['notaNovios'] = array('stringValue' => trim(mb_substr(strip_tags((string)$in['mensaje']), 0, 300)));
 
+/* ★ 22/12/2026 (Jazmín, carolina-y-gustavo-2): corregir cuántos vienen de un
+   invitado que YA confirmó. Sólo si vino el dato y el invitado está confirmado. */
+if (array_key_exists('rsvpPersonas', $in)) {
+  list($rr, $cr) = pedir($FS . 'inv_invitados/' . rawurlencode($slug . '__' . $token), 'GET', null, $auth);
+  if ($cr != 200) { echo json_encode(array('ok'=>false,'error'=>'no-existe')); exit; }
+  $fr = json_decode($rr, true); $fr = isset($fr['fields']) ? $fr['fields'] : array();
+  if (!isset($fr['rsvp']['stringValue']) || $fr['rsvp']['stringValue'] !== 'confirmado') {
+    http_response_code(400); echo json_encode(array('ok'=>false,'error'=>'sin-confirmar')); exit;
+  }
+  $fields['rsvpPersonas'] = array('integerValue' => (string)max(1, min(30, (int)$in['rsvpPersonas'])));
+}
+
 /* Personas y usos: los usos que QUEDAN se recalculan con los que ya se usaron
    en la puerta, así cambiar el número no regala ni quita entradas usadas. */
 $quiereP = array_key_exists('pases', $in);
