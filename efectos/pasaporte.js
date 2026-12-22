@@ -35,7 +35,7 @@
     pasaporte: CL + 'f_auto,q_auto,w_700/invitame/pasaporte/png-pasaporte-1.png',
     avion:     CL + 'f_auto,q_auto,w_260/invitame/pasaporte/png-avion-1.png',
     etiqueta:  CL + 'f_auto,q_auto,w_560/invitame/pasaporte/png-etiqueta-2.png',
-    sobre:     CL + 'f_auto,q_auto,w_720/invitame/pasaporte/png-sobre-1.png',
+    sobre:     CL + 'f_auto,q_auto,w_720/invitame/pasaporte/png-sobre-2.png',
     ventana:   CL + 'f_auto,q_auto,w_620/invitame/pasaporte/png-ventana-1.png',
     marmol:    CL + 'f_auto,q_auto,w_900/invitame/pasaporte/marmol-a-1.jpg',
     guirnalda: CL + 'f_auto,q_auto,w_700/invitame/pasaporte/png-guirnalda-1.png',
@@ -138,10 +138,10 @@
       '.pp-carta .pp-c-firma{font-family:"Pinyon Script",cursive;font-size:28px;color:var(--pp-oro);margin:6px 0 10px}',
       '.pp-carta .pp-c-rel{font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;margin-top:10px}',
       '.pp-carta .pp-c-nm{font-style:italic;font-size:16px}',
-      /* las flores no se cortan contra el borde: se desvanecen abajo y a los costados, dentro del marco */
-      '.pp-carta .pp-c-flores{height:150px;margin:12px -6px 14px;background:url(' + IMG.silvestres + ') center 70%/108% auto no-repeat;' +
-        '-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 96%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;' +
-        'mask-image:linear-gradient(to bottom,#000 50%,transparent 96%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}',
+      /* las flores van ENTERAS (de la punta hacia abajo); lo que se desvanece son los tallos, abajo */
+      '.pp-carta .pp-c-flores{height:0;padding-bottom:74%;margin:10px -4px 8px;background:url(' + IMG.silvestres + ') center top/100% auto no-repeat;' +
+        '-webkit-mask-image:linear-gradient(to bottom,#000 66%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;' +
+        'mask-image:linear-gradient(to bottom,#000 66%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}',
       '.pp-carta svg{width:26px;height:26px;color:var(--pp-oro)}',
       /* la sección de personas ya va dentro de la carta */
       H + 'section.sec[data-pp-personas]{display:none !important}',
@@ -221,7 +221,7 @@
 
       /* ───── REGALOS = SOBRE CON LACRE ───── */
       '.pp-regalo{position:relative;width:min(80vw,330px);margin:10px auto 4px;padding-top:150px}',
-      '.pp-regalo .pp-r-carta{position:absolute;left:7%;right:7%;top:150px;background:#fffdf9;box-shadow:0 4px 14px rgba(90,40,50,.12);padding:16px 14px 60px;text-align:center;transition:transform 1.4s cubic-bezier(.3,.7,.2,1);transform:translateY(0)}',
+      '.pp-regalo .pp-r-carta{position:absolute;left:9%;right:9%;top:150px;background:#fbf3ea;box-shadow:0 3px 12px rgba(90,40,50,.10),inset 0 0 0 6px #fbf3ea,inset 0 0 0 7px #d8bf9c;padding:16px 14px 60px;text-align:center;transition:transform 1.4s cubic-bezier(.3,.7,.2,1);transform:translateY(0)}',
       '.pp-regalo.abierto .pp-r-carta{transform:translateY(-150px)}',
       '.pp-regalo .pp-r-carta b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:24px;color:var(--pp-tinta)}',
       '.pp-regalo .pp-r-carta span{display:block;font-family:"Cormorant Garamond",serif;font-size:13.5px;line-height:1.35;color:var(--pp-tinta)}',
@@ -577,12 +577,14 @@
   function tapas() {
     $$('.rd-tapa').forEach(function (t) {
       var bg = t.style.backgroundImage || getComputedStyle(t).backgroundImage || '';
-      var RX = /c_fill,w_\d+,h_\d+,g_auto/;
-      if (!RX.test(bg)) return;
+      var RX = /c_fill,w_(\d+),h_(\d+),g_[a-z_]+/;
+      var m = bg.match(RX); if (!m) return;
       var r = t.getBoundingClientRect(); if (r.width < 50 || r.height < 50) return;
-      var w = Math.min(1600, Math.round(r.width * 2.5)), h = Math.min(2400, Math.round(r.height * 2.5));
+      /* ya está pedida a la forma de la caja: no se toca (si no, se recargaría cada segundo) */
+      if (Math.abs((+m[2] / +m[1]) / (r.height / r.width) - 1) < 0.04) return;
+      var w = Math.min(1100, Math.round(r.width * 2.5)), h = Math.round(w * r.height / r.width);
       var nuevo = bg.replace(new RegExp(RX.source, 'g'), 'c_fill,w_' + w + ',h_' + h + ',g_north');
-      t.style.setProperty('background-image', nuevo, 'important');
+      if (nuevo !== bg) t.style.setProperty('background-image', nuevo, 'important');
     });
   }
   function desforzar() {
