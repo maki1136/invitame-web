@@ -311,7 +311,14 @@
       setTimeout(function () { ap.classList.add('baja'); }, 1300);
       setTimeout(function () { cerrar(ap); }, 2100);
     }
-    ap.removeAttribute('onclick'); ap.addEventListener('click', abrir);
+    /* en el iPhone el toque se toma al levantar el dedo (sin esperar el «click», que a veces no llega
+       o llega tarde) y se cortan el arrastre y el zoom de la página de atrás */
+    ap.removeAttribute('onclick');
+    var yaToco = 0;
+    function toque(e) { if (Date.now() - yaToco < 600) return; yaToco = Date.now(); if (e && e.cancelable) e.preventDefault(); abrir(); }
+    ap.addEventListener('touchend', toque, { passive: false });
+    ap.addEventListener('click', toque);
+    ap.addEventListener('touchmove', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
     if (window.__ppPend) abrir();
   }
   function cerrar(ap) {

@@ -4,13 +4,16 @@
    Todo se ubica sólo con CSS: lo que pinta el servidor y lo que arma el módulo
    quedan IDÉNTICOS y no hay salto. El pasaporte entra siempre en la pantalla.
    ============================================================================ */
-#pp-ap{position:fixed;inset:0;z-index:2147483100;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+#pp-ap{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483100;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;
   background:#f6e2df url(https://res.cloudinary.com/oc8cgqt4/image/upload/f_auto,q_auto,w_900/invitame/pasaporte/marmol-a-1.jpg) center/cover;
   transition:opacity .9s ease}
 #pp-ap.fuera{opacity:0;pointer-events:none}
-#pp-ap .pp-escena{position:absolute;left:50%;top:52%;
-  width:min(76vw,330px,calc(66vh * 0.73),calc(66svh * 0.73));aspect-ratio:598/819;transform:translate(-50%,-50%)}
-#pp-ap .pp-ap-kick{position:absolute;left:-20%;right:-20%;bottom:calc(100% + 34px);text-align:center;color:#5e4b4e;
+/* sin svh, sin aspect-ratio y sin transform para centrar: lo más compatible con Safari viejo */
+#pp-ap .pp-escena{--w:min(76vw,330px);position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:var(--w);height:calc(var(--w) * 1.3696)}
+@media (max-height:700px){#pp-ap .pp-escena{--w:min(76vw,330px,46vh)}}
+@media (max-height:560px){#pp-ap .pp-escena{--w:min(76vw,330px,40vh)}}
+#pp-ap .pp-ap-kick{position:absolute;left:-10%;right:-10%;bottom:calc(100% + 34px);text-align:center;color:#5e4b4e;
   font:500 9.5px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;transition:opacity .6s}
 #pp-ap .pp-ap-kick i{display:block;font-family:"Pinyon Script",cursive;font-style:normal;text-transform:none;letter-spacing:0;font-size:30px;line-height:1.1;color:#8a6428;margin-top:4px}
 #pp-ap .pp-pase-atras{position:absolute;left:3%;right:3%;top:-7%;height:30%;background:#fdf8f1;border-radius:12px 12px 4px 4px;
@@ -28,7 +31,7 @@
   transition:transform 1.6s cubic-bezier(.45,0,.25,1),opacity .4s 1.3s;will-change:transform;animation:ppFlota 2.6s ease-in-out infinite}
 @keyframes ppFlota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
 #pp-ap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#pp-ap .pp-toca{position:absolute;left:-20%;right:-20%;top:calc(100% + 26px);text-align:center;font:500 10px/1.4 Montserrat,Arial,sans-serif;
+#pp-ap .pp-toca{position:absolute;left:-10%;right:-10%;top:calc(100% + 26px);text-align:center;font:500 10px/1.4 Montserrat,Arial,sans-serif;
   letter-spacing:.3em;text-transform:uppercase;color:#93405a;animation:ppLat 1.8s ease-in-out infinite}
 @keyframes ppLat{0%,100%{opacity:.45}50%{opacity:1}}
 #pp-ap.vuela .pp-avion{animation:none;transform:translate(230%,-420%) rotate(10deg) scale(.6)}
@@ -37,3 +40,5 @@
 #pp-ap.baja .pp-libro{transform:translateY(125%)}
 /* mientras está la apertura no se ve nada de atrás: ni el sobre de la plataforma ni el cartel de espera */
 html.pp-con-ap #env,html.pp-con-ap #iv-espera{visibility:hidden!important}
+/* y la página de atrás queda quieta: en el iPhone, al tocar, no se desplaza ni se mueve el zoom */
+html.pp-con-ap,html.pp-con-ap body{overflow:hidden!important;height:100%!important;overscroll-behavior:none;touch-action:none}
