@@ -577,10 +577,11 @@
   function tapas() {
     $$('.rd-tapa').forEach(function (t) {
       var bg = t.style.backgroundImage || getComputedStyle(t).backgroundImage || '';
-      if (bg.indexOf('c_fill,w_900,h_506,g_auto') < 0) return;
+      var RX = /c_fill,w_\d+,h_\d+,g_auto/;
+      if (!RX.test(bg)) return;
       var r = t.getBoundingClientRect(); if (r.width < 50 || r.height < 50) return;
       var w = Math.min(1600, Math.round(r.width * 2.5)), h = Math.min(2400, Math.round(r.height * 2.5));
-      var nuevo = bg.split('c_fill,w_900,h_506,g_auto').join('c_fill,w_' + w + ',h_' + h + ',g_north');
+      var nuevo = bg.replace(new RegExp(RX.source, 'g'), 'c_fill,w_' + w + ',h_' + h + ',g_north');
       t.style.setProperty('background-image', nuevo, 'important');
     });
   }
