@@ -571,6 +571,19 @@
     });
     $$('section.sec .btn, .evento .btnrow > *, #reg-btns a, section.sec a.wsp, .tv-btn, #filtro-abrir, #gal-entrar, .si-como > button').forEach(function (b) { pon(b, ESTILO.btn); });
   }
+  /* Las tapas de «Nuestro video» y «La playlist» las pide la plataforma apaisadas (900×506 con
+     g_auto, que centra la cara) y después las estira en una caja vertical: se pixelan y el play
+     cae justo en la cara. En la temática se piden a la medida de la caja (×2.5) y desde arriba. */
+  function tapas() {
+    $$('.rd-tapa').forEach(function (t) {
+      var bg = t.style.backgroundImage || getComputedStyle(t).backgroundImage || '';
+      if (bg.indexOf('c_fill,w_900,h_506,g_auto') < 0) return;
+      var r = t.getBoundingClientRect(); if (r.width < 50 || r.height < 50) return;
+      var w = Math.min(1600, Math.round(r.width * 2.5)), h = Math.min(2400, Math.round(r.height * 2.5));
+      var nuevo = bg.split('c_fill,w_900,h_506,g_auto').join('c_fill,w_' + w + ',h_' + h + ',g_north');
+      t.style.setProperty('background-image', nuevo, 'important');
+    });
+  }
   function desforzar() {
     $$('section h2, section .kick, section.pase .t, section .btn, .evento .btnrow > *, #reg-btns a, section a.wsp, .tv-btn, #filtro-abrir, #gal-entrar, .si-como > button').forEach(function (e) {
       if (!e.__ppSt) return; for (var k in e.__ppSt) e.style.removeProperty(k); e.__ppSt = null;
@@ -593,7 +606,7 @@
     var r = document.documentElement; r.setAttribute('data-pasaporte', '');
     if (!document.getElementById('pp-fuentes')) { var lk = document.createElement('link'); lk.id = 'pp-fuentes'; lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap'; document.head.appendChild(lk); }
     if (!document.getElementById(HOJA_ID)) { var st = document.createElement('style'); st.id = HOJA_ID; st.textContent = css(); document.head.appendChild(st); }
-    var pasos = [cfg().cielo === true ? cieloFondo : function () {}, portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar];
+    var pasos = [cfg().cielo === true ? cieloFondo : function () {}, portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar, tapas];
     pasos.forEach(function (f) { try { f(); } catch (e) { try { console.warn('[pasaporte]', f.name, e); } catch (x) {} } });
   }
   window.INVPASAPORTE = { pintar: pintar, IMG: IMG };
