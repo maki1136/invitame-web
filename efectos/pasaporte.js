@@ -138,7 +138,10 @@
       '.pp-carta .pp-c-firma{font-family:"Pinyon Script",cursive;font-size:28px;color:var(--pp-oro);margin:6px 0 10px}',
       '.pp-carta .pp-c-rel{font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;margin-top:10px}',
       '.pp-carta .pp-c-nm{font-style:italic;font-size:16px}',
-      '.pp-carta .pp-c-flores{height:150px;margin:12px -22px 0;background:url(' + IMG.silvestres + ') center bottom/100% auto no-repeat}',
+      /* las flores no se cortan contra el borde: se desvanecen abajo y a los costados, dentro del marco */
+      '.pp-carta .pp-c-flores{height:150px;margin:12px -6px 14px;background:url(' + IMG.silvestres + ') center 70%/108% auto no-repeat;' +
+        '-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 96%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;' +
+        'mask-image:linear-gradient(to bottom,#000 50%,transparent 96%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}',
       '.pp-carta svg{width:26px;height:26px;color:var(--pp-oro)}',
       /* la sección de personas ya va dentro de la carta */
       H + 'section.sec[data-pp-personas]{display:none !important}',
@@ -311,7 +314,14 @@
       setTimeout(function () { ap.classList.add('baja'); }, 1300);
       setTimeout(function () { cerrar(ap); }, 2100);
     }
-    ap.removeAttribute('onclick'); ap.addEventListener('click', abrir);
+    /* en el iPhone el toque se toma al levantar el dedo (sin esperar el «click», que a veces no llega
+       o llega tarde) y se cortan el arrastre y el zoom de la página de atrás */
+    ap.removeAttribute('onclick');
+    var yaToco = 0;
+    function toque(e) { if (Date.now() - yaToco < 600) return; yaToco = Date.now(); if (e && e.cancelable) e.preventDefault(); abrir(); }
+    ap.addEventListener('touchend', toque, { passive: false });
+    ap.addEventListener('click', toque);
+    ap.addEventListener('touchmove', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
     if (window.__ppPend) abrir();
   }
   function cerrar(ap) {
@@ -561,6 +571,20 @@
     });
     $$('section.sec .btn, .evento .btnrow > *, #reg-btns a, section.sec a.wsp, .tv-btn, #filtro-abrir, #gal-entrar, .si-como > button').forEach(function (b) { pon(b, ESTILO.btn); });
   }
+  /* Las tapas de «Nuestro video» y «La playlist» las pide la plataforma apaisadas (900×506 con
+     g_auto, que centra la cara) y después las estira en una caja vertical: se pixelan y el play
+     cae justo en la cara. En la temática se piden a la medida de la caja (×2.5) y desde arriba. */
+  function tapas() {
+    $$('.rd-tapa').forEach(function (t) {
+      var bg = t.style.backgroundImage || getComputedStyle(t).backgroundImage || '';
+      var RX = /c_fill,w_\d+,h_\d+,g_auto/;
+      if (!RX.test(bg)) return;
+      var r = t.getBoundingClientRect(); if (r.width < 50 || r.height < 50) return;
+      var w = Math.min(1600, Math.round(r.width * 2.5)), h = Math.min(2400, Math.round(r.height * 2.5));
+      var nuevo = bg.replace(new RegExp(RX.source, 'g'), 'c_fill,w_' + w + ',h_' + h + ',g_north');
+      t.style.setProperty('background-image', nuevo, 'important');
+    });
+  }
   function desforzar() {
     $$('section h2, section .kick, section.pase .t, section .btn, .evento .btnrow > *, #reg-btns a, section a.wsp, .tv-btn, #filtro-abrir, #gal-entrar, .si-como > button').forEach(function (e) {
       if (!e.__ppSt) return; for (var k in e.__ppSt) e.style.removeProperty(k); e.__ppSt = null;
@@ -583,7 +607,7 @@
     var r = document.documentElement; r.setAttribute('data-pasaporte', '');
     if (!document.getElementById('pp-fuentes')) { var lk = document.createElement('link'); lk.id = 'pp-fuentes'; lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap'; document.head.appendChild(lk); }
     if (!document.getElementById(HOJA_ID)) { var st = document.createElement('style'); st.id = HOJA_ID; st.textContent = css(); document.head.appendChild(st); }
-    var pasos = [cfg().cielo === true ? cieloFondo : function () {}, portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar];
+    var pasos = [cfg().cielo === true ? cieloFondo : function () {}, portada, carta, galeria, ventanilla, vuelo, equipaje, regalos, checkin, fin, forzar, tapas];
     pasos.forEach(function (f) { try { f(); } catch (e) { try { console.warn('[pasaporte]', f.name, e); } catch (x) {} } });
   }
   window.INVPASAPORTE = { pintar: pintar, IMG: IMG };
