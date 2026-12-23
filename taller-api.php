@@ -45,7 +45,9 @@ $TIPOS   = array('catalogo', 'personalizado');
 $SECTORES = array('predisenada', 'personalizada', 'modificacion');
 $DISENADORAS = array('Claude', 'Aylen', 'Paula', 'Valeria', 'Jazmín', 'Maki');
 function sectorDe($p) { $s = (string)($p['sector'] ?? ''); return $s !== '' ? $s : 'modificacion'; }
-function esDeAylen($p) { return ($p['tipo'] ?? '') === 'personalizado' || sectorDe($p) === 'personalizada' || ($p['asignada'] ?? '') === 'Aylen'; }
+/* 23/12/2026 · Maki: Aylen también carga pedidos. Ve los suyos (personalizados o asignados a ella)
+   y además los que cargó ella, aunque se los haya asignado a otra. */
+function esDeAylen($p) { return ($p['tipo'] ?? '') === 'personalizado' || sectorDe($p) === 'personalizada' || ($p['asignada'] ?? '') === 'Aylen' || ($p['creadoPor'] ?? '') === 'Aylen'; }
 
 /* Archivos que mandan las clientas (Word, PDF, audios…): llegan como multipart, hasta 40 MB
    (Jazmín, 11/12/2026: «hay clientes que envían archivos con los ajustes… estaría bueno que
@@ -363,7 +365,7 @@ if ($accion === 'evento') {
 }
 
 if ($accion === 'crear') {
-  if ($YO['rol'] === 'aylen') salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  /* 23/12/2026 · antes Aylen no podía cargar pedidos («No se cargó (sin-permiso)»): ahora sí */
   $slug = preg_replace('/[^a-z0-9-]/', '', strtolower(limpio($in['slug'] ?? '', 80)));
   $texto = limpio($in['texto'] ?? '', 12000);
   if ($texto === '') salir(array('ok' => false, 'error' => 'falta-texto'), 400);
