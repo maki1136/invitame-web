@@ -102,8 +102,50 @@
   function sinAfter(el) {
     try { var c = getComputedStyle(el, '::after').content; return !c || c === 'none' || c === 'normal'; } catch (e) { return false; }
   }
+  /* ★ 23/12 (Taller, emma-save: «cambie esto en inglés» — los textos fijos de la confirmación).
+     fx.bilingue.reemplazar = true: en vez de poner la traducción DEBAJO, el texto se CAMBIA por la
+     traducción (también los textos de ayuda de los casilleros: «Tu nombre y apellido»…).
+     Sin la casilla no cambia nada: es la misma lista de traducciones de siempre. */
+  function modoReemplazo() { var c = cfg(); return c.reemplazar === true || c.reemplazar === 'true'; }
+  function deshacerReemplazo() {
+    [].forEach.call(document.querySelectorAll('[data-bi-rep]'), function (e) {
+      var n = [].filter.call(e.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0];
+      if (n) n.nodeValue = e.getAttribute('data-bi-rep'); e.removeAttribute('data-bi-rep'); e.removeAttribute('data-bi-rep-a');
+    });
+    [].forEach.call(document.querySelectorAll('[data-bi-rep-ph]'), function (i) {
+      i.placeholder = i.getAttribute('data-bi-rep-ph'); i.removeAttribute('data-bi-rep-ph');
+    });
+  }
+  function aplicarReemplazo() {
+    var m = leerMapa();
+    hojas().forEach(function (h) {
+      var el = h[0], t = h[1];
+      /* ya cambiado y nadie lo volvió a escribir */
+      if (el.getAttribute('data-bi-rep-a') === t) return;
+      var en = m[clave(t)];
+      if (!en || en === t) return;
+      var nodos = [].filter.call(el.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); });
+      if (nodos.length !== 1) return;
+      nodos[0].nodeValue = nodos[0].nodeValue.replace(/\S(?:[\s\S]*\S)?/, en);
+      el.setAttribute('data-bi-rep', t); el.setAttribute('data-bi-rep-a', norm(en));
+    });
+    var raiz = document.querySelector('.frame') || document.body;
+    [].forEach.call(raiz.querySelectorAll('input[placeholder], textarea[placeholder]'), function (i) {
+      var p = norm(i.placeholder), en = m[clave(p)];
+      if (!en || en === p) return;
+      if (!i.hasAttribute('data-bi-rep-ph')) i.setAttribute('data-bi-rep-ph', i.placeholder);
+      i.placeholder = en;
+    });
+  }
   function aplicar() {
     var activo = on();
+    if (!activo || !modoReemplazo()) deshacerReemplazo();
+    if (activo && modoReemplazo()) {
+      [].forEach.call(document.querySelectorAll('[data-bi-en]'), function (e) { e.removeAttribute('data-bi-en'); e.removeAttribute('data-bi-m'); });
+      [].forEach.call(document.querySelectorAll('.bi-en'), function (s) { s.remove(); });
+      aplicarReemplazo();
+      return;
+    }
     if (!activo) {
       [].forEach.call(document.querySelectorAll('[data-bi-en]'), function (e) { e.removeAttribute('data-bi-en'); e.removeAttribute('data-bi-m'); });
       [].forEach.call(document.querySelectorAll('.bi-en'), function (s) { s.remove(); });
