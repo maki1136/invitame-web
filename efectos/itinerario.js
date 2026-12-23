@@ -235,7 +235,7 @@
     '.tl.tl-centro > .it:nth-child(even)::before{left:-31px;top:50%;margin-top:-5.5px}',
 
     /* ---------- zigzag forzado al medio (fx.itinerario.centroFijo, opt-in) ---------- */
-    'html body .tl.tl-centro.tl-zz{padding-left:0!important;padding-right:0!important}',
+    'html body .tl.tl-centro.tl-zz{padding-left:16px!important;padding-right:16px!important}',
     'html body .tl.tl-centro.tl-zz::before,html body .tl.tl-centro.tl-zz > .tl-prog{left:50%!important;margin-left:-1px!important}',
     'html body .tl.tl-centro.tl-zz > .it:nth-child(odd)::before{left:auto!important;right:calc(-26px - var(--zz-w,11px) / 2)!important;top:50%!important;margin-top:calc(var(--zz-h,11px) / -2)!important}',
     'html body .tl.tl-centro.tl-zz > .it:nth-child(even)::before{right:auto!important;left:calc(-26px - var(--zz-w,11px) / 2)!important;top:50%!important;margin-top:calc(var(--zz-h,11px) / -2)!important}',
