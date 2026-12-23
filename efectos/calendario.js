@@ -37,6 +37,12 @@
      kick     / calKick    la bajada de arriba (por defecto "Guarda la fecha")
      pie      / calPie     el texto de abajo
      fecha    / calFecha   AAAA-MM-DD, sólo si hiciera falta forzarla
+     idioma   / calIdioma  ★ 23/12 (Jazmín, Emma: «los días y el mes del calendario
+                           se siguen viendo en español» en una invitación en inglés).
+                           VACÍO = español, como siempre (ninguna invitación cambia).
+                           'auto' = el idioma de la invitación (el que pinta el motor
+                           en <html lang>, o el campo «idioma»); o fijo: en·pt·fr·de·it.
+                           Opt-in: sólo cambia donde alguien lo elige en el panel.
 
    LOS COLORES
    Los tres aceptan CUALQUIER color en hexadecimal, o uno de estos nombres:
@@ -59,6 +65,41 @@
   var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio',
                'Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var DOW = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+  /* ★ 23/12: el mes y los días en el idioma de la invitación (opción «idioma»,
+     opt-in). Sin la opción se usa MESES/DOW de arriba, igual que siempre. */
+  var IDIOMAS = {
+    en: { m:['January','February','March','April','May','June','July','August','September','October','November','December'],
+          d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], kick:'Save the Date' },
+    pt: { m:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
+          d:['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'], kick:'Reserve a data' },
+    fr: { m:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
+          d:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'], kick:'Réservez la date' },
+    de: { m:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+          d:['So','Mo','Di','Mi','Do','Fr','Sa'], kick:'Save the Date' },
+    it: { m:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],
+          d:['Dom','Lun','Mar','Mer','Gio','Ven','Sab'], kick:'Save the Date' }
+  };
+  function normIdioma(v) {
+    v = String(v || '').toLowerCase();
+    if (/ingl|engl/.test(v)) return 'en'; if (/portug|brasil/.test(v)) return 'pt';
+    if (/franc|french/.test(v)) return 'fr'; if (/alem|deutsch|german/.test(v)) return 'de';
+    if (/ital/.test(v)) return 'it'; if (/esp|span/.test(v)) return 'es';
+    v = v.slice(0, 2);
+    return (IDIOMAS[v] || v === 'es') ? v : null;
+  }
+  /* devuelve 'es' (lo de siempre) salvo que la opción esté puesta */
+  function idiomaCal() {
+    var o = opt('idioma', 'calIdioma');
+    if (!o) return 'es';
+    if (String(o).toLowerCase() === 'auto') {
+      var h = normIdioma(document.documentElement.getAttribute('lang'));
+      if (h && h !== 'es') return h;
+      try { return normIdioma(window.INVEV && window.INVEV.idioma) || h || 'es'; }
+      catch (e) { return h || 'es'; }
+    }
+    return normIdioma(o) || 'es';
+  }
 
   var PALETA = {
     lino:'#f4efe6', kraft:'#e8e1d6', uva:'#b06a7e', uvaclaro:'#e8d5da',
@@ -164,8 +205,11 @@
     if (!MARCAS[nMarca]) nMarca = 'corazon';
     var nFuente = String(opt('fuente', 'calFuente') || 'forum').toLowerCase();
     if (!FUENTES[nFuente]) nFuente = 'forum';
-    var kick = opt('kick', 'calKick'); if (kick === null) kick = 'Guarda la fecha';
+    var lg = idiomaCal();
+    var kick = opt('kick', 'calKick');
+    if (kick === null) kick = (lg !== 'es' && IDIOMAS[lg]) ? IDIOMAS[lg].kick : 'Guarda la fecha';
     return {
+      lg:   lg,
       marca:  nMarca,
       fuente: nFuente,
       num:  color(opt('num', 'calNum'), '#6b5f52'),
@@ -194,6 +238,15 @@
     var mes = -1;
     for (var i = 0; i < 12; i++) {
       if (txt.indexOf(MESES[i].toLowerCase()) > -1) { mes = i + 1; break; }
+    }
+    /* ★ 23/12: sólo con la opción «idioma» puesta, el mes también se reconoce
+       si el motor ya lo tradujo (sin la opción, nada cambia) */
+    if (mes < 1 && opt('idioma', 'calIdioma')) {
+      for (var k in IDIOMAS) {
+        for (var j = 0; j < 12 && mes < 1; j++) {
+          if (txt.indexOf(IDIOMAS[k].m[j].toLowerCase()) > -1) mes = j + 1;
+        }
+      }
     }
     if (!dia || !anio || mes < 1) return null;
     return { y: +anio, m: mes, d: dia };
@@ -294,9 +347,10 @@
     }
     h += '<div class="ivcal-in">';
     if (o.kick) h += '<div class="ivcal-kick">' + esc(o.kick) + '</div>';
-    h += '<div class="ivcal-mes">' + MESES[f.m - 1] + ' ' + f.y + '</div>';
+    var L = (o.lg && o.lg !== 'es' && IDIOMAS[o.lg]) ? IDIOMAS[o.lg] : { m: MESES, d: DOW };
+    h += '<div class="ivcal-mes">' + L.m[f.m - 1] + ' ' + f.y + '</div>';
     h += '<div class="ivcal-grid">';
-    for (var i = 0; i < 7; i++) h += '<div class="ivcal-dow">' + DOW[i] + '</div>';
+    for (var i = 0; i < 7; i++) h += '<div class="ivcal-dow">' + L.d[i] + '</div>';
     for (var v = 0; v < primero; v++) h += '<div class="ivcal-d vacio"></div>';
     for (var n = 1; n <= dias; n++) {
       var esEl = (n === f.d);
@@ -364,6 +418,14 @@
 
   function arrancar() {
     sincronizar();
+
+    /* ★ 23/12: con «idioma: auto», si el invitado cambia de idioma (botón del
+       motor) el calendario se vuelve a dibujar. Sin la opción no se mira nada. */
+    try {
+      new MutationObserver(function () {
+        if (String(opt('idioma', 'calIdioma') || '').toLowerCase() === 'auto') sincronizar();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e) {}
 
     /* el panel le habla a la previa por mensajes: cada uno puede traer un
        cambio de configuración */
