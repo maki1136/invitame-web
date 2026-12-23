@@ -346,7 +346,11 @@
          circulo = el relleno del círculo · numero = el color del número.
          Vacíos = el gris de siempre (o el que ponga la colección). */
       circ:   color(opt('circulo', 'fechaCirculo'), ''),
-      num:    color(opt('numero', 'fechaNumero'), '')
+      num:    color(opt('numero', 'fechaNumero'), ''),
+      /* ★ 23/12/2026 · Jazmín (zoe-2): «que la fecha ocupe más espacio, está
+         muy chica». tam = % del tamaño (120, 140…). Vacío = como siempre
+         (opt-in: ninguna invitación entregada cambia). */
+      tam:    parseFloat(opt('tam', 'fechaTam')) || 0
     };
 
     var firma = JSON.stringify([tipo, f, o]);
@@ -388,6 +392,26 @@
 
     under.style.visibility = 'hidden';    /* la fecha original se esconde */
     card.appendChild(nodo);
+
+    /* tamaño elegido en el panel (fx.fecha.tam): agranda los pedazos con
+       zoom (cambia el layout, así la raspadita mide bien) y, si no entra a lo
+       ancho de la tarjeta, lo achica hasta que entre */
+    if (o.tam >= 60 && o.tam <= 250 && o.tam !== 100) {
+      var hijos = [].slice.call(nodo.children);
+      var z = o.tam / 100;
+      hijos.forEach(function (h) { h.style.zoom = z; });
+      try {
+        var ancho = card.clientWidth * 0.94, izq = 1e9, der = -1e9;
+        hijos.forEach(function (h) {
+          var b = h.getBoundingClientRect(); izq = Math.min(izq, b.left); der = Math.max(der, b.right);
+        });
+        if (ancho > 0 && der - izq > ancho) {
+          z = Math.max(1, z * ancho / (der - izq));
+          hijos.forEach(function (h) { h.style.zoom = z; });
+        }
+      } catch (e) {}
+      nodo.setAttribute('data-ivf-tam', String(Math.round(z * 100)));
+    }
 
     /* aviso a la raspadita, por si ya estaba armada */
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}

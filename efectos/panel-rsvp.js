@@ -289,6 +289,28 @@
     filaM.appendChild(labM); filaM.appendChild(maxP); filaM.appendChild(ayM);
     caja.appendChild(filaM);
 
+    /* ★ 22/12/2026 — Taller (Jazmín, carolina-y-gustavo-2): con «Un solo link
+       para todos» y los links del pase simple (&per=1, &per=2, &per=4), la
+       lista «¿Cuántos asistirán?» era la misma para todos. Con esto va de 1 a
+       la cantidad del link. Lo aplica /efectos/rsvp-max.js. Opt-in: fx.rsvp.topeLink. */
+    var filaT = document.createElement('label');
+    filaT.style.cssText = 'display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;margin:10px 0 0;cursor:pointer';
+    var chkT = document.createElement('input');
+    chkT.type = 'checkbox';
+    chkT.id = 'rsvp-tope-link-panel';
+    chkT.checked = !!datos(d).topeLink;
+    chkT.style.cssText = 'margin-top:2px';
+    chkT.onchange = function () {
+      var b = borrador() || d;
+      datos(b).topeLink = !!chkT.checked;
+      refrescar();
+    };
+    var txT = document.createElement('span');
+    txT.innerHTML = '«¿Cuántos asistirán?» hasta la cantidad del link (&amp;per=)<br><span style="font-weight:400;opacity:.62;font-size:11px">' +
+      'Con el link <b>…&amp;per=4</b> la lista va de 1 a 4; con <b>&amp;per=1</b>, sólo 1. Sin &amp;per= queda como arriba.</span>';
+    filaT.appendChild(chkT); filaT.appendChild(txT);
+    caja.appendChild(filaT);
+
     return caja;
   }
 
@@ -308,6 +330,8 @@
       if (gc && gc.checked !== !!r.sinCantidad) gc.checked = !!r.sinCantidad;
       var mx = document.getElementById('rsvp-max-panel');
       if (mx && document.activeElement !== mx && mx.value !== String(r.maxPersonas || '')) mx.value = String(r.maxPersonas || '');
+      var tl = document.getElementById('rsvp-tope-link-panel');
+      if (tl && tl.checked !== !!r.topeLink) tl.checked = !!r.topeLink;
       var gg = document.getElementById('rsvp-general-panel');
       if (gg && gg.checked !== !!r.general) gg.checked = !!r.general;   /* 7/11: lo puede apagar el bloque del paquete */
       var ps = document.getElementById('pase-simple-panel');

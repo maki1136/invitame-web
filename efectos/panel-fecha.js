@@ -130,6 +130,14 @@
     var selDisp = armarSelect(DISPOSICIONES, fecha(d).disposicion);
     fila(caja, 'Cómo se muestra la fecha', selDisp);
 
+    /* ---- 1b · el tamaño (23/12/2026, Jazmín · zoe-2) ---- */
+    var selTam = armarSelect(
+      [['', 'Normal'], ['120', 'Un poco más grande'], ['140', 'Más grande'],
+       ['160', 'Mucho más grande'], ['180', 'Enorme']],
+      String(fecha(d).tam || ''));
+    fila(caja, 'Tamaño de la fecha', selTam);
+    selTam.onchange = function () { fecha(d).tam = selTam.value; refrescar(); };
+
     /* ---- 2 · la raspadita ---- */
     var lin = document.createElement('label');
     lin.style.cssText = 'display:flex;align-items:flex-start;gap:8px;font-size:12.5px;margin:2px 0 10px;cursor:pointer';
