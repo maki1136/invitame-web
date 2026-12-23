@@ -11,7 +11,17 @@
 (function () {
   'use strict';
   if (window.__invRsvpMax) return; window.__invRsvpMax = 1;
+  /* ★ 22/12/2026 — opt-in fx.rsvp.topeLink: con el link del pase simple
+     (&per=N, sin &g=) la lista va de 1 a N. Sin la marca, como siempre. */
+  function delLink() {
+    var e = window.INVEV; if (!e || !e.fx || !e.fx.rsvp || e.fx.rsvp.topeLink !== true) return 0;
+    var q = new URLSearchParams(location.search);
+    if (q.get('g')) return 0;
+    var n = parseInt(String(q.get('per') || ''), 10);
+    return n >= 1 && n <= 30 ? n : 0;
+  }
   function tope() {
+    var l = delLink(); if (l) return l;
     var e = window.INVEV; if (!e || !e.fx || !e.fx.rsvp) return 0;
     var n = parseInt(e.fx.rsvp.maxPersonas, 10);
     return n >= 1 && n <= 30 ? n : 0;
