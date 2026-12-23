@@ -250,6 +250,16 @@
     fila.appendChild(sel);
     caja.appendChild(fila);
 
+    /* ---- 23/12/2026 (Taller, meli-y-chris): zigzag al medio en colecciones que lo corren ---- */
+    var filaZz = chico(document.createElement('label'),
+      'display:flex;gap:7px;align-items:center;font-size:12.5px;margin:-4px 0 12px;cursor:pointer');
+    var chkZz = document.createElement('input'); chkZz.type = 'checkbox';
+    chkZz.checked = datos(d).centroFijo === true;
+    chkZz.onchange = function () { datos(borrador() || d).centroFijo = chkZz.checked; refrescar(); };
+    filaZz.appendChild(chkZz);
+    filaZz.appendChild(document.createTextNode('Zigzag: forzar la línea y las marcas al medio (si en esta colección quedan corridas)'));
+    caja.appendChild(filaZz);
+
     /* ---- 23/10/2026: los dibujitos de cada momento ---- */
     var filaIc = chico(document.createElement('label'),
       'display:flex;gap:7px;align-items:center;font-size:12.5px;margin:0 0 12px;cursor:pointer');
