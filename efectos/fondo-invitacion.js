@@ -678,6 +678,25 @@
     velar(caja, a);
     bandaSuave(caja, f);
 
+    /* ★ 23/12 (Taller, zoe-2: «cuando bajo, el fondo de los brillitos como que se corta»).
+       En el celular, al bajar se esconde la barra del navegador y la pantalla crece: por un
+       momento la capa fija del fondo no llega abajo y se ve una franja del papel claro, y el
+       iPhone pinta su barra de abajo con el color claro de la página. fx.fondo.cubrir
+       ('oscuro' | 'claro'): la capa se estira por debajo de la pantalla y la página toma ese
+       color de base. Sin elegirlo no cambia nada (opt-in). */
+    var baseCubrir = f.cubrir === 'oscuro' ? '#0a0a0a' : f.cubrir === 'claro' ? '#f4efe6' : '';
+    if (baseCubrir) {
+      caja.style.bottom = '-180px';
+      caja.style.backgroundColor = baseCubrir;
+      raiz.style.backgroundColor = baseCubrir;
+      if (document.body) document.body.style.backgroundColor = baseCubrir;
+      raiz.setAttribute('data-fondo-cubrir', f.cubrir);
+    } else if (raiz.hasAttribute('data-fondo-cubrir')) {
+      raiz.removeAttribute('data-fondo-cubrir');
+      raiz.style.removeProperty('background-color');
+      if (document.body) document.body.style.removeProperty('background-color');
+    }
+
     document.body.insertBefore(caja, document.body.firstChild);
     raiz.setAttribute('data-fondo', f.tipo === 'video' ? 'video' : 'imagen');
     pasoElegido = (typeof f.paso === 'number');
@@ -725,7 +744,7 @@
       if (firma !== 'liviano') { firma = 'liviano'; sacar(); }
       return;
     }
-    var nueva = JSON.stringify([f.tipo, f.url, f.poster, f.fuerza, f.velo, f.paso, f.oscuras, f.donde, f.suave || null]);
+    var nueva = JSON.stringify([f.tipo, f.url, f.poster, f.fuerza, f.velo, f.paso, f.oscuras, f.donde, f.suave || null, f.cubrir || '']);
     if (nueva === firma) {
       /* la colección puede llegar después, o cambiarse en el panel:
          en la previa se repinta siempre; en la invitación, los primeros 12 s */

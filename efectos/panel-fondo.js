@@ -250,6 +250,14 @@
       'marco',
       'En el celular las dos se ven igual. La segunda es para la compu: rellena los costados con la misma imagen desenfocada, así completa el monitor en vez de dejar franjas.'));
 
+    /* ★ 23/12 (Taller, zoe-2): al bajar en el celular se veía una franja clara abajo. Lo hace /efectos/fondo-invitacion.js */
+    cuerpo.appendChild(elegir(d, 'cubrir', 'Al bajar en el celular',
+      [['', 'Como viene'],
+       ['oscuro', 'Que el fondo tape siempre toda la pantalla (fondos oscuros)'],
+       ['claro', 'Que el fondo tape siempre toda la pantalla (fondos claros)']],
+      '',
+      'Si al bajar se ve una franja clara abajo (cuando se esconde la barra del navegador) o la barra del iPhone sale clara con un fondo oscuro, elegí la opción del color de tu fondo.'));
+
     cuerpo.appendChild(perilla(d, 'velo', 'Cuánto se apaga el fondo', 0, 0.85, 0.30,
       'Si el fondo tiene dibujo, subilo. Es lo que deja que el texto se lea encima.'));
     cuerpo.appendChild(avisoLectura());
