@@ -686,7 +686,11 @@
        color de base. Sin elegirlo no cambia nada (opt-in). */
     var baseCubrir = f.cubrir === 'oscuro' ? '#0a0a0a' : f.cubrir === 'claro' ? '#f4efe6' : '';
     if (baseCubrir) {
-      caja.style.bottom = '-180px';
+      /* alto de la pantalla GRANDE (sin la barra del navegador): no deja franja al esconderse
+         la barra y, con la barra a la vista, recorta apenas lo de abajo */
+      var lvh = false; try { lvh = CSS.supports('height', '100lvh'); } catch (e) {}
+      caja.style.bottom = 'auto';
+      caja.style.height = lvh ? '100lvh' : 'calc(100vh + 90px)';
       caja.style.backgroundColor = baseCubrir;
       raiz.style.backgroundColor = baseCubrir;
       if (document.body) document.body.style.backgroundColor = baseCubrir;
