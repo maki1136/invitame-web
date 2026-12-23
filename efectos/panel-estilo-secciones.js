@@ -175,6 +175,8 @@
       /* ⚠️ el armador de bloques NO lee `obj`: usa `objFx` (sin esto guardaba en fx.estiloSec.bilingue y la invitación no lo veía) */
       objFx: 'bilingue',
       campos: [['casilla', 'Prender: cada texto lleva su traducción debajo', 'on'],
+        /* ★ 23/12 (Taller, emma-save): cambiar el texto en vez de ponerle la traducción debajo (textos fijos de la confirmación, etc.) */
+        ['casilla', 'Cambiar el texto por la traducción (en vez de ponerla debajo; también los textos de ayuda de los casilleros)', 'reemplazar'],
         ['area', 'Traducciones, una por renglón: texto como se ve => traducción', 'trad',
           { traer: true, filas: 12, ayuda: 'Te esperamos => We look forward to seeing you\nConfirmar asistencia => RSVP' }]] },
     { key: 'portada', tab: 'PRINCIPAL', casa: 'estilo-portada', lugar: { abajo: true }, titulo: 'Portada · letra limpia sobre la foto o el video',
