@@ -269,6 +269,7 @@
         '<div class="grp"><label>Imagen de fondo (opcional)</label>'+txt('calendario','img','pegá acá el link de la imagen')+'<div class="hint">Si ponés una imagen manda sobre el color, y se le aplica un velo del color de fondo para que los números se lean siempre.</div></div>'+
         '<div class="two"><div class="grp"><label>Texto de arriba</label>'+txt('calendario','kick','Guardá la fecha')+'</div>'+
         '<div class="grp"><label>Texto de abajo</label>'+txt('calendario','pie','Nos casamos')+'</div></div>'+
+        '<div class="grp"><label>Idioma del mes y los días</label>'+sel('calendario','idioma',[['','Español (como siempre)'],['auto','El idioma de la invitación'],['en','Inglés'],['pt','Portugués'],['fr','Francés'],['de','Alemán'],['it','Italiano']])+'<div class="hint">Para invitaciones en otro idioma: el mes y los días de la semana salen traducidos.</div></div>'+
         '<div class="hint" style="margin-bottom:10px">El calendario aparece justo después del sector de la fecha. Miralo con el botón de ver: en la vista previa de arriba no se ve.</div>'+
         (function(){ D.fx=D.fx||{};
           D.fx.itinerario=D.fx.itinerario||{}; D.fx.fecha=D.fx.fecha||{}; D.fx.raspadita=D.fx.raspadita||{};
