@@ -1,11 +1,11 @@
 {
- "cuando": "2026-12-23T19:50:40.810Z",
+ "cuando": "2026-12-23T22:57:38.449Z",
  "slug": "camila-y-tomas",
- "total": 1021,
- "verde": 1003,
+ "total": 1022,
+ "verde": 1005,
  "amarillo": 2,
  "rojo": 15,
- "gris": 1,
+ "gris": 0,
  "items": [
   {
    "tab": "PRINCIPAL",
@@ -4872,6 +4872,17 @@
   {
    "tab": "LUGAR_VEST",
    "bloque": "itinerario-selector",
+   "control": "Zigzag: forzar la línea y las marcas al medio (si en esta colección quedan corridas)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.itinerario.centroFijo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
+   "bloque": "itinerario-selector",
    "control": "Con dibujitos en cada momento (iglesia, copas, baile…)",
    "tipo": "checkbox",
    "guarda": true,
@@ -6141,8 +6152,11 @@
    "bloque": "Personas importantes (hasta 12)",
    "control": "Cambiar foto",
    "tipo": "text",
-   "estado": "gris",
-   "nota": "no se pudo probar: page.waitForFunction: Timeout 90000ms exceeded."
+   "guarda": true,
+   "dato": "personas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "PERSONAS",
@@ -7059,9 +7073,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.colorEscrito",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -8264,8 +8277,9 @@
    "guarda": true,
    "dato": "fx.pasevoz.titulo",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
