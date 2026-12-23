@@ -515,7 +515,7 @@ function pintar(){
   $('lado').hidden = false;
   $('mTodo').classList.toggle('on', !MIOS); $('mMios').classList.toggle('on', MIOS);
   $('sub').textContent = VER_QUITADOS ? 'Pedidos quitados de la lista. No se borraron: puedes volver a ponerlos.' : (MIOS ? 'Los pedidos asignados a ti o que cargaste tú.' : 'Gestiona y organiza todos los pedidos de diseño.');
-  $('nuevoWrap').hidden = YO.rol === 'aylen';
+  /* 23/12/2026 · Aylen también carga pedidos: el botón se ve para todas */
   var B = base();
   $('resumen').innerHTML =
     '<button class="tarj pend" data-r="pend"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><span class="k">Pendientes</span><span class="num" style="display:block">'+B.filter(esAbierto).length+'</span></span><span class="exp">Trabajos por realizar.</span></button>'+
