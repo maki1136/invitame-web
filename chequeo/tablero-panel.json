@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-23T22:57:38.449Z",
+ "cuando": "2026-12-24T00:48:06.899Z",
  "slug": "camila-y-tomas",
- "total": 1022,
- "verde": 1005,
- "amarillo": 2,
+ "total": 1024,
+ "verde": 1008,
+ "amarillo": 1,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -205,6 +205,17 @@
    "tipo": "lista",
    "guarda": true,
    "dato": "fx.fondo.donde",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "fondo-selector",
+   "control": "Qué reemplaza el papel",
+   "tipo": "lista",
+   "guarda": true,
+   "dato": "fx.fondo.cubrir",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -802,7 +813,7 @@
    "guarda": true,
    "dato": "fx.portadaSinFoto.muestra",
    "llega": false,
-   "seVe": false,
+   "seVe": true,
    "estado": "rojo",
    "nota": "se guarda pero no le llega a la miniatura"
   },
@@ -2163,6 +2174,17 @@
   },
   {
    "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2383,11 +2405,11 @@
   },
   {
    "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "bloque": "casa-estilo-bilingue",
+   "control": "(sin rótulo)",
    "tipo": "checkbox",
    "guarda": true,
-   "dato": "fx.novedades",
+   "dato": "fx.bilingue.on",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -2398,7 +2420,7 @@
    "control": "(sin rótulo)",
    "tipo": "checkbox",
    "guarda": true,
-   "dato": "fx.bilingue.on",
+   "dato": "fx.bilingue.reemplazar",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -8277,9 +8299,8 @@
    "guarda": true,
    "dato": "fx.pasevoz.titulo",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
