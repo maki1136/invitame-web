@@ -361,6 +361,8 @@
           '<input type="file" id="adornofile" accept="image/*" style="display:none" onchange="subirAdorno(this)">'+
           (D.fx.diseno.adornoCustom?'<div style="margin-top:8px;display:flex;align-items:center;gap:10px"><img src="'+D.fx.diseno.adornoCustom+'" style="max-height:40px;background:#eee;border-radius:6px;padding:3px"><button class="lnk" onclick="D.fx.diseno.adornoCustom=\'\';renderPanel()">Quitar el mío</button></div>':'')+
         '</div>'+
+        /* 28/12 (Taller): avisos, menú y patrocinadores nacen después y no llevaban el adorno (salía la viñeta de la colección, ej. la cruz de Seda y oro). Opt-in. */
+        ((D.fx.diseno.adorno||D.fx.diseno.adornoCustom)?'<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;cursor:pointer"><input type="checkbox" '+(D.fx.diseno.adornoEnNuevas===true?'checked ':'')+'onchange="D.fx.diseno.adornoEnNuevas=this.checked;if(typeof postPreview===\'function\')postPreview()" style="width:18px;height:18px"> Ponerlo también en Avisos, Menú y Patrocinadores</label>':'')+
       '</div>'+
       '<div class="hint" style="margin-top:2px">Los efectos se ven en la invitación real. Tocá <b>Guardar y publicar</b> y abrí la invitación para verlos.</div>';
   }
