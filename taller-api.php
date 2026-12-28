@@ -224,6 +224,33 @@ function evento($slug) {
     'estado' => (string)$g('estado'), 'coleccion' => (string)($fx['coleccion'] ?? ''), 'paquete' => (string)$g('paquete'),
     'fecha' => substr((string)$g('fecha'), 0, 10), 'tipoEvento' => (string)$g('tipoEvento'), 'cover' => (string)$g('cover'));
 }
+/* 28/12/2026 · Jazmín: «cuando Pau mande a diseñar una invitación, que no pida el nombre,
+   que pida directamente la clave». La clave de compra (ej. CMTP1214) queda en la
+   invitación como `orden` cuando la clienta llena el formulario. Devuelve la invitación
+   más nueva con esa clave, o null si todavía no hay ninguna. */
+function claveLimpia($c) {
+  $c = strtoupper(preg_replace('/\s+/', '', (string)$c));
+  return preg_match('/^[A-Z0-9][A-Z0-9_-]{1,29}$/', $c) ? $c : '';
+}
+function eventoPorClave($clave) {
+  global $FS, $auth;
+  $clave = claveLimpia($clave);
+  if ($clave === '' || !$auth) return null;
+  $q = array('structuredQuery' => array(
+    'from' => array(array('collectionId' => 'inv_eventos')),
+    'where' => array('fieldFilter' => array('field' => array('fieldPath' => 'orden'), 'op' => 'EQUAL', 'value' => array('stringValue' => $clave))),
+    'select' => array('fields' => array(array('fieldPath' => 'orden'))),
+    'limit' => 5));
+  list($r, $c) = pedir(rtrim($FS, '/') . ':runQuery', 'POST', json_encode($q), $auth);
+  if ($c != 200) return null;
+  $mejor = null; $cuando = '';
+  foreach ((array)json_decode($r, true) as $f) {
+    if (empty($f['document']['name'])) continue;
+    $t = (string)($f['document']['createTime'] ?? '');
+    if ($mejor === null || $t > $cuando) { $mejor = basename($f['document']['name']); $cuando = $t; }
+  }
+  return $mejor === null ? null : evento($mejor);
+}
 /* sugerencia simple de tipo, hasta que esté la IA (etapa 2) */
 function sugerirTipo($txt) {
   $t = mb_strtolower($txt, 'UTF-8');
@@ -364,6 +391,12 @@ if ($accion === 'evento') {
   salir(array('ok' => true, 'evento' => $e));
 }
 
+if ($accion === 'buscar_clave') {
+  $cl = claveLimpia($in['clave'] ?? '');
+  if ($cl === '') salir(array('ok' => false, 'error' => 'clave'), 400);
+  salir(array('ok' => true, 'clave' => $cl, 'evento' => eventoPorClave($cl)));
+}
+
 if ($accion === 'crear') {
   /* 23/12/2026 · antes Aylen no podía cargar pedidos («No se cargó (sin-permiso)»): ahora sí */
   $slug = preg_replace('/[^a-z0-9-]/', '', strtolower(limpio($in['slug'] ?? '', 80)));
@@ -384,11 +417,13 @@ if ($accion === 'crear') {
   if ($sector === 'personalizada') $tipo = 'personalizado';
   $asig = (string)($in['asignada'] ?? '');
   if (!in_array($asig, $DISENADORAS, true)) $asig = $tipo === 'personalizado' ? 'Aylen' : 'Claude';
+  $clave = claveLimpia($in['clave'] ?? '');
   $ev = $slug !== '' ? evento($slug) : null;
+  if ($slug === '' && $clave !== '') { $ev = eventoPorClave($clave); if ($ev && !empty($ev['slug'])) $slug = $ev['slug']; }
   $id = gmdate('ymd-His') . '-' . codigo(4);
   $doc = array(
     'id' => $id, 'creado' => gmdate('Y-m-d\TH:i:s\Z'), 'creadoPor' => $YO['nombre'],
-    'slug' => $slug, 'evento' => $ev ?: array(), 'cliente' => limpio($in['cliente'] ?? '', 120),
+    'slug' => $slug, 'evento' => $ev ?: array(), 'cliente' => limpio($in['cliente'] ?? '', 120), 'clave' => $clave,
     'texto' => $texto, 'adjuntos' => $adj, 'tipo' => $tipo, 'tipoSugerido' => $sug,
     'sector' => $sector, 'diseno' => limpio($in['diseno'] ?? '', 120),
     'estado' => 'nuevo', 'asignada' => $asig,

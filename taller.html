@@ -482,7 +482,7 @@ function prolijo(t){
 function nombreDe(p){
   var ev = p.evento || {};
   var n = ev.existe ? [prolijo(ev.n1), prolijo(ev.n2)].filter(Boolean).join(' y ') : '';
-  return n || prolijo(p.cliente) || p.slug || 'Sin invitación';
+  return n || prolijo(p.cliente) || p.slug || (p.clave ? 'Clave '+p.clave : '') || 'Sin invitación';
 }
 function filaPedido(p){
   var ev = p.evento || {}, sec = sectorDe(p);
@@ -574,6 +574,7 @@ function tarjeta(p){
   if(p.urgente) h += '<span class="etq falta-info">Urgente</span>';
   if(p.flow && p.flow !== '') h += '<span class="etq para-aprobar">'+({pendiente:'Sobre/fondo con IA: en cola',haciendo:'Sobre/fondo con IA: haciéndose',listo:'Sobre/fondo con IA: listo'}[p.flow]||'')+'</span>';
   h += '</div></div>';
+  if(p.clave) h += '<div class="meta" style="margin-top:6px"><b>Clave de compra:</b> '+esc(p.clave)+'</div>';
   if(p.diseno) h += '<div class="meta" style="margin-top:6px"><b>Diseño elegido:</b> '+esc(p.diseno)+'</div>';
   /* relación con su pedido original y con las otras modificaciones de la misma invitación */
   if(p.slug){
@@ -708,10 +709,13 @@ function pintarNuevo(sec){
     '<a href="#" id="ncambiar" class="meta" style="text-decoration:underline">cambiar tipo</a></div>'+
     '<p class="meta">Pega tal cual lo que mandó la clienta. Este paso no cambia la invitación: sólo deja el pedido en la cola. (Las invitaciones que llegan por el formulario de la clienta entran solas en «Prediseñadas».)</p>'+
     '<select id="nsec" hidden><option value="modificacion">Modificación</option><option value="predisenada">Prediseñada</option><option value="personalizada">Personalizada</option></select>'+
-    '<label for="nslug">Invitación (el código del link, ej. 1-arya)</label><input id="nslug" placeholder="ej. karla-estefani"><div class="evinfo" id="nev"></div>'+
+    /* 28/12 · Jazmín: para una invitación NUEVA (personalizada o prediseñada) se pide la CLAVE
+       de compra, no el nombre ni el link: con la clave se encuentra sola la invitación del formulario. */
+    '<div id="nclaveWrap"><label for="nclave">Clave de compra (la de la clienta, ej. CMTP1214)</label><input id="nclave" placeholder="ej. CMTP1214" autocapitalize="characters" style="text-transform:uppercase"><div class="evinfo" id="ncl"></div></div>'+
+    '<div id="nslugWrap"><label for="nslug">Invitación (el código del link, ej. 1-arya)</label><input id="nslug" placeholder="ej. karla-estefani"><div class="evinfo" id="nev"></div></div>'+
     '<div id="ndisWrap" hidden><label for="ndis">Diseño del catálogo que eligió (nombre o número)</label><input id="ndis" placeholder="ej. Óleo azul · 34"></div>'+
     '<div id="ntipoWrap"><label for="ntipo">La invitación original es…</label><select id="ntipo"><option value="catalogo">Prediseñada (de catálogo)</option><option value="personalizado">Personalizada (diseño exclusivo)</option></select><div class="sug" id="nsug"></div></div>'+
-    '<label for="ntxt">Qué pide</label><textarea id="ntxt" placeholder="Pega aquí el mensaje de la clienta"></textarea>'+
+    '<label for="ntxt" id="ntxtLab">Qué pide</label><textarea id="ntxt" placeholder="Pega aquí el mensaje de la clienta"></textarea>'+
     '<label>Capturas, fotos, referencias o archivos de la clienta (Word, PDF, audios… opcional)</label><input type="file" id="nfile" accept="'+ACEPTA+'" multiple><div class="prev" id="nprev"></div>'+
     '<label for="nasig">Asignar a</label><select id="nasig">'+DISENADORAS.map(function(d){ return '<option value="'+d+'">'+d+(d==='Claude'?' (lo hace solo, cada hora)':'')+'</option>'; }).join('')+'</select>'+
     '<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="nurg" style="width:auto"> Es urgente</label>'+
@@ -721,6 +725,10 @@ function pintarNuevo(sec){
     var sc = $('nsec').value;
     $('ndisWrap').hidden = sc !== 'predisenada';
     $('ntipoWrap').hidden = sc !== 'modificacion';
+    var nueva = sc !== 'modificacion';
+    $('nclaveWrap').hidden = !nueva; $('nslugWrap').hidden = nueva;
+    $('ntxtLab').textContent = nueva ? 'Comentarios de la clienta a tener en cuenta' : 'Qué pide';
+    $('ntxt').placeholder = nueva ? 'Pega aquí todo lo que pidió la clienta: colores, estilo, fotos de inspiración, regalo…' : 'Pega aquí el mensaje de la clienta';
     if(!tocoAsig) $('nasig').value = (sc === 'personalizada' || (sc === 'modificacion' && $('ntipo').value === 'personalizado')) ? 'Aylen' : 'Claude';
   }
   $('nsec').value = sec;
@@ -750,6 +758,21 @@ function pintarNuevo(sec){
       } catch(err){}
     }, 500);
   };
+  var tCl = null, SLUG_CLAVE = '';
+  $('nclave').oninput = function(){
+    var v = this.value.replace(/\s+/g,'').toUpperCase();
+    clearTimeout(tCl); $('ncl').textContent=''; $('ncl').className='evinfo'; SLUG_CLAVE = '';
+    if(v.length < 3) return;
+    tCl = setTimeout(async function(){
+      try { var j = await llamar({accion:'buscar_clave', clave:v}); var e = j.evento;
+        if(e && e.existe){ SLUG_CLAVE = e.slug;
+          $('ncl').className='evinfo ok'; $('ncl').textContent = '✓ '+[e.n1,e.n2].filter(Boolean).join(' y ')+(e.fecha?' · '+e.fecha:'')+' · '+e.slug;
+          var o = PEDIDOS.filter(function(x){ return x.slug === e.slug && sectorDe(x) !== 'modificacion' && x.estado !== 'cancelado'; })[0];
+          if(o) $('ncl').textContent += ' · ojo: ya hay un pedido de esta invitación en '+SECTORES[sectorDe(o)]; }
+        else { $('ncl').className='evinfo'; $('ncl').textContent = 'Todavía no hay una invitación con esa clave (la clienta no mandó el formulario). Igual se carga el pedido con la clave.'; }
+      } catch(err){}
+    }, 500);
+  };
   $('nfile').onchange = async function(){
     var fs = Array.prototype.slice.call(this.files||[]); this.value='';
     for(var i=0;i<fs.length;i++){
@@ -760,11 +783,13 @@ function pintarNuevo(sec){
   };
   $('ncrear').onclick = async function(){
     var txt = $('ntxt').value.trim();
-    if(!txt){ aviso('Falta pegar qué pide la clienta.', true); return; }
+    var scx = $('nsec').value, clv = $('nclave').value.replace(/\s+/g,'').toUpperCase();
+    if(scx !== 'modificacion' && !clv){ aviso('Falta la clave de compra de la clienta.', true); return; }
+    if(!txt){ aviso(scx !== 'modificacion' ? 'Faltan los comentarios de la clienta.' : 'Falta pegar qué pide la clienta.', true); return; }
     this.disabled = true;
     try {
       var sc = $('nsec').value;
-      var j = await llamar({accion:'crear', sector:sc, slug:$('nslug').value.trim(), texto:txt, adjuntos:ADJ, tipo: sc==='modificacion' ? $('ntipo').value : (sc==='personalizada'?'personalizado':'catalogo'), diseno: sc==='predisenada' ? $('ndis').value.trim() : '', asignada:$('nasig').value, urgente:$('nurg').checked});
+      var j = await llamar({accion:'crear', sector:sc, slug: sc==='modificacion' ? $('nslug').value.trim() : SLUG_CLAVE, clave: sc==='modificacion' ? '' : clv, texto:txt, adjuntos:ADJ, tipo: sc==='modificacion' ? $('ntipo').value : (sc==='personalizada'?'personalizado':'catalogo'), diseno: sc==='predisenada' ? $('ndis').value.trim() : '', asignada:$('nasig').value, urgente:$('nurg').checked});
       PEDIDOS.unshift(j.pedido);
       aviso('Pedido cargado en «'+SECTORES[sectorDe(j.pedido)]+'», asignado a '+esc(j.pedido.asignada)+'.');
       PESTANA = 'todos'; ABIERTO.pend = true; DETALLE[j.pedido.id] = true;
