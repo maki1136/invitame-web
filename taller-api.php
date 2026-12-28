@@ -222,7 +222,7 @@ function evento($slug) {
   $fx = isset($f['fx']) ? deFirestore($f['fx']) : array();
   return array('existe' => true, 'slug' => $slug, 'n1' => (string)$g('n1'), 'n2' => (string)$g('n2'),
     'estado' => (string)$g('estado'), 'coleccion' => (string)($fx['coleccion'] ?? ''), 'paquete' => (string)$g('paquete'),
-    'fecha' => substr((string)$g('fecha'), 0, 10), 'tipoEvento' => (string)$g('tipoEvento'), 'cover' => (string)$g('cover'));
+    'fecha' => substr((string)$g('fecha'), 0, 10), 'tipoEvento' => (string)$g('tipoEvento'), 'cover' => (string)$g('cover'), 'orden' => strtoupper(trim((string)$g('orden'))));
 }
 /* 28/12/2026 · Jazmín: «cuando Pau mande a diseñar una invitación, que no pida el nombre,
    que pida directamente la clave». La clave de compra (ej. CMTP1214) queda en la
@@ -371,12 +371,13 @@ if ($accion === 'listar') {
   sincronizar(false);
   $l = todos();
   /* 14/12 · diseño nuevo: la fila muestra tipo de evento, fecha y portada. Los pedidos viejos
-     guardaron el resumen sin esos datos: se completa una sola vez y queda guardado. */
+     guardaron el resumen sin esos datos: se completa una sola vez y queda guardado.
+     28/12: también la clave de compra (`orden`), para poder buscar por clave. */
   $hechos = 0;
   foreach ($l as $i => $p) {
     if ($hechos >= 15) break;
     $s = (string)($p['slug'] ?? ''); $ev = $p['evento'] ?? array();
-    if ($s === '' || !is_array($ev) || array_key_exists('fecha', $ev) || ($ev['existe'] ?? null) === false) continue;
+    if ($s === '' || !is_array($ev) || array_key_exists('orden', $ev) || ($ev['existe'] ?? null) === false) continue;
     $nuevo = evento($s); $hechos++;
     if (!is_array($nuevo)) continue;
     $l[$i]['evento'] = $nuevo; $d = $p; $d['evento'] = $nuevo;
