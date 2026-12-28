@@ -8,6 +8,12 @@
 
    EL DATO — fx.eventosIconos = { 1: 'iglesia', 2: 'copas', 3: '' }
    Panel: LUGAR_VEST, arriba de «Ceremonia 1». Corre también en la miniatura.
+
+   ★ 28/12/2026 · SIN FOTO DEL LUGAR (Taller, Donatella: «más simple, sin foto
+   del lugar pero sí con la ubicación de Maps»). Opt-in, por lugar:
+   fx.eventosSinFoto = { 1: true, 2: true } esconde la foto (.ph) de ese lugar;
+   el nombre, la dirección, «Ver mapa» y «Agendar» quedan igual. Sin el dato no
+   cambia nada (REGLA #1: las entregadas no lo tienen).
    ============================================================================ */
 (function () {
   'use strict';
@@ -33,6 +39,8 @@
   function svg(k) { var i = IC[k]; return i ? '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + i[1] + '</svg>' : ''; }
 
   var ID_CSS = 'inv-iconos-eventos';
+  var ID_CSS_SF = 'inv-eventos-sin-foto';
+  var CSS_SF = 'html body [data-sec="eventos"] .evento[data-ev-sinfoto] .ph{display:none!important}';
   var CSS =
     'html body [data-sec="eventos"] .evento[data-ev-ico] .bd::before{display:none!important}' +
     'html body [data-sec="eventos"] .ev-ico{display:flex;align-items:center;justify-content:center;width:58px;height:58px;box-sizing:border-box;padding:13px;' +
@@ -46,8 +54,16 @@
     var e = ev(); if (!e) return;
     var c = (e.fx && e.fx.eventosIconos) || {};
     var cards = document.querySelectorAll('[data-sec="eventos"] .evento');
-    var firma = JSON.stringify(c) + '|' + cards.length;
-    var hay = false;
+    var sf = (e.fx && e.fx.eventosSinFoto) || {};
+    var firma = JSON.stringify(c) + '|' + JSON.stringify(sf) + '|' + cards.length;
+    var hay = false, haySF = false;
+    [].forEach.call(cards, function (card, i) {
+      if (sf[i + 1] === true || sf[i + 1] === 1 || sf[i + 1] === '1') { haySF = true; card.setAttribute('data-ev-sinfoto', '1'); }
+      else card.removeAttribute('data-ev-sinfoto');
+    });
+    var stSF = document.getElementById(ID_CSS_SF);
+    if (haySF && !stSF) { stSF = document.createElement('style'); stSF.id = ID_CSS_SF; stSF.textContent = CSS_SF; (document.head || document.documentElement).appendChild(stSF); }
+    if (!haySF && stSF) stSF.remove();
     [].forEach.call(cards, function (card, i) {
       var k = String(c[i + 1] || ''), bd = card.querySelector('.bd'), ya = card.querySelector('.ev-ico');
       if (!IC[k] || !bd) { if (ya) ya.remove(); card.removeAttribute('data-ev-ico'); return; }
@@ -67,7 +83,8 @@
   function borrador() { try { return (typeof D === 'object' && D) ? D : null; } catch (e) { return null; } }
   function refrescar() { if (typeof postPreview === 'function') { try { postPreview(); } catch (e) {} } }
   function datos(d) { d.fx = d.fx || {}; d.fx.eventosIconos = d.fx.eventosIconos || {}; return d.fx.eventosIconos; }
-  function firmaD(d) { return String(d.slug || '') + '|' + JSON.stringify((d.fx || {}).eventosIconos || {}); }
+  function firmaD(d) { return String(d.slug || '') + '|' + JSON.stringify((d.fx || {}).eventosIconos || {}) + '|' + JSON.stringify((d.fx || {}).eventosSinFoto || {}); }
+  function datosSF(d) { d.fx = d.fx || {}; d.fx.eventosSinFoto = d.fx.eventosSinFoto || {}; return d.fx.eventosSinFoto; }
 
   function construir(d) {
     var caja = document.createElement('div'); caja.id = ID;
@@ -92,6 +109,11 @@
         fila.appendChild(b);
       });
       caja.appendChild(fila);
+      var lab = document.createElement('label'); lab.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px;cursor:pointer';
+      var chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = !!datosSF(d)[n];
+      chk.onchange = function () { var dd = borrador() || d; var o = datosSF(dd); if (chk.checked) o[n] = true; else delete o[n]; refrescar(); var v = document.getElementById(ID); if (v) v.remove(); };
+      lab.appendChild(chk); lab.appendChild(document.createTextNode('Sin foto del lugar (quedan la dirección y el mapa)'));
+      caja.appendChild(lab);
     });
     caja.__d = firmaD(d);
     return caja;
