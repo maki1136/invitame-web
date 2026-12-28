@@ -409,6 +409,24 @@ const INV = {
 // El backup (bajar TODA la base) solo tiene sentido en el admin. NO se expone en la
 // invitacion publica (/i/): ahi no hace falta y no debe estar al alcance de un invitado.
 if (!location.pathname.startsWith('/i/')) {
+  /* ★ 28/12/2026 (Jazmín: «cuando ingreso a la plataforma se queda así un rato largo
+     pensando»). exportAll baja TODOS los invitados de TODAS las invitaciones
+     (10.750 al 28/12, ~24 s) y se usaba para cosas que sólo necesitan la lista de
+     invitaciones (el listado, el próximo N° de evento). Esto baja sólo eventos (~3 s). */
+  INV.listEventos = async function(){
+    return (await getDocs(collection(db, EV))).docs.map(d=>({id:d.id, ...d.data()}));
+  };
+  /* Cuántos invitados y pases tiene cada invitación. Es la parte lenta: se pide
+     aparte, en segundo plano, y queda guardada mientras la pestaña esté abierta. */
+  let _conteos = null;
+  INV.conteoInvitados = async function(){
+    if (_conteos) return _conteos;
+    const counts = {}, pers = {};
+    (await getDocs(collection(db, GU))).docs.forEach(d => { const g = d.data() || {};
+      if (g.activo !== false) { counts[g.slug] = (counts[g.slug]||0) + 1; pers[g.slug] = (pers[g.slug]||0) + (parseInt(g.usosMax,10)||1); } });
+    _conteos = { counts, pers };
+    return _conteos;
+  };
   INV.exportAll = async function(){
     const ev=(await getDocs(collection(db, EV))).docs.map(d=>({id:d.id, ...d.data()}));
     const gu=(await getDocs(collection(db, GU))).docs.map(d=>({id:d.id, ...d.data()}));
