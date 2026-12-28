@@ -83,7 +83,25 @@
     if (k.textContent !== kick) k.textContent = kick;
     k.style.display = kick ? '' : 'none';
     if (h.textContent !== titulo) h.textContent = titulo;
+    adornoComoLasDemas(sec, k);
     return sec;
+  }
+  /* ★ 28/12 (Taller, karime-y-daniel: «quitar cruz»). El motor pone el adorno
+     (el de catálogo o el propio, `fx.diseno.adorno` / `adornoCustom`) UNA vez al
+     cargar; estas secciones nacen después y se quedaban sin él, y la colección les
+     dibuja su viñeta de siempre (en Seda y oro: ramitas con una cruz).
+     OPT-IN: sólo con `fx.diseno.adornoEnNuevas` = true copia el adorno que llevan
+     las demás secciones. Apagado (todas las de antes) no cambia nada. */
+  function adornoComoLasDemas(sec, kick) {
+    var e = ev() || {}, dz = (e.fx && e.fx.diseno) || {};
+    var puesto = sec.querySelector(':scope > .adorno[data-sn]');
+    var propio = sec.querySelector(':scope > .adorno:not([data-sn])');   /* ya se lo puso el motor */
+    var modelo = (on(dz.adornoEnNuevas) && !propio) ? document.querySelector('.frame section.sec > .adorno:not([data-sn])') : null;
+    if (!modelo) { if (puesto && puesto.parentNode) puesto.parentNode.removeChild(puesto); return; }
+    if (puesto && puesto.outerHTML.replace(/ data-sn="1"/, '') === modelo.outerHTML) return;
+    if (puesto && puesto.parentNode) puesto.parentNode.removeChild(puesto);
+    var n = modelo.cloneNode(true); n.setAttribute('data-sn', '1');
+    sec.insertBefore(n, kick);
   }
   function quitar(key) {
     var s = document.getElementById('sn-' + key);
