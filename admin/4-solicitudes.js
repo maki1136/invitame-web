@@ -89,7 +89,9 @@
     if(!box){box=document.createElement('div');box.id='invbox';box.style.cssText='position:fixed;inset:0;background:rgba(73,17,26,.55);display:flex;align-items:flex-start;justify-content:center;z-index:9999;padding:26px 18px;overflow:auto';document.body.appendChild(box);}
     box.innerHTML='<div class="invmodal" style="background:#fff;max-width:780px;width:100%;border-radius:14px;padding:20px;font-family:Nunito,sans-serif"><div style="color:#9a8f88">Cargando…</div></div>';
     try{
-      const data=await INV.exportAll();
+      /* ★ 28/12/2026: sólo las invitaciones (rápido); los invitados se cuentan después, sin hacer esperar */
+      const _evsP=(INV.listEventos?INV.listEventos():INV.exportAll().then(d=>d.eventos));
+      const data={eventos:await _evsP};
       /* Quién armó cada una: vive en `inv_privado` (no en el evento, que es público).
          Una sola lectura de toda la colección: es chica, un documento por invitación. */
       _autores={};
@@ -98,9 +100,7 @@
         const _pv=await _m.getDocs(_m.collection(window.INV.db,'inv_privado'));
         _pv.forEach(function(d){ const x=d.data()||{}; _autores[d.id]={creo:x.creadoPor||'', guardo:x.guardadoPor||'', el:x.guardadoEl||'', creada:x.creadoEl||''}; });
       }catch(_e){ /* sin permiso o sin conexión: la columna queda vacía, no se rompe nada */ }
-      const counts={},pers={};
-      data.invitados.forEach(g=>{if(g.activo!==false){counts[g.slug]=(counts[g.slug]||0)+1;pers[g.slug]=(pers[g.slug]||0)+(parseInt(g.usosMax,10)||1);}});
-      _invData=data.eventos.map(ev=>({ev,inv:counts[ev.slug]||0,pp:pers[ev.slug]||0}))
+      _invData=data.eventos.map(ev=>({ev,inv:null,pp:null}))
         /* ★ 16/10/2026 (Jazmín): las más nuevas arriba, por fecha de CREACIÓN
            (`creadoEl` en inv_privado). Las viejas que no la tienen anotada usan
            la fecha del último guardado. */
@@ -117,6 +117,12 @@
         '</tr></thead><tbody id="invrows"></tbody></table></div>'+
         '<div style="margin-top:14px;text-align:right"><button style="background:#efe7de;color:#49111A;border:0;border-radius:20px;padding:8px 16px;font-family:Nunito;font-weight:700;cursor:pointer" onclick="document.getElementById(\'invbox\').remove()">Cerrar</button></div>';
       pintarFilasInv(_invData);
+      if(INV.conteoInvitados){
+        INV.conteoInvitados().then(c=>{
+          _invData.forEach(r=>{r.inv=c.counts[r.ev.slug]||0;r.pp=c.pers[r.ev.slug]||0;});
+          if(el('invrows')) filtrarInv();
+        }).catch(()=>{});
+      }
     }catch(e){console.error(e);box.querySelector('.invmodal').innerHTML='<p style="color:#F56770">Error: '+(e.message||e)+'</p>';}
   }
   function filtrarInv(){const q=(el('invfiltro').value||'').toLowerCase();
@@ -162,7 +168,7 @@
       return '<tr style="border-bottom:1px solid #f1eae2">'+
         '<td style="padding:9px 6px;color:#6D1233;font-weight:700">'+(ev.nEvento||'—')+'</td>'+
         (esMuestraInv(ev)?'<td style="padding:9px 6px;font-weight:800;color:#b0577a;font-size:12px;letter-spacing:.3px">'+ordenDe(ev)+'</td>':'<td style="padding:9px 6px">'+(ev.orden||'—')+'</td>')+
-        '<td style="padding:9px 6px"><b>'+(nom||'—')+'</b><div style="font-size:11px;color:#b0a89f">'+s+' · '+r.inv+' inv · '+r.pp+' pases</div></td>'+
+        '<td style="padding:9px 6px"><b>'+(nom||'—')+'</b><div style="font-size:11px;color:#b0a89f">'+s+' · '+(r.inv==null?'… inv · … pases':r.inv+' inv · '+r.pp+' pases')+'</div></td>'+
         '<td style="padding:9px 6px;color:#7d756c">'+fmt(ev.fecha)+'</td>'+
         '<td style="padding:9px 6px;color:#7d756c;font-size:12px">'+quien(s)+(creadaDe(s)?'<div style="font-size:10px;color:#b0a89f">'+(((_autores[s]||{}).creada)?'creada ':'guardada ')+fmt(creadaDe(s))+'</div>':'')+'</td>'+
         '<td style="padding:9px 6px;text-align:right;white-space:nowrap">'+
@@ -234,7 +240,7 @@
       const existe=await INV.getEvento(ns);
       if(existe){ alert('⚠️ Ya existe una invitación con la dirección «'+ns+'». No la piso: elegí otra dirección para la copia.'); return; }
       const {invitados, ...cfg}=D;
-      let nEvento; try{ const _all=await INV.exportAll(); const _mx=_all.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0); nEvento=_mx+1; }catch(_e){ nEvento=(parseInt(D.nEvento,10)||1)+1; }
+      let nEvento; try{ const _all={eventos:await (INV.listEventos?INV.listEventos():INV.exportAll().then(d=>d.eventos))}; const _mx=_all.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0); nEvento=_mx+1; }catch(_e){ nEvento=(parseInt(D.nEvento,10)||1)+1; }
       /* ⚠️ LOS NÚMEROS DE SEGUIMIENTO NO SE COPIAN. El nº de evento y el nº de
          orden identifican UNA venta: si la copia se los lleva, quedan dos
          invitaciones con el mismo número y el seguimiento deja de servir.
@@ -275,7 +281,7 @@
       /* ⚠️ Mismo cuidado que en "Duplicar": el nº de evento, el nº de orden y la
          versión del motor son de la venta original, no de la copia. Este botón
          se los llevaba: por eso hay invitaciones distintas con el mismo número. */
-      let _nEv; try{ const _a=await INV.exportAll(); _nEv=_a.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0)+1; }catch(_e){ _nEv=(parseInt(ev.nEvento,10)||1)+1; }
+      let _nEv; try{ const _a={eventos:await (INV.listEventos?INV.listEventos():INV.exportAll().then(d=>d.eventos))}; _nEv=_a.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0)+1; }catch(_e){ _nEv=(parseInt(ev.nEvento,10)||1)+1; }
       delete _c.orden; delete _c.ver;
       if (window.INVVESTIR) (INVVESTIR.limpiarParaOtraFiesta || INVVESTIR.limpiarLoQueEsDeOtros)(_c);   /* la voz y la galería, igual que en «Duplicar» */
       await INV.saveEvento(ns,{..._c,slug:ns,nEvento:_nEv,tpl:(ev.tpl||'')+' (copia)'});

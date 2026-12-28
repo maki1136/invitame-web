@@ -1008,7 +1008,7 @@
       _demoAceptado=_firma;
     }
     const slug=(D.slug||"").trim();
-    if(!D.nEvento){ try{ const _all=await INV.exportAll(); const _mx=_all.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0); D.nEvento=_mx+1; }catch(_e){ D.nEvento=1; } }
+    if(!D.nEvento){ try{ const _all={eventos:await (INV.listEventos?INV.listEventos():INV.exportAll().then(d=>d.eventos))}; const _mx=_all.eventos.reduce((m,e)=>Math.max(m,parseInt(e.nEvento,10)||0),0); D.nEvento=_mx+1; }catch(_e){ D.nEvento=1; } }
     if(!slug){alert("Poné la 'Dirección del evento' en la pestaña PRINCIPAL (ej: maria-y-diego).");return;}
     /* ★ 11/12 (Jazmín: «quiero que la plataforma avise cuando el nombre esté repetido… ayer el
        problema fue porque las dos invitaciones tenían el mismo nombre» — Vale armó una nueva
