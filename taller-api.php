@@ -502,6 +502,15 @@ if ($accion === 'actualizar') {
       if (adjuntoOk($u) && !in_array($u, $adj, true)) $adj[] = $u; }
     if (count($adj) !== count((array)($doc['adjuntos'] ?? array()))) { $doc['adjuntos'] = array_slice($adj, 0, 30); $cambios[] = 'Adjuntos agregados'; }
   }
+  /* 28/12/2026 · el pedido de Analía y Carlos quedó trabado: Jazmín contestó lo que faltaba (canción y
+     referencias) pero seguía en «Falta información» y la tarea de cada hora sólo toma los «nuevos».
+     Ahora, si alguien del equipo agrega una nota o adjuntos a un pedido que esperaba información
+     (y no le cambia el estado a mano), vuelve solo a la cola de Claude. */
+  if ($YO['rol'] !== 'robot' && ($doc['estado'] ?? '') === 'falta-info' && !isset($in['estado']) && !isset($in['faltaInfo'])
+      && (in_array('Nota agregada', $cambios, true) || in_array('Adjuntos agregados', $cambios, true))) {
+    $doc['estado'] = 'nuevo'; $doc['faltaInfo'] = '';
+    $cambios[] = 'Llegó la información que faltaba: vuelve a la cola';
+  }
   if (!$cambios) salir(array('ok' => true, 'pedido' => $doc, 'sinCambios' => true));
   foreach ($cambios as $c) hist($doc, $c);
   $doc['actualizado'] = gmdate('Y-m-d\TH:i:s\Z');
