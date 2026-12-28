@@ -428,8 +428,22 @@
     for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; p.push((cx + q * Math.cos(a)).toFixed(1) + ' ' + (cy + q * Math.sin(a)).toFixed(1)); }
     return 'M' + p.join(' L') + ' Z';
   }
+  /* 28/12 (Taller, Donatella): el adorno de arriba de los títulos se puede
+     cambiar por OTRO de la colección desde el panel (fx.diseno.adornoColeccion).
+     OPT-IN: vacío = el de la temática, como siempre (las entregadas no cambian). */
+  function adornoElegido() {
+    try { var v = String((((ev().fx) || {}).diseno || {}).adornoColeccion || ''); return /^[a-z]+$/.test(v) ? v : ''; } catch (e) { return ''; }
+  }
   function adornoSVG(c) {
-    var a = E.adorno, pa = PAPEL;
+    var a = adornoElegido() || E.adorno, pa = PAPEL;
+    /* FLOR silvestre (cosmos): ocho pétalos rosa con su vena y el centro amarillo
+       (colores fijos: es la flor del fondo de acuarela) */
+    if (a === 'flor') {
+      var fl = '';
+      for (var f = 0; f < 8; f++) fl += '<g transform="rotate(' + (f * 45) + ' 24 24)"><path d="M24 23 C20 18 19.5 10 22 5.5 C23 6.6 25 6.6 26 5.5 C28.5 10 28 18 24 23 Z"/><path d="M24 21 V9" stroke="#C96F8E" stroke-width=".7" fill="none" opacity=".6"/></g>';
+      return svg('<g fill="#F2AFC4" stroke="#D98AA5" stroke-width=".6">' + fl + '</g>' +
+        '<circle cx="24" cy="24" r="4.6" fill="#F2C14E"/><g fill="#C98A1E"><circle cx="22.4" cy="22.8" r=".8"/><circle cx="25.6" cy="22.8" r=".8"/><circle cx="24" cy="25.8" r=".8"/></g>');
+    }
     /* PIXEL: estrellita de 8×8 «píxeles», bordes duros (nada de Nintendo) */
     if (a === 'pixel') {
       var G = ['...##...', '...##...', '########', '.######.', '..####..', '.##..##.', '##....##'], r = '';
