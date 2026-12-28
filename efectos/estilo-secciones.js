@@ -486,6 +486,9 @@
       if (cxF) rc += PF + '#fin-texto,' + PF + '#fin-nombres{color:' + cxF + '!important;-webkit-text-fill-color:' + cxF + '!important;text-shadow:none!important}';
       if (rc && !stc) { stc = document.createElement('style'); stc.id = 'est-footer-colores'; document.head.appendChild(stc); }
       if (stc && stc.textContent !== rc) stc.textContent = rc;
+      /* y además en línea con la marca data-estcolor, que es la que reglas-duras respeta como «elegido en el panel» */
+      var ffE = sec.querySelector('#fin-frase'); if (ffE) poner(ffE, 'color', ctF);
+      todos(sec, '#fin-texto, #fin-nombres').forEach(function (el) { poner(el, 'color', cxF); });
       /* ★ 16/11 (Jazmín: «en la foto final no se puede quitar el filtro que
          aparece»). El oscurecido es un degradado que el motor y las colecciones
          ponen ENCIMA de la foto, en el mismo fondo del pie. Con la casilla se
