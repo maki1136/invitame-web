@@ -478,9 +478,14 @@
       }
     }
     if (key === 'footer') {
-      var ff = sec.querySelector('#fin-frase'), ct = colorOk(es.colorTitulo);
-      if (ff) { poner(ff, 'color', ct); poner(ff, 'text-shadow', ct ? 'none' : ''); }
-      todos(sec, '#fin-texto, #fin-nombres').forEach(function (el) { poner(el, 'text-shadow', colorOk(es.colorTexto) ? 'none' : ''); });
+      /* por hoja de estilo y no en línea: el corrector de contraste (reglas-duras) le devuelve
+         al cierre su estilo en línea original y se llevaba el color elegido */
+      var ctF = colorOk(es.colorTitulo), cxF = colorOk(es.colorTexto), stc = document.getElementById('est-footer-colores');
+      var rc = '', PF = 'html body .footer.footer ';
+      if (ctF) rc += PF + '#fin-frase{color:' + ctF + '!important;-webkit-text-fill-color:' + ctF + '!important;text-shadow:none!important}';
+      if (cxF) rc += PF + '#fin-texto,' + PF + '#fin-nombres{color:' + cxF + '!important;-webkit-text-fill-color:' + cxF + '!important;text-shadow:none!important}';
+      if (rc && !stc) { stc = document.createElement('style'); stc.id = 'est-footer-colores'; document.head.appendChild(stc); }
+      if (stc && stc.textContent !== rc) stc.textContent = rc;
       /* ★ 16/11 (Jazmín: «en la foto final no se puede quitar el filtro que
          aparece»). El oscurecido es un degradado que el motor y las colecciones
          ponen ENCIMA de la foto, en el mismo fondo del pie. Con la casilla se
