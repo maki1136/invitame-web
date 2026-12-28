@@ -361,6 +361,10 @@
           '<input type="file" id="adornofile" accept="image/*" style="display:none" onchange="subirAdorno(this)">'+
           (D.fx.diseno.adornoCustom?'<div style="margin-top:8px;display:flex;align-items:center;gap:10px"><img src="'+D.fx.diseno.adornoCustom+'" style="max-height:40px;background:#eee;border-radius:6px;padding:3px"><button class="lnk" onclick="D.fx.diseno.adornoCustom=\'\';renderPanel()">Quitar el mío</button></div>':'')+
         '</div>'+
+        /* 28/12 (Taller, Donatella): en las colecciones Celebra el adorno de arriba de los títulos lo pone la temática; se puede cambiar por otro de la colección. Opt-in: vacío = el de la temática. */
+        (/^celebra/.test(String((D.fx&&D.fx.coleccion)||''))?'<label style="display:block;margin-top:12px;font-size:13px">Adorno de la temática (arriba de cada título)<select style="display:block;width:100%;margin-top:6px" onchange="D.fx.diseno.adornoColeccion=this.value;if(typeof postPreview===\'function\')postPreview()">'+
+          [['','El de la temática'],['flor','Flor silvestre (rosa)'],['nomeolvides','Nomeolvides'],['ramillete','Ramillete de flores'],['bordado','Flor bordada'],['nochebuena','Nochebuena'],['mariposa','Mariposa'],['corona','Corona'],['lazo','Moño'],['nube','Nube con arcoíris'],['luna','Luna'],['globo','Globo']].map(o=>'<option value="'+o[0]+'"'+(((D.fx.diseno.adornoColeccion||'')===o[0])?' selected':'')+'>'+o[1]+'</option>').join('')+
+          '</select></label>':'')+
         /* 28/12 (Taller): avisos, menú y patrocinadores nacen después y no llevaban el adorno (salía la viñeta de la colección, ej. la cruz de Seda y oro). Opt-in. */
         ((D.fx.diseno.adorno||D.fx.diseno.adornoCustom)?'<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;cursor:pointer"><input type="checkbox" '+(D.fx.diseno.adornoEnNuevas===true?'checked ':'')+'onchange="D.fx.diseno.adornoEnNuevas=this.checked;if(typeof postPreview===\'function\')postPreview()" style="width:18px;height:18px"> Ponerlo también en Avisos, Menú y Patrocinadores</label>':'')+
       '</div>'+
