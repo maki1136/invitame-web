@@ -37,7 +37,8 @@
     hashtag:    { sel: '[data-sec="hashtag"]', texto: ':scope > p' },
     /* 9/11 (Jazmín, Alejandra): «en la trivia el textito abajo del título no se puede modificar, y el fondo tampoco» */
     trivia:     { sel: '[data-sec="trivia"]', texto: '#tv-bajada', bajada: '#tv-bajada' },
-    footer:     { sel: '.footer', texto: '' },
+    /* ★ 28/12 (Jazmín, analia-y-carlos): el cierre sobre un fondo claro quedaba con letra blanca: ahora se le puede dar color */
+    footer:     { sel: '.footer', texto: '#fin-texto, #fin-nombres' },
     /* ★ 13/11 (Jazmín): «aunque elijamos un estilo, tenemos que poder realizar
        todos los ajustes»: el mismo diseño (fondo, letra, colores, sin título /
        sin sobretítulo) en TODAS las secciones que no lo tenían. */
@@ -477,6 +478,9 @@
       }
     }
     if (key === 'footer') {
+      var ff = sec.querySelector('#fin-frase'), ct = colorOk(es.colorTitulo);
+      if (ff) { poner(ff, 'color', ct); poner(ff, 'text-shadow', ct ? 'none' : ''); }
+      todos(sec, '#fin-texto, #fin-nombres').forEach(function (el) { poner(el, 'text-shadow', colorOk(es.colorTexto) ? 'none' : ''); });
       /* ★ 16/11 (Jazmín: «en la foto final no se puede quitar el filtro que
          aparece»). El oscurecido es un degradado que el motor y las colecciones
          ponen ENCIMA de la foto, en el mismo fondo del pie. Con la casilla se
