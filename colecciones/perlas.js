@@ -318,7 +318,7 @@
       'font-size:9px!important;letter-spacing:.14em!important;padding:9px 14px!important}',
 
     /* ── VESTIMENTA: EL TRAJE Y EL VESTIDO ───────────────────────────── */
-    'h[c] #dc-mono{display:none!important}',
+    'h[c]:not([data-dc-dibujo]) #dc-mono{display:none!important}' /* 28/12: si en el panel se eligió un dibujo de vestimenta, se ve */,
     /* ★ 3/10/2026 — Maki: «en vestimenta en perlas también agregá una foto».
        Antes la foto se escondía SIEMPRE y quedaban sólo las siluetas. Ahora,
        si Jazmín sube «Dresscode Imagen» en el panel, gana la foto y se
@@ -328,6 +328,8 @@
       'border-radius:14px!important;margin:18px auto 4px!important;' +
       'box-shadow:0 10px 26px rgba(80,65,45,.16)!important;border:0!important;padding:0!important;background:none!important}',
     'h[c] .sec:has(#dress-img[src]) .col-vest{display:none!important}',
+    /* 28/12 · Jazmín (lazaro-y-cinthya): con un dibujo elegido en el panel (Gala, XV…) va ese, no las siluetas de Perlas */
+    'h[c][data-dc-dibujo] .col-vest{display:none!important}',
     'h[c] .col-vest{' +
       'display:flex;align-items:flex-end;justify-content:center;gap:8px;' +
       'margin:10px auto 34px;color:var(--verde,#44513f)}',
