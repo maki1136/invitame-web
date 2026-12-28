@@ -186,6 +186,7 @@ details.hist summary{cursor:pointer;font-weight:700}
 .prev{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .prev img{width:64px;height:64px;object-fit:cover;border-radius:6px}
 .buscar{max-width:none}
+.fp-clave{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;color:#6E5A1F;background:#F3EDD8;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px;user-select:all}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .chips button{border:1px solid var(--hilo);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
 .chips button.on{background:var(--uva,#6D1233);color:#fff;border-color:transparent}
@@ -493,7 +494,9 @@ function filaPedido(p){
   var abierto = !!DETALLE[p.id];
   var h = '<div class="fila-p'+(p.urgente?' urgente':'')+'" id="f-'+esc(p.id)+'">';
   h += foto ? '<img class="mini-foto" src="'+esc(foto)+'" alt="" loading="lazy">' : '<div class="mini-foto">'+ini+'</div>';
-  h += '<div><div class="fp-nom">'+esc(tit)+(p.urgente?' · <span style="color:var(--rosaT)">Urgente</span>':'')+'</div><div class="fp-sub">'+esc(SECTORES[sec])+(p.slug?' · '+esc(p.slug):'')+' · '+esc(p.asignada||'Sin asignar')+'</div></div>';
+  /* 28/12 · Jazmín: «al lado de los nombres, la clave de compra; es súper importante para agilizar» */
+  var clv = p.clave || ev.orden || '';
+  h += '<div><div class="fp-nom">'+esc(tit)+(clv?' <span class="fp-clave">'+esc(clv)+'</span>':'')+(p.urgente?' · <span style="color:var(--rosaT)">Urgente</span>':'')+'</div><div class="fp-sub">'+esc(SECTORES[sec])+(p.slug?' · '+esc(p.slug):'')+' · '+esc(p.asignada||'Sin asignar')+'</div></div>';
   h += '<div class="fp-ev">'+(tipo?'<b>'+tipo+'</b>':'')+(ev.fecha?esc(fechaCorta(ev.fecha)):'')+'</div>';
   h += '<span class="pil '+esc(p.estado)+'">'+esc(nombreEstado(p))+'</span>';
   h += '<span class="hace" title="'+esc(fecha(p.creado))+'">'+esc(haceCuanto(p.creado))+'</span>';
