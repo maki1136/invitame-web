@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-28T17:39:08.617Z",
+ "cuando": "2026-12-28T20:50:32.421Z",
  "slug": "camila-y-tomas",
- "total": 1025,
- "verde": 1009,
- "amarillo": 1,
+ "total": 1028,
+ "verde": 1011,
+ "amarillo": 2,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -2174,6 +2174,17 @@
   },
   {
    "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2388,17 +2399,6 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -4700,6 +4700,39 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.estiloSec.eventos.sinDiseno",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
+   "bloque": "iconos-eventos-selector",
+   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.eventosSinFoto.1",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
+   "bloque": "iconos-eventos-selector",
+   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.eventosSinFoto.2",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
+   "bloque": "iconos-eventos-selector",
+   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.eventosSinFoto.3",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7804,8 +7837,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
