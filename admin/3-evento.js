@@ -94,7 +94,13 @@
         elegir+
         (modo==='foto'?'<label class="lnk" style="cursor:pointer;color:#6D1233">'+ICO.subir+' '+(p.foto?'Cambiar foto':'Subir foto')+'<input type="file" accept="image/*" style="display:none" onchange="subirImgPersona(this,'+i+')"></label>':'')+
         '</div>'+
-        '<span class="x" onclick="delPersona('+i+')">'+ICO.equis+'</span></div>';
+        /* 29/12 · Jazmín: «que se puedan desplazar las personas para no tener que estar subiendo
+           nuevamente las fotos»: flechas para subir o bajar a cada persona con su foto. */
+        '<div style="display:flex;flex-direction:column;align-items:center;gap:4px">'+
+          '<button type="button" title="Subir" onclick="moverPersona('+i+',-1)" '+(i===0?'disabled ':'')+'style="width:30px;height:28px;border:1px solid #e7ddd3;border-radius:8px;background:#fff;cursor:pointer;font-size:13px;line-height:1;color:#6D1233'+(i===0?';opacity:.3':'')+'">▲</button>'+
+          '<span class="x" onclick="delPersona('+i+')">'+ICO.equis+'</span>'+
+          '<button type="button" title="Bajar" onclick="moverPersona('+i+',1)" '+(i===D.personas.length-1?'disabled ':'')+'style="width:30px;height:28px;border:1px solid #e7ddd3;border-radius:8px;background:#fff;cursor:pointer;font-size:13px;line-height:1;color:#6D1233'+(i===D.personas.length-1?';opacity:.3':'')+'">▼</button>'+
+        '</div></div>';
     }).join('')||'<div class="hint">Todavía no agregaste personas. (Si no cargás ninguna, la invitación muestra el diseño por defecto.)</div>';
     const add=el('pers-add'); if(add)add.style.display=D.personas.length>=12?'none':'';
     const av=el('pers-adorno-ver'); if(av)av.style.backgroundImage=adornoPersonas()?'url(\''+adornoPersonas()+'\')':'none';
@@ -109,6 +115,7 @@
   function quitarAdornoPersonas(){ if(D.fx&&D.fx.personas){ D.fx.personas.adorno=''; } renderPersonas(); postPreview(); }  /* '' y no delete: guardar hace merge */
   function addPersona(){if(!Array.isArray(D.personas))D.personas=[];if(D.personas.length>=12)return;D.personas.push({nombre:'',rel:'',foto:''});renderPersonas();}
   function delPersona(i){D.personas.splice(i,1);renderPersonas();}
+  function moverPersona(i,d){const j=i+d; if(!Array.isArray(D.personas)||j<0||j>=D.personas.length)return; const t=D.personas[i]; D.personas[i]=D.personas[j]; D.personas[j]=t; renderPersonas(); if(typeof postPreview==='function') postPreview();}
   // ⚠️ Sin postPreview la miniatura no se enteraba (lo encontró el banco del panel, 30/9/2026)
   function setPersona(i,k,v){if(D.personas[i]){D.personas[i][k]=v;} postPreview();}
   async function subirImgPersona(input,i){
