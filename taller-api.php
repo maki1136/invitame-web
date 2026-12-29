@@ -428,7 +428,7 @@ if ($accion === 'crear') {
   $doc = array(
     'id' => $id, 'creado' => gmdate('Y-m-d\TH:i:s\Z'), 'creadoPor' => $YO['nombre'],
     'slug' => $slug, 'evento' => $ev ?: array(), 'cliente' => limpio($in['cliente'] ?? '', 120), 'clave' => $clave,
-    'texto' => $texto, 'adjuntos' => $adj, 'adjNotas' => (object)$adjNotas, 'tipo' => $tipo, 'tipoSugerido' => $sug,
+    'texto' => $texto, 'adjuntos' => $adj, 'adjNotas' => $adjNotas, 'tipo' => $tipo, 'tipoSugerido' => $sug,
     'sector' => $sector, 'diseno' => limpio($in['diseno'] ?? '', 120),
     'estado' => 'nuevo', 'asignada' => $asig,
     'urgente' => !empty($in['urgente']), 'faltaInfo' => '', 'notas' => array(), 'historial' => array(),
@@ -511,7 +511,7 @@ if ($accion === 'actualizar') {
       if (!in_array($u, (array)($doc['adjuntos'] ?? array()), true)) continue;
       if ($t === '') { if (isset($an[$u])) { unset($an[$u]); $cambio = true; } }
       elseif (($an[$u] ?? '') !== $t) { $an[$u] = $t; $cambio = true; } }
-    if ($cambio) { $doc['adjNotas'] = (object)$an; $cambios[] = 'Comentario en una imagen'; }
+    if ($cambio) { $doc['adjNotas'] = $an; $cambios[] = 'Comentario en una imagen'; }
   }
   /* 28/12/2026 · el pedido de Analía y Carlos quedó trabado: Jazmín contestó lo que faltaba (canción y
      referencias) pero seguía en «Falta información» y la tarea de cada hora sólo toma los «nuevos».
