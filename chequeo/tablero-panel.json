@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-29T22:40:03.984Z",
+ "cuando": "2026-12-29T23:00:26.572Z",
  "slug": "camila-y-tomas",
  "total": 1029,
- "verde": 1012,
- "amarillo": 2,
+ "verde": 1011,
+ "amarillo": 3,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -813,7 +813,7 @@
    "guarda": true,
    "dato": "fx.portadaSinFoto.muestra",
    "llega": false,
-   "seVe": true,
+   "seVe": false,
    "estado": "rojo",
    "nota": "se guarda pero no le llega a la miniatura"
   },
@@ -7396,8 +7396,9 @@
    "guarda": true,
    "dato": "fx.sectorElegido.c_color-texto-contacto, c_color-texto-contacto",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7804,9 +7805,8 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7849,8 +7849,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
