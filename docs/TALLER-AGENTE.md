@@ -198,6 +198,14 @@ palabra no se lee a primera vista, no está listo.
 criterio de diseño (A–D) es libre; el CONTENIDO (textos, datos, secciones) no: no se inventan frases, datos ni
 secciones que el pedido no trae.
 
+**F · Fotos de portada (y de toda la invitación): NUNCA cortar cabezas ni caras** (29/12, Jazmín: «no centra bien las
+fotos de portada, les corta las cabezas»; Maki: «es muy básico, lo tiene que hacer bien»). Cada vez que se pone o se
+cambia una foto (portada, final, personas, galería destacada): captura en teléfono 393×852 y mirar con Read que las
+cabezas completas (con pelo y algo de aire arriba) y las caras queden dentro, sin que las tapen nombres ni cuenta
+regresiva. Se acomoda con el punto de encuadre (`cx`, `cy` en % de la foto; `cy` más bajo = sube la foto) y, si la
+foto es horizontal o muy cerrada, `fx.portadaFoto.sinZoom: true` (foto entera). Se revisa también en 360×740.
+Si con ningún encuadre entran las cabezas: falta-info pidiendo otra foto, nunca entregar cabezas cortadas.
+
 ## Mejoras del Taller (`sector: "mejora"`, 29/12, Maki: «lo del Taller estructura lo manejamos sólo yo y Jazmín»)
 Pestaña aparte, sólo la ven Maki y Jazmín. Ahí piden cambios a cómo trabaja el Taller («cuando pase X, hacé Y») o
 funciones nuevas del panel/Taller. La tarea de cada hora NO los toma. Los toma la tarea «Taller Invítame: mejoras»:
