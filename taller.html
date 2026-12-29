@@ -246,11 +246,14 @@ var API = '/taller-api.php';
 var YO = null, PEDIDOS = [], PESTANA = '', BUSCA = '', FILTRO = {};
 /* 11/12 · documento de Jazmín «Taller de diseño»: tres sectores, cada uno con sus estados.
    Por dentro el estado es el mismo de siempre (lo usa Claude); acá sólo cambia el nombre. */
-var SECTORES = { predisenada:'Prediseñadas', personalizada:'Personalizadas', modificacion:'Modificaciones' };
+var SECTORES = { predisenada:'Prediseñadas', personalizada:'Personalizadas', modificacion:'Modificaciones', mejora:'Mejoras del Taller' };
+/* 29/12 · Maki: «lo del Taller estructura lo manejamos sólo yo y Jazmín» */
+function puedeMejoras(){ return YO && (YO.rol === 'duena' || YO.rol === 'jazmin'); }
 var ESTADOS_SEC = {
   predisenada:   [['nuevo','Pendiente de diseño'],['en-proceso','En proceso'],['para-aprobar','Diseño terminado'],['terminado','Enviado para revisión'],['entregado','Finalizado']],
   personalizada: [['nuevo','Pendiente de diseño'],['en-proceso','En proceso'],['para-aprobar','Diseño en revisión'],['terminado','Enviado al cliente'],['aprobado','Aprobado'],['entregado','Finalizado']],
-  modificacion:  [['nuevo','Modificación pendiente'],['en-proceso','En proceso'],['para-aprobar','Modificación realizada'],['terminado','Enviada para revisión'],['entregado','Finalizada']]
+  modificacion:  [['nuevo','Modificación pendiente'],['en-proceso','En proceso'],['para-aprobar','Modificación realizada'],['terminado','Enviada para revisión'],['entregado','Finalizada']],
+  mejora:        [['nuevo','Mejora pendiente'],['en-proceso','En proceso'],['para-aprobar','Mejora hecha, para probar'],['entregado','Cerrada']]
 };
 var COMUNES = [['falta-info','Falta información'],['cancelado','Cancelado']];
 var DISENADORAS = ['Claude','Aylen','Paula','Valeria','Jazmín','Maki'];
@@ -447,6 +450,7 @@ var VER_QUITADOS = false, MIOS = false, ABIERTO = {pend:true, listos:true, cance
 /* 14/12 · Jazmín: «cuando algo está listo me lo tiene que mandar a listos» → lo realizado (para-aprobar) va a Listos */
 var LISTOS = ['para-aprobar','terminado','aprobado','entregado'];
 var ICO = {
+  mejora:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>',
   todos:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   aprobar:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   personalizada:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-.9-.6-1.2-.6-2 0-.8.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
@@ -456,7 +460,7 @@ var ICO = {
 };
 function svg(k){ return '<svg viewBox="0 0 24 24">'+(ICO[k]||'')+'</svg>'; }
 function mio(p){ var n = (YO && YO.nombre || '').toLowerCase(); return n && (String(p.asignada||'').toLowerCase() === n || String(p.creadoPor||'').toLowerCase() === n); }
-function base(){ var B = PEDIDOS.filter(function(p){ return VER_QUITADOS ? !!p.quitado : !p.quitado; }); return MIOS ? B.filter(mio) : B; }
+function base(conMejoras){ var B = PEDIDOS.filter(function(p){ return (VER_QUITADOS ? !!p.quitado : !p.quitado) && (conMejoras ? sectorDe(p) === 'mejora' : sectorDe(p) !== 'mejora'); }); return MIOS && !conMejoras ? B.filter(mio) : B; }
 function grupos(){
   var B = base();
   return {
@@ -465,7 +469,8 @@ function grupos(){
     personalizada: B.filter(function(p){ return sectorDe(p) === 'personalizada'; }),
     predisenada:   B.filter(function(p){ return sectorDe(p) === 'predisenada'; }),
     modificacion:  B.filter(function(p){ return sectorDe(p) === 'modificacion'; }),
-    falta:         B.filter(function(p){ return p.estado === 'falta-info'; })
+    falta:         B.filter(function(p){ return p.estado === 'falta-info'; }),
+    mejora:        puedeMejoras() ? base(true) : []
   };
 }
 function esListo(p){ return LISTOS.indexOf(p.estado) >= 0; }
@@ -497,6 +502,7 @@ function prolijo(t){
 function nombreDe(p){
   var ev = p.evento || {};
   var n = ev.existe ? [prolijo(ev.n1), prolijo(ev.n2)].filter(Boolean).join(' y ') : '';
+  if(sectorDe(p) === 'mejora') return 'Mejora · '+String(p.texto||'').replace(/\s+/g,' ').slice(0,60);
   return n || prolijo(p.cliente) || p.slug || (p.clave ? 'Clave '+p.clave : '') || 'Sin invitación';
 }
 function filaPedido(p){
@@ -541,6 +547,7 @@ function pintar(){
     var k = b.dataset.r; if(PESTANA === 'nuevo') PESTANA = 'todos'; ABIERTO[k] = true; pintar();
     var el = document.querySelector('[data-g="'+k+'"]'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }; });
   var tabs = [['todos','Todos',g.todos.length],['aprobar','Para revisar',g.aprobar.length],['personalizada','Personalizadas',abiertos(g.personalizada)],['predisenada','Prediseñadas',abiertos(g.predisenada)],['modificacion','Modificaciones',abiertos(g.modificacion)],['falta','Falta información',g.falta.length]];
+  if(puedeMejoras()) tabs.push(['mejora','Mejorar el Taller',abiertos(g.mejora)]);
   if(PESTANA !== 'nuevo' && !tabs.some(function(t){ return t[0] === PESTANA; })) PESTANA = 'todos';
   $('pestanas').innerHTML = tabs.map(function(t){
     return '<button data-t="'+t[0]+'" class="chipi'+(t[0]===PESTANA?' on':'')+'">'+svg(t[0])+esc(t[1])+'<span class="n">'+t[2]+'</span></button>';
@@ -553,7 +560,8 @@ function pintar(){
   var viejoPrimero = function(a,b){ return (b.urgente?1:0)-(a.urgente?1:0) || String(a.creado).localeCompare(String(b.creado)); };
   var nuevoPrimero = function(a,b){ return String(b.actualizado||b.creado).localeCompare(String(a.actualizado||a.creado)); };
   var pend = lista.filter(esAbierto).sort(viejoPrimero), listos = lista.filter(esListo).sort(function(a,b){ return ((b.estado==='para-aprobar')-(a.estado==='para-aprobar')) || nuevoPrimero(a,b); }), canc = lista.filter(function(p){ return p.estado === 'cancelado'; }).sort(nuevoPrimero);
-  var h = '<div class="busca-fila"><input class="buscar" id="busca" placeholder="Buscar por clave, invitación, diseño, diseñadora o texto" value="'+esc(BUSCA)+'"><button class="btn sec chico" id="refrescar">Actualizar</button></div>';
+  var h = PESTANA === 'mejora' ? '<div class="caja" style="margin-bottom:12px"><b>Mejorar el Taller</b> <span class="meta">(sólo lo ven Maki y Jazmín)</span><p class="meta" style="margin:6px 0 10px">Aquí se pide cómo tiene que trabajar el Taller («cuando la clienta diga X, hay que hacer Y») o algo nuevo para el panel o el Taller. Claude lo revisa una vez al día, lo aplica a todos los pedidos que vengan y te contesta aquí qué cambió.</p><button class="btn" id="bMejora" type="button">+ Nueva mejora</button></div>' : '';
+  h += '<div class="busca-fila"><input class="buscar" id="busca" placeholder="Buscar por clave, invitación, diseño, diseñadora o texto" value="'+esc(BUSCA)+'"><button class="btn sec chico" id="refrescar">Actualizar</button></div>';
   /* 14/12 · Maki: a la izquierda lo pendiente, a la derecha lo listo */
   h += '<div class="columnas"><div class="col">' + grupo('pend','Pendientes','#DD8A2E',pend) + '</div><div class="col">' + grupo('listos','Listos','#2F7A4F',listos,true) + grupo('cancel','Cancelados','#999',canc) + '</div></div>';
   var nq = PEDIDOS.filter(function(p){ return p.quitado && (!MIOS || mio(p)); }).length;
@@ -572,6 +580,7 @@ function pintar(){
   Array.prototype.forEach.call($('vista').querySelectorAll('[data-ver]'), function(b){ b.onclick = function(){ var id = b.dataset.ver; DETALLE[id] = !DETALLE[id]; pintar(); var f = document.getElementById('f-'+id); if(f && DETALLE[id]) f.scrollIntoView({behavior:'smooth', block:'start'}); }; });
   $('busca').oninput = function(){ BUSCA = this.value; var pos = this.selectionStart; pintar(); var b = $('busca'); b.focus(); try{ b.setSelectionRange(pos,pos); }catch(e){} };
   $('refrescar').onclick = recargar;
+  if($('bMejora')) $('bMejora').onclick = function(){ PESTANA = 'nuevo'; pintarNuevo('mejora'); };
   pend.concat(listos, canc).forEach(function(p){ if(DETALLE[p.id]) enganchar(p); });
 }
 
@@ -620,7 +629,7 @@ function tarjeta(p){
   if(p.estado === 'terminado' && sec === 'personalizada') h += '<button class="btn chico" data-a="aprobado">La clienta lo aprobó</button>';
   h += '<select data-a="estado" title="Estado">'+estadosDe(p).map(function(e){ return '<option value="'+e[0]+'"'+(e[0]===p.estado?' selected':'')+'>'+esc(e[1])+'</option>'; }).join('')+'</select>';
   h += '<select data-a="asignada" title="Asignado a">'+DISENADORAS.map(function(d){ return '<option value="'+d+'"'+(d===p.asignada?' selected':'')+'>Asignado a '+d+'</option>'; }).join('')+(DISENADORAS.indexOf(p.asignada)<0?'<option selected value="">Asignar a…</option>':'')+'</select>';
-  if(puedeTipo) h += '<select data-a="sector" title="Sector">'+Object.keys(SECTORES).map(function(k){ return '<option value="'+k+'"'+(k===sec?' selected':'')+'>Sector: '+SECTORES[k]+'</option>'; }).join('')+'</select>';
+  if(puedeTipo && sec !== 'mejora') h += '<select data-a="sector" title="Sector">'+Object.keys(SECTORES).filter(function(k){ return k !== 'mejora'; }).map(function(k){ return '<option value="'+k+'"'+(k===sec?' selected':'')+'>Sector: '+SECTORES[k]+'</option>'; }).join('')+'</select>';
   h += '<button class="btn sec chico" data-a="falta">'+(p.faltaInfo?'Editar lo que falta':'Falta información')+'</button>';
   h += '<button class="btn sec chico" data-a="nota">Agregar nota</button>';
   h += '<label class="btn sec chico" style="cursor:pointer">Adjuntar archivo<input type="file" data-a="adjuntar" accept="'+ACEPTA+'" multiple hidden></label>';
@@ -722,8 +731,35 @@ function elegirNuevo(){
     }).join('')+'</div></div>';
   [].forEach.call(document.querySelectorAll('.opc'), function(b){ b.onclick = function(){ pintarNuevo(b.getAttribute('data-sec')); }; });
 }
+function pintarMejora(){
+  ADJ = [];
+  $('vista').innerHTML = '<div class="caja"><h2 style="font-size:20px">Nueva mejora del Taller</h2>'+
+    '<p class="meta">Escribe qué tiene que hacer distinto el Taller, con un ejemplo si puedes. Lo ven sólo Maki y Jazmín.</p>'+
+    '<label for="mtxt">Qué hay que mejorar</label><textarea id="mtxt" style="min-height:140px" placeholder="Ej.: Cuando la clienta dice que se ve simple, agregar detalles de la temática sin preguntarle."></textarea>'+
+    '<label>Ejemplos (capturas, fotos; puedes comentar cada una)</label><input type="file" id="mfile" accept="'+ACEPTA+'" multiple><div class="prev" id="mprev"></div>'+
+    '<div class="acciones" style="margin-top:16px"><button class="btn" id="mcrear">Enviar mejora</button> <a href="#" id="mvolver" class="meta" style="margin-left:10px">Volver</a></div></div>';
+  $('mvolver').onclick = function(e){ e.preventDefault(); PESTANA = 'mejora'; pintar(); };
+  $('mfile').onchange = async function(){
+    var fs = Array.prototype.slice.call(this.files||[]); this.value='';
+    for(var i=0;i<fs.length;i++){
+      var ph = document.createElement('span'); ph.className='meta'; ph.textContent=' subiendo '+fs[i].name+'…'; $('mprev').appendChild(ph);
+      try { var u = await subirAdjunto(fs[i]); ADJ.push(u); ph.outerHTML = tarjetaAdjunto(u, ADJ.length-1, '', true, fs[i].name); }
+      catch(e){ ph.textContent = ' no se pudo subir «'+fs[i].name+'» ('+motivoSubida(e)+')'; }
+    }
+  };
+  $('mcrear').onclick = async function(){
+    var txt = $('mtxt').value.trim(); if(!txt){ aviso('Falta escribir qué hay que mejorar.', true); return; }
+    this.disabled = true;
+    try {
+      var j = await llamar({accion:'crear', sector:'mejora', texto:txt, adjuntos:ADJ, adjNotas: notasDe($('mprev')), asignada:'Claude'});
+      PEDIDOS.unshift(j.pedido); aviso('Mejora enviada. Claude la revisa una vez al día y te contesta aquí.');
+      PESTANA = 'mejora'; ABIERTO.pend = true; DETALLE[j.pedido.id] = true; pintar();
+    } catch(e){ aviso('No se envió ('+esc(e.message)+'). Intenta de nuevo.', true); this.disabled = false; }
+  };
+}
 function pintarNuevo(sec){
   if(!sec) return elegirNuevo();
+  if(sec === 'mejora') return pintarMejora();
   var op = OPC_NUEVO.filter(function(o){ return o[0] === sec; })[0];
   ADJ = [];
   $('vista').innerHTML =

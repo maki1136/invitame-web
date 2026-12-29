@@ -42,7 +42,9 @@ $TIPOS   = array('catalogo', 'personalizado');
 /* 11/12 (documento de Jazmín «Taller de diseño»): tres sectores. Los pedidos viejos son
    todos modificaciones. `tipo` sigue diciendo si la invitación es de catálogo o a medida
    (en una modificación, de qué sector viene la original). */
-$SECTORES = array('predisenada', 'personalizada', 'modificacion');
+$SECTORES = array('predisenada', 'personalizada', 'modificacion', 'mejora');
+/* 29/12/2026 · Maki: «lo del Taller estructura lo manejamos sólo yo y Jazmín»: el sector «mejora» sólo lo ven y tocan ellos (y la tarea). */
+function puedeMejoras() { global $YO; return in_array($YO['rol'] ?? '', array('duena', 'jazmin', 'robot'), true); }
 $DISENADORAS = array('Claude', 'Aylen', 'Paula', 'Valeria', 'Jazmín', 'Maki');
 function sectorDe($p) { $s = (string)($p['sector'] ?? ''); return $s !== '' ? $s : 'modificacion'; }
 /* 23/12/2026 · Maki: Aylen también carga pedidos. Ve los suyos (personalizados o asignados a ella)
@@ -384,6 +386,7 @@ if ($accion === 'listar') {
     try { guardar($p['id'], $d); } catch (Throwable $e) {}
   }
   if ($YO['rol'] === 'aylen') $l = array_values(array_filter($l, 'esDeAylen'));
+  if (!puedeMejoras()) $l = array_values(array_filter($l, function($p) { return sectorDe($p) !== 'mejora'; }));
   salir(array('ok' => true, 'yo' => $YO, 'pedidos' => $l, 'guardado' => $MODO ?: 'archivo'));
 }
 
@@ -417,6 +420,8 @@ if ($accion === 'crear') {
   if (!in_array($tipo, $TIPOS, true)) $tipo = $sug;
   $sector = (string)($in['sector'] ?? 'modificacion');
   if (!in_array($sector, $SECTORES, true)) $sector = 'modificacion';
+  if ($sector === 'mejora' && !puedeMejoras()) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  if ($sector === 'mejora') { $slug = ''; $in['clave'] = ''; $in['asignada'] = 'Claude'; }
   if ($sector === 'predisenada') $tipo = 'catalogo';
   if ($sector === 'personalizada') $tipo = 'personalizado';
   $asig = (string)($in['asignada'] ?? '');
@@ -433,7 +438,7 @@ if ($accion === 'crear') {
     'estado' => 'nuevo', 'asignada' => $asig,
     'urgente' => !empty($in['urgente']), 'faltaInfo' => '', 'notas' => array(), 'historial' => array(),
   );
-  hist($doc, 'Creó el pedido (' . array('predisenada' => 'invitación prediseñada', 'personalizada' => 'invitación personalizada', 'modificacion' => 'modificación')[$sector] . ' · asignada a ' . $asig . ')');
+  hist($doc, 'Creó el pedido (' . array('predisenada' => 'invitación prediseñada', 'personalizada' => 'invitación personalizada', 'modificacion' => 'modificación', 'mejora' => 'mejora del Taller')[$sector] . ' · asignada a ' . $asig . ')');
   if (!guardar($id, $doc)) salir(array('ok' => false, 'error' => 'no-se-guardo'), 500);
   salir(array('ok' => true, 'pedido' => $doc, 'guardado' => $MODO));
 }
@@ -443,6 +448,7 @@ if ($accion === 'actualizar') {
   $doc = $id !== '' ? leer($id) : null;
   if (!$doc) salir(array('ok' => false, 'error' => 'no-existe'), 404);
   if ($YO['rol'] === 'aylen' && !esDeAylen($doc)) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
+  if ((sectorDe($doc) === 'mejora' || (string)($in['sector'] ?? '') === 'mejora') && !puedeMejoras()) salir(array('ok' => false, 'error' => 'sin-permiso'), 403);
   $cambios = array();
   if (isset($in['sector']) && $YO['rol'] !== 'aylen') {
     $sc = (string)$in['sector'];
@@ -450,7 +456,7 @@ if ($accion === 'actualizar') {
       $doc['sector'] = $sc;
       if ($sc === 'predisenada') $doc['tipo'] = 'catalogo';
       if ($sc === 'personalizada') $doc['tipo'] = 'personalizado';
-      $cambios[] = 'Pasó al sector ' . array('predisenada' => 'Prediseñadas', 'personalizada' => 'Personalizadas', 'modificacion' => 'Modificaciones')[$sc];
+      $cambios[] = 'Pasó al sector ' . array('predisenada' => 'Prediseñadas', 'personalizada' => 'Personalizadas', 'modificacion' => 'Modificaciones', 'mejora' => 'Mejoras del Taller')[$sc];
     }
   }
   if (isset($in['asignada'])) {
