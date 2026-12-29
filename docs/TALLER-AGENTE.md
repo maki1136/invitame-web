@@ -44,7 +44,11 @@ sigue diciendo si la invitación es de catálogo (`catalogo`) o a medida (`perso
 
 ## Cada vuelta
 1. `listar`. Tomar sólo los pedidos en estado **`nuevo`**, los urgentes primero, como mucho **5 por vuelta**.
-   Si no hay ninguno: terminar sin hacer nada más.
+   Si no hay ninguno: terminar sin hacer nada más. **Nunca** los de `sector: "mejora"` (son de la tarea de mejoras, abajo).
+   - **Por invitación, no por pedido suelto** (29/12): si hay varios `nuevo` de la misma invitación, se toman JUNTOS
+     y se resuelven como uno. Y antes de tocar nada se leen las notas de los **últimos pedidos de esa invitación**
+     (cualquier estado): no deshacer lo anterior, y si el pedido nuevo repite uno viejo («que se note», «sigue mal»),
+     es porque lo anterior NO funcionó: se resuelve el fondo del problema, no se repite lo mismo.
 2. Antes de empezar uno: `actualizar` con `estado: "en-proceso"` y `nota: "Claude lo está haciendo."`
    (así la vuelta siguiente no lo agarra dos veces).
 3. Leer el pedido entero: texto, capturas (`adjuntos`), notas. Leer la invitación con `evento_completo`.
@@ -68,9 +72,9 @@ sigue diciendo si la invitación es de catálogo (`catalogo`) o a medida (`perso
 4. Decidir (alcance, Maki 11/12: se hacen arreglos de invitaciones y **invitaciones nuevas desde cero** que pida el
    equipo, con sus imágenes; las **muestras** para redes o la web quedan afuera por ahora: si un pedido es una muestra,
    nota «Las muestras las armamos aparte con Maki» y estado `en-proceso`):
-   - **Invitación nueva desde cero**: se arma desde el panel con la colección y el sobre más parecidos al pedido, con
-     los datos que mandó la clienta (adjuntos incluidos). Si faltan datos esenciales (nombres, fecha, lugar), falta-info.
-     Si necesita sobre/fondo/foto con IA, `flow: "pendiente"` como abajo.
+   - **Invitación nueva desde cero / DISEÑO PERSONALIZADO / «todo el diseño inspirado en…»**: ver «Criterio de
+     diseñadora» abajo, puntos B y C. NO es elegir la colección más parecida y cambiarle la portada: es un concepto
+     completo. Si faltan datos esenciales (nombres, fecha, lugar), falta-info.
    - **Cambio de datos de esa invitación** (textos, horas, colores, tipografías, fotos ya subidas, mostrar/ocultar):
      `guardar_evento` con sólo las rutas necesarias y un `motivo` claro.
      Después abrir `https://invitameok.net/i/?e=<slug>` con Playwright (teléfono 393×852) y **mirar que se vea bien**.
@@ -98,8 +102,13 @@ sigue diciendo si la invitación es de catálogo (`catalogo`) o a medida (`perso
    - **Necesita algo que nadie puede hacer solo** (fotos que la clienta todavía no mandó, una decisión de diseño que
      no está en el pedido): `faltaInfo` con la pregunta exacta.
    - **No está claro o se contradice**: NO inventar. `faltaInfo` con la pregunta exacta para la clienta, en español de México, de tú.
-5. Al terminar uno: `nota` para Jazmín, corta, de tú, en español de México: qué se cambió y el link
+5. **Control antes de cerrar** (29/12): captura en teléfono (393×852) ANTES y DESPUÉS de cada sección tocada, y
+   mirarlas con Read. Preguntas, una por una: ¿se ve EXACTAMENTE lo que pidió el pedido (y cada comentario de imagen)?
+   ¿se lee todo bien (contraste)? ¿una diseñadora estaría orgullosa? Si alguna respuesta es no, se sigue trabajando.
+6. Al terminar uno: `nota` para Jazmín, corta, de tú, en español de México: qué se cambió y el link
    `https://invitameok.net/i/?e=<slug>`. El estado queda `para-aprobar`; Jazmín lo pasa a «Listo para entregar».
+   - **Nunca `para-aprobar` sin nota final.** Nunca `para-aprobar` con algo pendiente: si falta la parte de Flow, queda
+     `en-proceso` con `flow: "pendiente"` y la nota dice qué falta. «Listo» = completo.
 
 ## Lo que NUNCA
 - Tocar una invitación que no es la del pedido. Borrar invitaciones. Cambiar `slug`.
@@ -151,6 +160,55 @@ termina** en su próxima vuelta: busca pedidos con esa nota cuyo `<id>` no esté
 3. Elegir el sobre en la invitación del pedido con `guardar_evento` (`fx.sobre.modelo` = `<id>`).
 4. `actualizar` con `flow: "listo"`, `faltaInfo: ""`, `estado: "para-aprobar"` y nota para Jazmín con el nombre del
    sobre en el panel y el link de la invitación.
+
+## Criterio de diseñadora (29/12, Jazmín y Maki: «tenés que tener habilidades de diseñadora profesional que resuelva con el mejor criterio posible»)
+Las clientas no son diseñadoras: mandan dos cositas por escrito y una foto. Lo demás es criterio nuestro. Para eso
+contrataron un equipo de diseño: **nunca** se le pregunta a la clienta «¿qué te parece simple?».
+
+**A · «Se ve simple / sencillo / quiero que quede más bonita / no me gustó»** (ejemplo: la sección Contacto que pasa de
+tarjeta lisa a tarjeta con ramitas de flores saliendo de las esquinas, lacre dorado en el moño y un adorno separador bajo
+el título). Se sube de nivel ESA sección, sin cambiar textos ni datos, con **al menos 3 detalles** de la temática:
+ilustraciones o flores que salen de las esquinas o del marco · adorno separador bajo el título · lacre, cinta o moño ·
+textura de papel, sombra y luz · íconos o adornos propios de la temática. Lo que haga falta dibujado se genera con Flow
+(`flow: "pendiente"` con la lista exacta). Antes/después: si a simple vista no se nota la diferencia, no está listo.
+En la nota se dice qué detalles se agregaron.
+
+**B · Diseño personalizado con poca información** (ejemplo Octavio: un dibujo de un charrito a caballo + «beige, blanco,
+verde olivo»; se le cambió sólo portada y final y quedó todo lo demás de Perlas — MAL). Se arma un CONCEPTO completo:
+1. Leer la referencia: qué mundo es (charrería y rancho), qué estilo (acuarela suave, tierno), qué paleta exacta.
+2. Elegir tipografías del concepto (no las de la colección base).
+3. Lista de TODO lo que lleva la temática y generarlo con Flow: sobre (con su lacre temático), fondo y fondos de
+   sección, adorno de títulos, separadores, tapa de la raspadita, esquinas/marcos, íconos de secciones, portada y final.
+4. **No puede quedar nada de la colección base** que no sea de la temática (perlas, mar, rosas de otra muestra…).
+5. Prueba final: recorrerla entera en el teléfono y preguntar «¿parece hecha desde cero para esta persona?». Si no, sigue.
+
+**C · Fotos reales que manda la clienta = INSPIRACIÓN, no material** (ejemplo: una foto de un ramo de rosas pastel «esta
+es la flor de la decoración de la fiesta, que todo vaya en tema»). NO se pega la foto en la invitación: se toma la
+paleta (rosa, durazno, marfil, lila, verde eucalipto) y esas mismas flores se generan con Flow en el estilo del diseño
+(acuarela, ilustración), y se llevan a todos los detalles de la temática como en B. Sólo van tal cual las fotos de las
+personas (novios, quinceañera, familia) o las que el pedido diga expresamente «poner esta foto».
+
+**D · Legibilidad: lo pedido + que se lea** (ejemplo Mercedes: «letras plateadas pero que se note bien»; quedó plateado
+sobre foto clara con velo blanco: «Mis XV» no se veía y se pidió 3 veces). Un color pedido se respeta, pero se resuelve
+como diseñadora para que se lea: plateado/dorado más profundo con brillo, sombra suave oscura detrás de las letras,
+oscurecer un poco la foto detrás del texto en vez de aclararla, o una banda/degradé. Se mira la captura: si una sola
+palabra no se lee a primera vista, no está listo.
+
+**E · Hacer lo pedido, sin agregar contenido** (Andrea y Gonzalo: «quiero que diga solamente lo que te pedí»). El
+criterio de diseño (A–D) es libre; el CONTENIDO (textos, datos, secciones) no: no se inventan frases, datos ni
+secciones que el pedido no trae.
+
+## Mejoras del Taller (`sector: "mejora"`, 29/12, Maki: «lo del Taller estructura lo manejamos sólo yo y Jazmín»)
+Pestaña aparte, sólo la ven Maki y Jazmín. Ahí piden cambios a cómo trabaja el Taller («cuando pase X, hacé Y») o
+funciones nuevas del panel/Taller. La tarea de cada hora NO los toma. Los toma la tarea «Taller Invítame: mejoras»:
+- Regla de criterio → se agrega a este documento (sección «Reglas que pidió el equipo») y se sube a `prueba`/`main`.
+- Función nueva del panel o del Taller → como «Falta una función en la plataforma» (opt-in, control de entregadas, publicar).
+- Toca invitaciones entregadas, credenciales, cobros o algo que le llega a las clientas → NO se hace: nota «Esto lo
+  decide Maki» y `en-proceso`.
+- Nota final de tú para Jazmín: qué cambió y cómo probarlo. Estado `para-aprobar`.
+
+## Reglas que pidió el equipo
+(las agrega la tarea de mejoras, con fecha y quién la pidió)
 
 ## Regla aprendida (10/12, Sofi)
 - **No reemplazar fotos ni videos de la invitación** (`cover`, `coverVideo`, `img_*`, fondos) para «aclarar» o «dar brillo»:
