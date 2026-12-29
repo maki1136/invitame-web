@@ -5,7 +5,10 @@
    hay que rehacerla si cambia un plato).
 
    DE DÓNDE SALE
-     fx.menu = { encendido, titulo, frase, tiempos: [{ nombre, desc }] }  (hasta 6)
+     fx.menu = { encendido, titulo, frase, tiempos: [{ nombre, desc }], pie }  (hasta 6)
+   29/12/2026 — `pie` (opcional): texto que va DESPUÉS de los tiempos (ej. «Valor de
+   la tarjeta», avisos para celíacos). Vacío → no se dibuja nada (las invitaciones
+   que no lo tienen quedan idénticas).
    Se carga desde el panel (efectos/panel-menu.js, pestaña LUGAR_VEST, debajo
    del itinerario) y desde el formulario del cliente («Más cosas → Menú»).
 
@@ -27,12 +30,14 @@
     S.css();
     var sec = S.seccion(KEY, S.txt(c.kick, 60) || 'Para disfrutar', S.txt(c.titulo, 70) || 'Menú');
     var frase = S.txt(c.frase, 240);
+    var pie = S.txt(c.pie, 400);
     S.cuerpo(sec,
       (frase ? '<p class="sn-frase">' + S.esc(frase) + '</p>' : '') +
       '<div class="sn-card sn-menu">' + tiempos.map(function (t) {
         return '<div class="sn-t">' + (t.n ? '<div class="sn-tn">' + S.esc(t.n) + '</div>' : '') +
                (t.d ? '<div class="sn-td">' + S.esc(t.d) + '</div>' : '') + '</div>';
-      }).join('') + '</div>');
+      }).join('') + '</div>' +
+      (pie ? '<p class="sn-frase sn-menu-pie" style="margin-top:22px;margin-bottom:0">' + S.esc(pie) + '</p>' : ''));
     S.colocar(sec, KEY, function () {
       var it = S.secDe('itinerario');
       return it ? { despues: it } : null;

@@ -36,6 +36,8 @@
             if (!(m().tiempos || m().logos || []).length) m().encendido = true;
             return { nombre: '', desc: '' };
           }),
+        S.texto(caja, R('menu.pie', 'Texto debajo del menú (opcional)'), 'Ej: Valor de la tarjeta…',
+          function () { return m().pie; }, function (v) { m().pie = v; }, true, 400),
         S.estilo(caja, 'menu')   /* 3/11: fondo, letra, tamaños y colores */
       ];
     });

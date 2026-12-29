@@ -266,6 +266,7 @@ window.INV_ROTULOS_FX = {
   'menu.encendido':           'Mostrar el menú',
   'menu.titulo':              'Título del menú',
   'menu.frase':               'Frase del menú',
+  'menu.pie':                 'Texto debajo del menú',
   'menu.tiempos':             'Tiempos (nombre y descripción)',
 
   'libre': 'Sección libre 1',
