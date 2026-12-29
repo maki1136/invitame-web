@@ -409,6 +409,9 @@ if ($accion === 'crear') {
     if (adjuntoOk($u)) $adj[] = $u;
     if (count($adj) >= 12) break;
   }
+  /* 29/12/2026 · Jazmín: un comentario por imagen («en esta foto quiero…»): adjNotas = {url: texto} */
+  $adjNotas = array();
+  foreach ((array)($in['adjNotas'] ?? array()) as $u => $t) { $t = limpio($t, 1500); if ($t !== '' && in_array((string)$u, $adj, true)) $adjNotas[(string)$u] = $t; }
   $tipo = (string)($in['tipo'] ?? '');
   $sug = sugerirTipo($texto);
   if (!in_array($tipo, $TIPOS, true)) $tipo = $sug;
@@ -425,7 +428,7 @@ if ($accion === 'crear') {
   $doc = array(
     'id' => $id, 'creado' => gmdate('Y-m-d\TH:i:s\Z'), 'creadoPor' => $YO['nombre'],
     'slug' => $slug, 'evento' => $ev ?: array(), 'cliente' => limpio($in['cliente'] ?? '', 120), 'clave' => $clave,
-    'texto' => $texto, 'adjuntos' => $adj, 'tipo' => $tipo, 'tipoSugerido' => $sug,
+    'texto' => $texto, 'adjuntos' => $adj, 'adjNotas' => (object)$adjNotas, 'tipo' => $tipo, 'tipoSugerido' => $sug,
     'sector' => $sector, 'diseno' => limpio($in['diseno'] ?? '', 120),
     'estado' => 'nuevo', 'asignada' => $asig,
     'urgente' => !empty($in['urgente']), 'faltaInfo' => '', 'notas' => array(), 'historial' => array(),
@@ -502,12 +505,20 @@ if ($accion === 'actualizar') {
       if (adjuntoOk($u) && !in_array($u, $adj, true)) $adj[] = $u; }
     if (count($adj) !== count((array)($doc['adjuntos'] ?? array()))) { $doc['adjuntos'] = array_slice($adj, 0, 30); $cambios[] = 'Adjuntos agregados'; }
   }
+  if (isset($in['adjNotas']) && is_array($in['adjNotas'])) {
+    $an = (array)($doc['adjNotas'] ?? array()); $cambio = false;
+    foreach ($in['adjNotas'] as $u => $t) { $u = (string)$u; $t = limpio($t, 1500);
+      if (!in_array($u, (array)($doc['adjuntos'] ?? array()), true)) continue;
+      if ($t === '') { if (isset($an[$u])) { unset($an[$u]); $cambio = true; } }
+      elseif (($an[$u] ?? '') !== $t) { $an[$u] = $t; $cambio = true; } }
+    if ($cambio) { $doc['adjNotas'] = (object)$an; $cambios[] = 'Comentario en una imagen'; }
+  }
   /* 28/12/2026 · el pedido de Analía y Carlos quedó trabado: Jazmín contestó lo que faltaba (canción y
      referencias) pero seguía en «Falta información» y la tarea de cada hora sólo toma los «nuevos».
      Ahora, si alguien del equipo agrega una nota o adjuntos a un pedido que esperaba información
      (y no le cambia el estado a mano), vuelve solo a la cola de Claude. */
   if ($YO['rol'] !== 'robot' && ($doc['estado'] ?? '') === 'falta-info' && !isset($in['estado']) && !isset($in['faltaInfo'])
-      && (in_array('Nota agregada', $cambios, true) || in_array('Adjuntos agregados', $cambios, true))) {
+      && (in_array('Nota agregada', $cambios, true) || in_array('Adjuntos agregados', $cambios, true) || in_array('Comentario en una imagen', $cambios, true))) {
     $doc['estado'] = 'nuevo'; $doc['faltaInfo'] = '';
     $cambios[] = 'Llegó la información que faltaba: vuelve a la cola';
   }

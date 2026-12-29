@@ -173,6 +173,12 @@ nav.pestanas button.on .n{background:rgba(255,255,255,.2)}
 .adj{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .adj a.doc,.prev a.doc{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--hilo);border-radius:8px;background:#fff;font-size:14px;text-decoration:none;color:inherit;max-width:100%;overflow-wrap:anywhere}
 .adj a img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--hilo)}
+/* 29/12 · Jazmín: comentario propio en cada imagen */
+.adjc{display:flex;flex-direction:column;gap:4px;width:180px;max-width:100%}
+.adjc .adjn{font-size:12px;font-weight:700;color:var(--tinta-media,#6b4a4e)}
+.adjc textarea{min-height:58px;font-size:13px;padding:6px 8px;margin:0}
+.adjc .adjt{font-size:13px;background:#FFF8E6;border:1px solid #EAD9A8;border-radius:8px;padding:6px 8px;white-space:pre-wrap}
+.adjc img{width:180px!important;height:140px!important}
 .acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .acciones select{width:auto}
 .notas{margin-top:10px;font-size:14px}
@@ -284,6 +290,14 @@ async function subirAdjunto(f){
 function motivoSubida(e){ var m = (e && e.message) || ''; return m.indexOf('muy-grande')===0 ? 'pesa más de lo que se puede subir' : m==='tipo-no-permitido' ? 'ese tipo de archivo no se acepta' : m; }
 function linkear(h){ return h.replace(/(https:\/\/[^\s<]+[^\s<.,;:!?»)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
 function nombreArchivo(ref){ return ref.slice(8).replace(/^[a-z0-9-]+__/, '').replace(/-/g, ' '); }
+/* 29/12 · Jazmín: «poder colocar imágenes y hacer menciones sobre esa imagen en particular».
+   Cada adjunto lleva su número y su comentario (adjNotas = {url: texto}). */
+function tarjetaAdjunto(u, i, nota, editable, nombre){
+  return '<div class="adjc"><span class="adjn">Imagen '+(i+1)+'</span>'+miniAdjunto(u, nombre)+
+    (editable ? '<textarea data-adjnota="'+esc(u)+'" placeholder="¿Qué hay que hacer con esta imagen? (opcional)">'+esc(nota||'')+'</textarea>'
+              : (nota ? '<div class="adjt">'+linkear(esc(nota))+'</div>' : ''))+'</div>';
+}
+function notasDe(raiz){ var o = {}; Array.prototype.forEach.call(raiz.querySelectorAll('textarea[data-adjnota]'), function(t){ var v = t.value.trim(); if(v) o[t.getAttribute('data-adjnota')] = v; }); return o; }
 function miniAdjunto(u, nombre){
   if(u.indexOf('archivo:')===0) return '<a href="#" class="doc" data-ref="'+esc(u)+'">📄 '+esc(nombre || nombreArchivo(u))+'</a>';
   if(u.indexOf('/image/upload/')<0) return '<a href="'+esc(u)+'" target="_blank" rel="noopener" class="doc">📎 '+esc(u.split('/').pop())+'</a>';
@@ -394,7 +408,7 @@ function ocupado(){
   var a = document.activeElement;
   if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.id !== 'campana') return true;
   if(PESTANA === 'nuevo') return true;   /* no se borra un pedido a medio escribir */
-  return [].some.call(document.querySelectorAll('#vista textarea, #vista input[type=text]'), function(x){ return x.value.trim() !== ''; });
+  return [].some.call(document.querySelectorAll('#vista textarea, #vista input[type=text]'), function(x){ return x.value.trim() !== '' && !(x.hasAttribute('data-adjnota') && x.value === x.defaultValue); });
 }
 async function revisar(){
   try {
@@ -594,7 +608,9 @@ function tarjeta(p){
   }
   if(p.faltaInfo) h += '<div class="falta"><b>Falta:</b> '+esc(p.faltaInfo)+'</div>';
   h += '<div class="texto">'+esc(p.texto)+'</div>';
-  if(p.adjuntos && p.adjuntos.length) h += '<div class="adj">'+p.adjuntos.map(function(u){ return miniAdjunto(u); }).join('')+'</div>';
+  if(p.adjuntos && p.adjuntos.length){ var an = p.adjNotas || {};
+    h += '<div class="adj">'+p.adjuntos.map(function(u, i){ return tarjetaAdjunto(u, i, an[u], YO.rol !== 'robot', null); }).join('')+'</div>'+
+         '<div class="meta" style="margin:-2px 0 8px">Puedes escribir debajo de cada imagen qué hay que hacer con ella; se guarda solo al salir del cuadro.</div>'; }
   var cop = (p.copias||[]).filter(function(c){ return !c.deshecha; });
   if(cop.length) h += '<div class="hecho"><b>Cambios guardados en la invitación</b> (con copia de cómo estaba):'+cop.map(function(c){ return '<div>'+esc(fecha(c.f))+(c.motivo?' · '+esc(c.motivo):'')+'</div>'; }).join('')+'</div>';
   if(p.notas && p.notas.length) h += '<div class="notas">'+p.notas.map(function(n){ return '<div class="n"><b>'+esc(n.quien)+'</b> <span class="meta">'+esc(fecha(n.f))+'</span><br>'+linkear(esc(n.texto))+'</div>'; }).join('')+'</div>';
@@ -624,6 +640,9 @@ function enganchar(p){
   if(q('sector')) q('sector').onchange = function(){ guardar(p.id, {sector:this.value}); };
   if(q('aprobado')) q('aprobado').onclick = function(){ this.disabled = true; guardar(p.id, {estado:'aprobado'}); };
   Array.prototype.forEach.call(el.querySelectorAll('[data-ir]'), function(a){ a.onclick = function(e){ e.preventDefault(); irA(a.dataset.ir); }; });
+  Array.prototype.forEach.call(el.querySelectorAll('textarea[data-adjnota]'), function(t){
+    t.onchange = function(){ var o = {}; o[t.getAttribute('data-adjnota')] = t.value.trim(); guardar(p.id, {adjNotas:o}); };
+  });
   q('adjuntar').onchange = async function(){
     var fs = Array.prototype.slice.call(this.files||[]); this.value=''; var nuevos = [];
     for(var i=0;i<fs.length;i++){
@@ -780,7 +799,7 @@ function pintarNuevo(sec){
     var fs = Array.prototype.slice.call(this.files||[]); this.value='';
     for(var i=0;i<fs.length;i++){
       var ph = document.createElement('span'); ph.className='meta'; ph.textContent=' subiendo '+fs[i].name+'…'; $('nprev').appendChild(ph);
-      try { var u = await subirAdjunto(fs[i]); ADJ.push(u); ph.outerHTML = miniAdjunto(u, fs[i].name); }
+      try { var u = await subirAdjunto(fs[i]); ADJ.push(u); ph.outerHTML = tarjetaAdjunto(u, ADJ.length-1, '', true, fs[i].name); }
       catch(e){ ph.textContent = ' no se pudo subir «'+fs[i].name+'» ('+motivoSubida(e)+')'; }
     }
   };
@@ -792,7 +811,7 @@ function pintarNuevo(sec){
     this.disabled = true;
     try {
       var sc = $('nsec').value;
-      var j = await llamar({accion:'crear', sector:sc, slug: sc==='modificacion' ? $('nslug').value.trim() : SLUG_CLAVE, clave: sc==='modificacion' ? '' : clv, texto:txt, adjuntos:ADJ, tipo: sc==='modificacion' ? $('ntipo').value : (sc==='personalizada'?'personalizado':'catalogo'), diseno: sc==='predisenada' ? $('ndis').value.trim() : '', asignada:$('nasig').value, urgente:$('nurg').checked});
+      var j = await llamar({accion:'crear', sector:sc, slug: sc==='modificacion' ? $('nslug').value.trim() : SLUG_CLAVE, clave: sc==='modificacion' ? '' : clv, texto:txt, adjuntos:ADJ, adjNotas: notasDe($('nprev')), tipo: sc==='modificacion' ? $('ntipo').value : (sc==='personalizada'?'personalizado':'catalogo'), diseno: sc==='predisenada' ? $('ndis').value.trim() : '', asignada:$('nasig').value, urgente:$('nurg').checked});
       PEDIDOS.unshift(j.pedido);
       aviso('Pedido cargado en «'+SECTORES[sectorDe(j.pedido)]+'», asignado a '+esc(j.pedido.asignada)+'.');
       PESTANA = 'todos'; ABIERTO.pend = true; DETALLE[j.pedido.id] = true;

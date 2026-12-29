@@ -60,6 +60,9 @@ sigue diciendo si la invitación es de catálogo (`catalogo`) o a medida (`perso
      - Audio (`.mp3`, `.m4a`, `.ogg`, `.opus`): si no se puede transcribir, marcar falta-info pidiendo el texto.
      - Si un archivo no se puede abrir, no adivinar: falta-info diciendo cuál.
    - Los de `res.cloudinary.com` son capturas o fotos: mirarlas con Read.
+   - **`adjNotas`** (29/12, Jazmín): `{url del adjunto: comentario}`. Es lo que el equipo pide sobre ESA imagen en
+     particular («Imagen 3: esta foto va en la portada», «quitar lo marcado»). Cada comentario es una orden y se
+     cumple sobre esa imagen; en la nota final se responde imagen por imagen («Imagen 3: listo, …»).
    - Si el pedido vuelve a «nuevo» con una nota «Respuesta de la clienta: …», es un pedido que ya se trabajó y quedó en
      falta-info: retomarlo desde donde quedó con esa respuesta (no rehacer ni volver a guardar lo que ya está hecho).
 4. Decidir (alcance, Maki 11/12: se hacen arreglos de invitaciones y **invitaciones nuevas desde cero** que pida el
