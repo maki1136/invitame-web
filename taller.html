@@ -848,8 +848,9 @@ function pintarNuevo(sec){
     try {
       var sc = $('nsec').value;
       var j = await llamar({accion:'crear', sector:sc, slug: sc==='modificacion' ? $('nslug').value.trim() : SLUG_CLAVE, clave: sc==='modificacion' ? '' : clv, texto:txt, adjuntos:ADJ, adjNotas: notasDe($('nprev')), tipo: sc==='modificacion' ? $('ntipo').value : (sc==='personalizada'?'personalizado':'catalogo'), diseno: sc==='predisenada' ? $('ndis').value.trim() : '', asignada:$('nasig').value, urgente:$('nurg').checked});
+      if(j.repetido){ PEDIDOS = PEDIDOS.filter(function(x){ return x.id !== j.pedido.id; }); }
       PEDIDOS.unshift(j.pedido);
-      aviso('Pedido cargado en «'+SECTORES[sectorDe(j.pedido)]+'», asignado a '+esc(j.pedido.asignada)+'.');
+      aviso(j.repetido ? 'Ese pedido ya estaba cargado (no se repitió). Está abierto abajo.' : 'Pedido cargado en «'+SECTORES[sectorDe(j.pedido)]+'», asignado a '+esc(j.pedido.asignada)+'.');
       PESTANA = 'todos'; ABIERTO.pend = true; DETALLE[j.pedido.id] = true;
       irA(j.pedido.id);
     } catch(e){ aviso('No se cargó ('+esc(e.message)+'). Intenta de nuevo.', true); this.disabled = false; }

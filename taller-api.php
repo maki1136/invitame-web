@@ -429,6 +429,19 @@ if ($accion === 'crear') {
   $clave = claveLimpia($in['clave'] ?? '');
   $ev = $slug !== '' ? evento($slug) : null;
   if ($slug === '' && $clave !== '') { $ev = eventoPorClave($clave); if ($ev && !empty($ev['slug'])) $slug = $ev['slug']; }
+  /* 29/12/2026 · Jazmín cargó 4 veces el mismo pedido de Alejandra y Carlos en 2 minutos. Si la misma
+     persona manda el mismo texto para la misma invitación dentro de 15 minutos, no se crea otro:
+     se devuelve el que ya existe (sumándole los adjuntos nuevos, si trae). */
+  $hace15 = gmdate('Y-m-d\TH:i:s\Z', time() - 900);
+  foreach (todos() as $prev) {
+    if (($prev['creadoPor'] ?? '') === $YO['nombre'] && ($prev['slug'] ?? '') === $slug && ($prev['clave'] ?? '') === $clave
+        && trim((string)($prev['texto'] ?? '')) === trim($texto) && (string)($prev['creado'] ?? '') >= $hace15 && empty($prev['quitado'])) {
+      $nuevosAdj = array_values(array_diff($adj, (array)($prev['adjuntos'] ?? array())));
+      if ($nuevosAdj) { $prev['adjuntos'] = array_slice(array_merge((array)($prev['adjuntos'] ?? array()), $nuevosAdj), 0, 30);
+        $prev['adjNotas'] = array_merge((array)($prev['adjNotas'] ?? array()), $adjNotas); hist($prev, 'Adjuntos agregados'); guardar($prev['id'], $prev); }
+      salir(array('ok' => true, 'pedido' => $prev, 'repetido' => true, 'guardado' => $MODO));
+    }
+  }
   $id = gmdate('ymd-His') . '-' . codigo(4);
   $doc = array(
     'id' => $id, 'creado' => gmdate('Y-m-d\TH:i:s\Z'), 'creadoPor' => $YO['nombre'],
