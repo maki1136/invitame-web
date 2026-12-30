@@ -335,6 +335,15 @@
         if (conPases) conPasesSacarGeneral(d2);
         if (conPases && d2.fx.pase && String(d2.fx.pase.modo || '').toLowerCase() === 'simple') d2.fx.pase.modo = '';
         else if (!conPases && conCant) { d2.fx.pase = d2.fx.pase || {}; d2.fx.pase.modo = 'simple'; }
+        /* ★ 29/12/2026 (Jazmín, Mejoras del Taller: «si se marca PLATINUM, que se cree sola la
+           galería de invitados»). Al elegir un paquete que trae la galería, se prende Invítame Live;
+           el primer «Guardar y publicar» la da de alta sola (admin/3-evento.js, galeria-alta.php).
+           Sólo al ELEGIR el paquete: nunca se prende sola en una invitación que nadie toca, y al
+           bajar de paquete no se apaga (por si ya se la mostraron al cliente). */
+        if (tt.tiene(sel.value, 'galeriaInvitados', c2.extras)) {
+          var gl = d2.fx.galeria = (d2.fx.galeria && typeof d2.fx.galeria === 'object') ? d2.fx.galeria : {};
+          if (!(gl.encendido === true || gl.encendido === 'on')) gl.encendido = true;
+        }
       }
       pintar(); refrescar();
     };
