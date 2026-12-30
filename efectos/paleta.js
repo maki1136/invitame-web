@@ -140,7 +140,7 @@
       lino:'#f6f2ed', lino2:'#fdfbf8', cream:'#ecdfd8', muted:'#66594e', seal:'#a8843e' },
     { id:'encaje-malva', nombre:'Encaje, arena y malva', metal:'oro',
       verde:'#5a4336', verde2:'#402e25', sage:'#85596a', sageCl:'#dcc6cb', oro:'#b89a74',
-      lino:'#f4ede0', lino2:'#fbf7ef', cream:'#e8dcc9', muted:'#6d5a4c', seal:'#b39a7c' }
+      lino:'#f6f2ec', lino2:'#fdfaf5', cream:'#ebe2d6', muted:'#6d5a4c', seal:'#b39a7c' }
   ];
 
   /* el panel arma las tarjetas leyendo de acá */
