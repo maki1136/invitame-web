@@ -78,6 +78,14 @@
        '<input id="inv-mus-fondo" style="margin-top:8px" value="' + esc(dato('musicaUrl')) + '" ' +
        'oninput="setB(\'musicaUrl\',this.value)" placeholder="…o pegá el link del audio (.mp3)">' +
        '<div id="inv-mus-aviso" style="display:none;margin-top:6px;color:#a4243b;font-size:13px"></div>' +
+       /* ★ 30/12 (Taller, alejandra: «que sea bordó con el símbolo blanco») */
+       '<label style="display:block;font-size:12px;font-weight:600;margin:10px 0 4px">Color del botón de música (opcional)</label>' +
+       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+        '<span style="font-size:12px">Fondo</span><input type="color" value="' + esc(musFx('botonColor') || '#6b1e2b') + '" onchange="invMusFx(\'botonColor\',this.value)" style="width:46px;height:30px;padding:0">' +
+        '<span style="font-size:12px">Símbolo</span><input type="color" value="' + esc(musFx('iconoColor') || '#ffffff') + '" onchange="invMusFx(\'iconoColor\',this.value)" style="width:46px;height:30px;padding:0">' +
+        '<button type="button" onclick="invMusFx(\'botonColor\',\'\');invMusFx(\'iconoColor\',\'\')" style="font-size:12px">Como viene</button>' +
+       '</div>' +
+       '<div class="hint" style="margin-top:4px">' + (musFx('botonColor') ? 'Ahora: fondo ' + esc(musFx('botonColor')) + '.' : 'Ahora: el color del diseño.') + ' Usalo si el botón de arriba a la derecha no se nota.</div>' +
       '</div>' +
       '<div class="mejoras"><div class="h">Playlist de Spotify</div>' +
        '<div class="hint" style="margin-bottom:8px">Pegá el link de la playlist de <b>Spotify o de YouTube</b> ' +

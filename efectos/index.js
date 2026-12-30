@@ -730,6 +730,7 @@
     '/efectos/portada-desde-cero.js',  /* 22/10: el video de portada queda en el cuadro 0 hasta que se va el sobre */
     '/efectos/trivia-legible.js',      /* 22/10: las respuestas de la trivia se leen en las colecciones claras */
     '/efectos/personas-lista.js',      /* 23/10: personas sólo texto, una debajo de la otra (citlalli) */
+    '/efectos/personas-grupos.js',     /* 30/12: personas por grupos con subtítulo arriba (alejandra) */
     '/efectos/personas-centradas.js',  /* 22/10: Personas centradas; 4 o más, una debajo de la otra */
     '/efectos/regalo-pie.js',          /* 23/10: imagen y rótulo abajo del texto de regalos (citlalli) */
     '/efectos/regalos-solo-frase.js',  /* 23/10: Mesa de regalos se ve con sólo la frase («lluvia de sobres», regina) */
@@ -924,7 +925,7 @@
     '/efectos/regalos-contacto.js',     /* 24/11: botones de WhatsApp y mail en la mesa de regalos (opt-in) */
     '/efectos/desplegables-completos.js',  /* 24/11: hoteles/inspiración se abren enteros (no más tope de 560 px) */
     '/efectos/pase-al-final.js',        /* 24/11: el pase al final de la invitación (fx.estiloSec.pase.alFinal, opt-in) — any-luismi */
-    '/efectos/velo-coleccion.js', '/efectos/musica-rescate.js', '/efectos/video-pausa-musica.js', /* 4/12: el video de la sección pausa la música y al terminar vuelve — hefzi- */       /* 30/11: si la música no arrancó al abrir, el primer toque la arranca; la bocina dice la verdad — magnolia */
+    '/efectos/velo-coleccion.js', '/efectos/musica-boton-color.js', /* 30/12: color propio del botón de música (fx.musica.botonColor) — alejandra */ '/efectos/musica-rescate.js', '/efectos/video-pausa-musica.js', /* 4/12: el video de la sección pausa la música y al terminar vuelve — hefzi- */       /* 30/11: si la música no arrancó al abrir, el primer toque la arranca; la bocina dice la verdad — magnolia */
     '/efectos/pase-desc.js',            /* 30/11: «2 adultos 1 niño» (Descripción personas) debajo del número del pase */
     '/efectos/textos-tipografia.js',    /* 30/11: «Tipografía de los textos largos» y la secundaria en las secciones nuevas — natalin-y-ivan */
     '/efectos/encuadre-movil.js',       /* 30/11: la barrita del encuadre mueve la portada aunque la foto no sobre; perilla para la foto del final — Abraham & Astrid */

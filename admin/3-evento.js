@@ -69,6 +69,11 @@
       '<label style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;margin:0 0 10px;cursor:pointer">'+
         '<input type="checkbox" '+((D.fx&&D.fx.personas&&D.fx.personas.estilo==='lista')?'checked':'')+' onchange="D.fx=D.fx||{};D.fx.personas=Object.assign({},D.fx.personas,{estilo:this.checked?\'lista\':\'\'});postPreview()">'+
         'Sólo texto, uno debajo del otro (la relación arriba, los nombres abajo)</label>'+
+      /* ★ 30/12/2026 (alejandra): «primero MIS PAPÁS y abajo MIS PADRINOS con su foto».
+         Lo pinta /efectos/personas-grupos.js */
+      '<label style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;margin:0 0 10px;cursor:pointer">'+
+        '<input type="checkbox" '+((D.fx&&D.fx.personas&&D.fx.personas.estilo==='grupos')?'checked':'')+' onchange="D.fx=D.fx||{};D.fx.personas=Object.assign({},D.fx.personas,{estilo:this.checked?\'grupos\':\'\'});postPreview()">'+
+        'Por grupos, uno debajo del otro (la relación arriba como subtítulo, con o sin foto)</label>'+
       /* ★ 26/10/2026 (citlalli): «que dejen un espacio después del título y entre los
          padres de la novia y los del novio». Lo pinta /efectos/tamanos-ajustables.js */
       persDesliz('Espacio debajo del título','espTit')+
