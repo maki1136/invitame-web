@@ -1,8 +1,8 @@
 {
- "cuando": "2026-12-30T16:45:53.460Z",
+ "cuando": "2026-12-30T19:45:49.438Z",
  "slug": "camila-y-tomas",
- "total": 1029,
- "verde": 1008,
+ "total": 1032,
+ "verde": 1011,
  "amarillo": 6,
  "rojo": 15,
  "gris": 0,
@@ -2174,6 +2174,17 @@
   },
   {
    "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2388,17 +2399,6 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -6150,7 +6150,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "text",
    "guarda": true,
    "dato": "personas",
@@ -6161,7 +6161,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "textarea",
    "guarda": true,
    "dato": "personas",
@@ -6172,7 +6172,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "lista",
    "guarda": true,
    "dato": "personas",
@@ -6183,7 +6183,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "text",
    "guarda": true,
    "dato": "personas",
@@ -6194,7 +6194,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "textarea",
    "guarda": true,
    "dato": "personas",
@@ -6205,7 +6205,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "lista",
    "guarda": true,
    "dato": "personas",
@@ -6216,7 +6216,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "text",
    "guarda": true,
    "dato": "personas",
@@ -6227,7 +6227,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "textarea",
    "guarda": true,
    "dato": "personas",
@@ -6238,7 +6238,7 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
-   "control": "Cambiar foto",
+   "control": "Marco de listón con moño",
    "tipo": "lista",
    "guarda": true,
    "dato": "personas",
@@ -6375,7 +6375,40 @@
    "control": "Sólo texto, uno debajo del otro (la relación arriba, los nombres abajo)",
    "tipo": "checkbox",
    "guarda": true,
-   "dato": "fx.personas",
+   "dato": "fx.personas.estilo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PERSONAS",
+   "bloque": "Personas importantes (hasta 12)",
+   "control": "Marco de listón con moño",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "personas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PERSONAS",
+   "bloque": "Personas importantes (hasta 12)",
+   "control": "Marco de listón con moño",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "personas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PERSONAS",
+   "bloque": "Personas importantes (hasta 12)",
+   "control": "Marco de listón con moño",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "personas",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7073,8 +7106,9 @@
    "guarda": true,
    "dato": "fx.muestra.cta",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7095,8 +7129,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.textoPropio",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7792,9 +7827,8 @@
    "guarda": true,
    "dato": "c_ocultar-formulario",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7804,8 +7838,9 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7904,8 +7939,9 @@
    "guarda": true,
    "dato": "fx.musica.aLaVista",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -7970,8 +8006,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.spotify.fuente",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8113,9 +8150,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.tamTitulo",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8246,9 +8282,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.rotMesa",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8555,9 +8590,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.sinSello",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8633,9 +8667,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.sinEstado",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
