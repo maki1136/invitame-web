@@ -1181,6 +1181,37 @@
       paleta:  ["#fdf8f1", "#f3d3d6", "#d98ba0", "#c29a55"],
       tipos:   ["xv"]
     },
+    /* 30/12/2026 · Tres bodas nuevas pedidas por Jazmín (capturas del grupo «Pendientes Maki Jaz»). */
+    'web-turquesa-coral': {
+      nombre:  "Turquesa y coral",
+      bajada:  "Flores de acuarela que se pintan solas en los costados, en turquesa y coral, con sobre de papel artesanal.",
+      muestra: 'jimena-y-iker',
+      foto:    '/formulario/disenos/jimena-y-iker.webp',
+      color:   '#2f8f95',
+      color2:  '#ee7f6d',
+      paleta:  ["#faf9f6", "#7cc4c4", "#ee7f6d", "#17494e"],
+      tipos:   ["boda"]
+    },
+    'web-elegante-editorial': {
+      nombre:  "Elegante",
+      bajada:  "Editorial y minimalista: tarjeta marfil con letras doradas, rosas claras y la sombra de las hojas moviéndose.",
+      muestra: 'constanza-y-bernardo',
+      foto:    '/formulario/disenos/constanza-y-bernardo.webp',
+      color:   '#e6cfc6',
+      color2:  '#a8843e',
+      paleta:  ["#f6f2ed", "#e6cfc6", "#b08d4f", "#3a342c"],
+      tipos:   ["boda"]
+    },
+    'web-romantica-encaje': {
+      nombre:  "Romántica de encaje",
+      bajada:  "Encaje calado, flores de seda y un lazo de satín que se desata al abrir.",
+      muestra: 'antonia-y-esteban',
+      foto:    '/formulario/disenos/antonia-y-esteban.webp',
+      color:   '#e8dcc9',
+      color2:  '#85596a',
+      paleta:  ["#f4ede0", "#d8c0a0", "#b89a74", "#85596a"],
+      tipos:   ["boda"]
+    },
   };
 
   /* ★★ 19/10/2026 — UNA FILA POR TIPO DE EVENTO  ★★

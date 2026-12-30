@@ -3248,8 +3248,8 @@ window.SOBRES_INVITAME = {
     nombre:     "Encaje calado · lazo de satín que se desata y se abre en dos hojas (video)",
     video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/w_1080,q_60,vc_h264,ac_none/invitame/sobres/gen22v/sobre-encaje-lazo.mp4",
     poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0,w_1080,q_auto:best,f_jpg/invitame/sobres/gen22v/sobre-encaje-lazo.jpg",
-    color:      "#E9E3D6",
-    luz:        4.4,
+    color:      "#E6E2DB",
+    luz:        4.5,
     luzColor:   "#FFFDF6",
     luzFundido: 0.8
   },
