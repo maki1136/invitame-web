@@ -25,8 +25,19 @@
     if (on && !st) { st = document.createElement('style'); st.id = ID; st.textContent = CSS; document.head.appendChild(st); }
     if (!on) return;
     [].forEach.call(document.querySelectorAll('.padres .nm'), function (nm) {
-      if (nm.querySelector('.pl-amp')) return;
+      if (nm.querySelector('.pl-amp') || nm.getAttribute('data-pl-lineas')) return;
       var t = nm.textContent || '';
+      /* ★ 30/12/2026 (Taller, danna-valeria30-01: «que los & se los quiten, solo los
+         nombres»): si el nombre trae renglones (Enter en el panel), cada renglón va
+         en su línea, SIN «&». Sólo invitaciones guardadas desde hoy (INVCAMBIO). */
+      if (t.indexOf('\n') >= 0 && typeof window.INVCAMBIO === 'function' && window.INVCAMBIO(ev, '2026-12-30T20:30:00Z')) {
+        var lineas = t.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+        if (lineas.length > 1) {
+          nm.textContent = ''; nm.setAttribute('data-pl-lineas', '1');
+          lineas.forEach(function (s) { var x = document.createElement('span'); x.style.display = 'block'; x.textContent = s; nm.appendChild(x); });
+          return;
+        }
+      }
       if (t.indexOf('&') < 0) return;
       var partes = t.split('&').map(function (s) { return s.trim(); }).filter(Boolean);
       if (partes.length < 2) return;
