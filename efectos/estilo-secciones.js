@@ -307,6 +307,13 @@
     }
     /* ★ 14/12 (Jazmín, xv-isabella): «Sin texto de descripción» en la mesa de regalos. Opt-in. */
     if (key === 'regalos') todos(sec, ':scope > p').forEach(function (p) { poner(p, 'display', es.sinFrase ? 'none' : ''); });
+    /* ★ 30/12 (Paula, alejandra: «la parte de la CLABE se ve en tono beige, puede ser negro para que se vea?»):
+       en Bella la CLABE salía beige sobre la tarjeta crema. Color propio de los datos para transferencia
+       (CLABE, titular, banco, también la segunda cuenta). Opt-in: vacío = como viene. */
+    if (key === 'regalos') {
+      var cDat = colorOk(es.colorDatos);
+      todos(sec, '.banco .val').forEach(function (v) { poner(v, 'color', cDat); });
+    }
     if (key === 'carta') {
       /* ★ 9/11: «Sin la frase arriba del sobre» — la frase que algunas colecciones
          (Marfil) mudan adentro de la sección de la carta se esconde. */
