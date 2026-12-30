@@ -3223,6 +3223,36 @@ window.SOBRES_INVITAME = {
     luzColor:   "#FBF7F0",
     luzFundido: 0.8
   },
+  /* 30/12/2026 · las tres muestras de boda que pidió Jazmín (Turquesa y coral, Elegante y
+     Romántica de encaje). Foto Nano Banana 3, video Veo 3.1 Lite subido a 1080 y editado:
+     sin la espera del medio. Color = esquina del primer cuadro. */
+  "acuarela-turquesa-coral": {
+    nombre:     "Turquesa y coral · papel artesanal con flores, lacre coral (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/w_1080,q_60,vc_h264,ac_none/invitame/sobres/gen22v/sobre-acuarela-turquesa.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0,w_1080,q_auto:best,f_jpg/invitame/sobres/gen22v/sobre-acuarela-turquesa.jpg",
+    color:      "#7AB7BE",
+    luz:        3.7,
+    luzColor:   "#FFFDF8",
+    luzFundido: 0.8
+  },
+  "marfil-lacre-rosa-dorada": {
+    nombre:     "Elegante · marfil con filete dorado, lacre de rosa y ramita (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/w_1080,q_60,vc_h264,ac_none/invitame/sobres/gen22v/sobre-marfil-rosa-dorada.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0,w_1080,q_auto:best,f_jpg/invitame/sobres/gen22v/sobre-marfil-rosa-dorada.jpg",
+    color:      "#EEEADD",
+    luz:        4.1,
+    luzColor:   "#FFFDF8",
+    luzFundido: 0.8
+  },
+  "encaje-lazo-satin": {
+    nombre:     "Encaje calado · lazo de satín que se desata y se abre en dos hojas (video)",
+    video:      "https://res.cloudinary.com/oc8cgqt4/video/upload/w_1080,q_60,vc_h264,ac_none/invitame/sobres/gen22v/sobre-encaje-lazo.mp4",
+    poster:     "https://res.cloudinary.com/oc8cgqt4/video/upload/so_0,w_1080,q_auto:best,f_jpg/invitame/sobres/gen22v/sobre-encaje-lazo.jpg",
+    color:      "#E6E2DB",
+    luz:        4.5,
+    luzColor:   "#FFFDF6",
+    luzFundido: 0.8
+  },
 
   /* 10/12/2026 (Jazmín: «Ese sobre hay que agregarlo en la plataforma»): papel de
      algodón marfil con peonías pintadas al óleo en bordó y hojas de oro, lacre dorado

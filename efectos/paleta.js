@@ -129,7 +129,18 @@
        ⚠️ Sobre el aqua, letra siempre oscura (blanco no pasa). */
     { id:'aqua-arena', nombre:'Aqua Splash (Pantone 2027) y arena', metal:'oro',
       verde:'#1f3b40', verde2:'#14292d', sage:'#2a7477', sageCl:'#85ced1', oro:'#b89e6a',
-      lino:'#f5efe6', lino2:'#fbf8f3', cream:'#dfcbb2', muted:'#4a5a5c', seal:'#2f6e72' }
+      lino:'#f5efe6', lino2:'#fbf8f3', cream:'#dfcbb2', muted:'#4a5a5c', seal:'#2f6e72' },
+    /* 30/12/2026 · las tres muestras de boda que pidió Jazmín. Medidas contra su papel
+       (principal · acento · texto chico): 9,5 · 5,2 · 6,1 | 11 · 5,1 · 6,1 | 7,9 · 5 · 5,6 */
+    { id:'turquesa-coral', nombre:'Turquesa y coral', metal:'oro',
+      verde:'#17494e', verde2:'#0f3236', sage:'#2a7278', sageCl:'#f6b8a8', oro:'#d98b76',
+      lino:'#faf9f6', lino2:'#ffffff', cream:'#e6f1f0', muted:'#4a6366', seal:'#e0705f' },
+    { id:'marfil-dorado', nombre:'Marfil, rosa empolvado y dorado', metal:'oro',
+      verde:'#3a342c', verde2:'#26221c', sage:'#80622b', sageCl:'#e6cfc6', oro:'#b08d4f',
+      lino:'#f6f2ed', lino2:'#fdfbf8', cream:'#ecdfd8', muted:'#66594e', seal:'#a8843e' },
+    { id:'encaje-malva', nombre:'Encaje, arena y malva', metal:'oro',
+      verde:'#5a4336', verde2:'#402e25', sage:'#85596a', sageCl:'#dcc6cb', oro:'#b89a74',
+      lino:'#f6f2ec', lino2:'#fdfaf5', cream:'#ebe2d6', muted:'#6d5a4c', seal:'#b39a7c' }
   ];
 
   /* el panel arma las tarjetas leyendo de acá */
