@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-29T18:49:31.835Z",
+ "cuando": "2026-12-30T02:26:39.303Z",
  "slug": "camila-y-tomas",
  "total": 1029,
- "verde": 1012,
- "amarillo": 2,
+ "verde": 1013,
+ "amarillo": 1,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -7781,9 +7781,8 @@
    "guarda": true,
    "dato": "c_habilitar-aviso-por-mail",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7804,8 +7803,9 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -10471,9 +10471,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.filtro.tamTitulo",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "EFECTOS",
