@@ -1,8 +1,8 @@
 {
- "cuando": "2026-12-30T02:43:20.528Z",
+ "cuando": "2026-12-30T22:49:55.818Z",
  "total": 55,
- "verde": 47,
- "rojo": 8,
+ "verde": 48,
+ "rojo": 7,
  "gris": 0,
  "items": [
   {
@@ -73,7 +73,7 @@
    "ver": "2026-09-14",
    "estado": "rojo",
    "dif": [
-    "sección #1: previa «rgba(229, 235, 232, 0.5)/rgb(58, 69, 61) ~velo» · publicada «rgba(242, 247, 252, 0.3)/rgb(58, 69, 61) ~velo»",
+    "sección #1: previa «rgba(229, 235, 232, 0.15)/rgb(58, 69, 61)» · publicada «rgba(242, 247, 252, 0.3)/rgb(58, 69, 61) ~velo»",
     "sección pv-sec: previa «rgba(229, 235, 232, 0.15)/rgb(58, 69, 61)» · publicada «rgba(242, 247, 252, 0.15)/rgb(58, 69, 61)»",
     "sección carta: previa «rgba(229, 235, 232, 0.5)/rgb(58, 69, 61) ~velo» · publicada «rgba(242, 247, 252, 0.3)/rgb(58, 69, 61) ~velo»",
     "sección itinerario: previa «rgba(229, 235, 232, 0.5)/rgb(58, 69, 61) ~velo» · publicada «rgba(242, 247, 252, 0.55)/rgb(58, 69, 61) ~velo»",
@@ -401,10 +401,8 @@
   {
    "slug": "valentina-y-emiliano",
    "ver": "2026-09-14",
-   "estado": "rojo",
-   "dif": [
-    "sección clima: previa «oculta» · publicada «rgba(238, 230, 214, 0.6)/rgb(58, 69, 61) ~velo»"
-   ],
+   "estado": "verde",
+   "dif": [],
    "error": ""
   },
   {
