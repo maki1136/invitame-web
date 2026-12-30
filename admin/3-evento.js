@@ -92,6 +92,8 @@
         '<input type="text" placeholder="Nombre" value="'+(p.nombre||'').replace(/"/g,'&quot;')+'" oninput="setPersona('+i+',\'nombre\',this.value)">'+
         '<textarea rows="2" placeholder="Relación (ej: Mamá de la novia) · Enter = renglón aparte" style="resize:vertical;font-family:inherit" oninput="setPersona('+i+',\'rel\',this.value)">'+(p.rel||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>'+
         elegir+
+        /* 30/12 · Taller (danna-valeria30-01): marco de listón con moño alrededor de esta persona. Lo pinta /efectos/personas-marco.js */
+        '<label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" '+(p.marco==='liston'?'checked':'')+' onchange="setPersona('+i+',\'marco\',this.checked?\'liston\':\'\')"> Marco de listón con moño</label>'+
         (modo==='foto'?'<label class="lnk" style="cursor:pointer;color:#6D1233">'+ICO.subir+' '+(p.foto?'Cambiar foto':'Subir foto')+'<input type="file" accept="image/*" style="display:none" onchange="subirImgPersona(this,'+i+')"></label>':'')+
         '</div>'+
         /* 29/12 · Jazmín: «que se puedan desplazar las personas para no tener que estar subiendo
