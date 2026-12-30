@@ -132,6 +132,11 @@ Corre en la Mac mini (prendida 24/7) y toma SOLO pedidos con `flow: "pendiente"`
      invitación que lo tenga).
    - Gasto: como mucho 2 tandas de video por pedido (≈ 40 créditos). Si no sale bien en 2, nota con lo que pasó y
      `flow: "pendiente"` + `faltaInfo` para que lo vea Maki.
+   - **Dibujos para un catálogo** (pedidos de `sector: "mejora"`, ej. vestimenta o regalitos): Nano Banana 2.1, 1:1,
+     4 por dibujo, elegir el mejor (trazo limpio, fondo blanco liso, sin texto, sin sombras grises de fondo, que no
+     se parezca a ningún personaje ni marca). Subir el elegido a Cloudinary `invitame/<carpeta que diga el pedido>/<id>`
+     con el preset `invitame_unsigned`. Al terminar todos: nota con `id → URL` de cada uno, `flow: "listo"` y
+     **`estado: "nuevo"`** (así lo retoma la tarea de mejoras, que los suma al catálogo). No se tocan invitaciones.
 3. Elegir el sobre en la invitación del pedido con `guardar_evento` si el pedido lo pide.
 4. `actualizar` con `flow: "listo"`, `estado: "para-aprobar"` y una nota para Jazmín (de tú, español de México) con
    el nombre del sobre en el panel y el link.
@@ -214,9 +219,22 @@ funciones nuevas del panel/Taller. La tarea de cada hora NO los toma. Los toma l
 - Toca invitaciones entregadas, credenciales, cobros o algo que le llega a las clientas → NO se hace: nota «Esto lo
   decide Maki» y `en-proceso`.
 - Nota final de tú para Jazmín: qué cambió y cómo probarlo. Estado `para-aprobar`.
+- **Dibujos nuevos para un catálogo del panel** (vestimenta, regalitos, adornos) (29/12): la tarea de mejoras deja el
+  pedido `en-proceso` con `flow: "pendiente"` y la lista exacta. La Mac mini los genera (ver «Dibujos para un catálogo»
+  en su sección), los sube a Cloudinary y deja el pedido otra vez en `nuevo` con `flow: "listo"` y las URLs en la nota.
+  La tarea de mejoras lo retoma: pasa cada dibujo a máscara (trazo oscuro → PNG con alfa, como los que ya hay), lo
+  suma al catálogo (`efectos/vestimenta-dibujo.js` → `INVDRESS_CATALOGO`, `efectos/regalos-catalogo.js` → `dibujos`),
+  lo prueba en el panel y publica con el control de entregadas. Un dibujo nuevo sólo aparece donde alguien lo elige.
 
 ## Reglas que pidió el equipo
 (las agrega la tarea de mejoras, con fecha y quién la pidió)
+
+- **29/12 · Jazmín · PLATINUM = galería de invitados sola.** Al elegir en PAQUETE un paquete que trae la «Galería de
+  los invitados» (hoy Platinum, o si se tilda como extra), Invítame Live queda prendido y el primer «Guardar y
+  publicar» la da de alta sola (`galeria-alta.php`). Lo mismo con las invitaciones que llegan del formulario con link
+  de venta Platinum: nacen con la galería prendida y se crea al primer «Guardar y publicar». Ejemplo: invitación nueva →
+  PAQUETE → Platinum → Guardar y publicar → en EFECTOS aparece el «Código del evento» ya cargado y la invitación tiene
+  el botón de la galería. Nunca se prende sola en una invitación que nadie toca; bajar de paquete no la apaga.
 
 ## Regla aprendida (10/12, Sofi)
 - **No reemplazar fotos ni videos de la invitación** (`cover`, `coverVideo`, `img_*`, fondos) para «aclarar» o «dar brillo»:

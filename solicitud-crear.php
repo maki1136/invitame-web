@@ -528,7 +528,14 @@ if (preg_match('/^[a-z0-9]{12,40}$/i', $formToken)) {
         $func = $f[1]; $ruta = $f[2];
         if (!in_array($func, $incluye, true)) continue;
         if ($func === 'galeriaInvitados') {
-          $avisoPaquete[] = 'Incluye Invítame Live: falta crear la galería desde el panel («Crear la galería») y Guardar y publicar.';
+          /* ★ 29/12/2026 (Jazmín: «si es PLATINUM, que se cree sola la galería»): nace PRENDIDA y sin
+             código; el primer «Guardar y publicar» del panel la da de alta sola (galeria-alta.php).
+             Sin código la invitación no muestra nada de la galería (efectos/galeria.js). */
+          if (!isset($ev['fx']['galeria']) || !is_array($ev['fx']['galeria'])) $ev['fx']['galeria'] = array();
+          $ev['fx']['galeria']['encendido'] = true;
+          $ev['fx']['galeria']['vidriera'] = false;
+          unset($ev['fx']['galeria']['gid']);
+          $avisoPaquete[] = 'Incluye Invítame Live: la galería ya está prendida y se crea sola al tocar «Guardar y publicar».';
           continue;
         }
         if ($func === 'paseVoz' && empty($ev['fx']['pasevoz']['audio'])) {
