@@ -106,6 +106,12 @@
       var propia = String(ev['c_frase-para-seccion-confirmacion'] || '').trim();
       if (p && propia && ev.fx && ev.fx.rsvp && ev.fx.rsvp.fraseSiempre === true) {
         if (/Esta es una muestra/.test(p.textContent) || p.textContent === txt) p.textContent = propia;
+        /* ★ 30/12/2026 (Taller, danna-valeria30-01): opt-in fx.rsvp.sinAvisoLink →
+           sólo la frase propia, sin el aviso del link personal abajo. */
+        if (ev.fx.rsvp.sinAvisoLink === true) {
+          var nx = document.getElementById('cf-link-nota'); if (nx) nx.remove();
+          return;
+        }
         if (p.textContent === propia) {
           var nota = document.getElementById('cf-link-nota');
           if (!nota) {

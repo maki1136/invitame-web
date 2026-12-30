@@ -245,6 +245,28 @@
     filaF.appendChild(chkF); filaF.appendChild(txF);
     caja.appendChild(filaF);
 
+    /* ★ 30/12/2026 — Taller (Paula, danna-valeria30-01): «en la confirmación diga
+       literal: …». Con la casilla de arriba, debajo de la frase propia salía igual
+       «Para confirmar tu asistencia, abre el link personal…». Con esta casilla no:
+       se ve SÓLO la frase escrita. Opt-in: fx.rsvp.sinAvisoLink (rsvp-muestra.js). */
+    var filaA = document.createElement('label');
+    filaA.style.cssText = 'display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;margin:10px 0 0;cursor:pointer';
+    var chkA = document.createElement('input');
+    chkA.type = 'checkbox';
+    chkA.id = 'rsvp-sin-aviso-panel';
+    chkA.checked = !!datos(d).sinAvisoLink;
+    chkA.style.cssText = 'margin-top:2px';
+    chkA.onchange = function () {
+      var b = borrador() || d;
+      datos(b).sinAvisoLink = !!chkA.checked;
+      refrescar();
+    };
+    var txA = document.createElement('span');
+    txA.innerHTML = 'Sin el aviso «abre el link personal que te enviaron»<br><span style="font-weight:400;opacity:.62;font-size:11px">' +
+      'Con la casilla de arriba prendida, debajo de la frase no sale ese aviso: se ve sólo la frase tal cual la escribieron.</span>';
+    filaA.appendChild(chkA); filaA.appendChild(txA);
+    caja.appendChild(filaA);
+
     /* ★ 9/11/2026 — Jazmín: «en el pack Estándar, ¿pueden eliminar la cantidad?» */
     var filaC = document.createElement('label');
     filaC.style.cssText = 'display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;margin:10px 0 0;cursor:pointer';
@@ -326,6 +348,8 @@
       if (c && c.checked !== !!r.restricciones) c.checked = !!r.restricciones;
       var fs = document.getElementById('rsvp-frase-siempre-panel');
       if (fs && fs.checked !== !!r.fraseSiempre) fs.checked = !!r.fraseSiempre;
+      var sa = document.getElementById('rsvp-sin-aviso-panel');
+      if (sa && sa.checked !== !!r.sinAvisoLink) sa.checked = !!r.sinAvisoLink;
       var gc = document.getElementById('rsvp-sincant-panel');
       if (gc && gc.checked !== !!r.sinCantidad) gc.checked = !!r.sinCantidad;
       var mx = document.getElementById('rsvp-max-panel');
