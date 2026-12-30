@@ -43,7 +43,14 @@
     return e.estado !== 'entregada' || !!(e.guardadoPanel && String(e.guardadoPanel) >= desde);
   }
   function hex(v) { v = String(v || '').trim(); return /^#[0-9a-f]{3,8}$/i.test(v) ? v : ''; }
-  function fuente(v) { v = String(v || '').trim().replace(/["<>;{}]/g, ''); return v; }
+  /* ★ 30/12: las letras de la lista llegan como «'Cinzel',serif»: con las comillas puestas no se
+     aplicaban y salía la de reemplazo. Se usa sólo el nombre. Las entregadas no cambian (INVCAMBIO). */
+  function fuente(v) {
+    v = String(v || '').trim().replace(/["<>;{}]/g, '');
+    var m = v.match(/^'([^']+)'\s*(?:,|$)/);
+    if (m && (window.INVCAMBIO ? window.INVCAMBIO(null, '2026-12-30T23:55:00Z') : true)) return m[1];
+    return v;
+  }
 
   function pedirLetra(f) {
     if (!f || document.querySelector('link[data-portada-limpia-fuente="' + f + '"]')) return;
