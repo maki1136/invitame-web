@@ -504,6 +504,17 @@
     fl.appendChild(r); fl.appendChild(num);
     caja.appendChild(fila('Intensidad', fl));
 
+    if (sv.modo === 'banda' || sv.modo === 'ambos') {
+      /* ★ 30/12: ancho de la banda (vacío = como siempre, 82%) */
+      var an = document.createElement('select');
+      an.style.cssText = 'width:100%';
+      [['', 'Como siempre (los costados muestran bastante fondo)'], ['90', 'Ancha'], ['98', 'Toda la columna, sólo las orillas se desvanecen']]
+        .forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; an.appendChild(op); });
+      an.value = sv.ancho ? String(sv.ancho) : '';
+      an.onchange = function () { if (an.value) suave(d).ancho = parseInt(an.value, 10); else delete suave(d).ancho; refrescar(); };
+      caja.appendChild(fila('Ancho de la banda', an, 'Más ancha si los textos largos se salen de la banda.'));
+    }
+
     if (sv.modo === 'halo' || sv.modo === 'ambos') {
       var dn = document.createElement('select');
       dn.style.cssText = 'width:100%';

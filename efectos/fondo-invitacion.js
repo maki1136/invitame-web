@@ -222,7 +222,11 @@
     var s = (f && f.suave) || {};
     var modo = s.modo || '';
     var fuerza = (typeof s.fuerza === 'number') ? Math.max(0, Math.min(1, s.fuerza)) : 0.6;
-    return { modo: modo, color: s.color || '#fcfbf8', fuerza: fuerza, donde: s.donde || 'todos' };
+    /* ★ 30/12 (Taller, lizbeth-villanueva-y-fernando-vargas: «secciones crema de Marfil con los
+       bordes que se desvanecen»): `ancho` = cuánto ocupa la banda, en % de la columna (82 = como
+       siempre). Sin `ancho` la banda queda EXACTAMENTE como estaba: ninguna invitación cambia. */
+    var ancho = (typeof s.ancho === 'number' && s.ancho >= 50 && s.ancho <= 100) ? s.ancho : 0;
+    return { modo: modo, color: s.color || '#fcfbf8', fuerza: fuerza, donde: s.donde || 'todos', ancho: ancho };
   }
   function bandaSuave(caja, f) {
     var s = suaveDe(f);
@@ -230,6 +234,16 @@
     var b = document.createElement('div');
     b.className = 'suave';
     var k = s.fuerza * 0.95;
+    if (s.ancho) {
+      /* banda ancha: llena la columna y sólo se desvanece en las orillas */
+      var m = (100 - s.ancho) / 2;
+      b.style.left = m + '%'; b.style.right = m + '%';
+      b.style.background = 'linear-gradient(90deg,' + hexA(s.color, 0) + ' 0%,' +
+        hexA(s.color, k) + ' 7%,' + hexA(s.color, k) + ' 93%,' + hexA(s.color, 0) + ' 100%)';
+      b.setAttribute('data-pico', hexA(s.color, k));
+      caja.appendChild(b);
+      return;
+    }
     b.style.background = 'linear-gradient(90deg,' + hexA(s.color, 0) + ' 0%,' +
       hexA(s.color, k * 0.85) + ' 16%,' + hexA(s.color, k) + ' 50%,' +
       hexA(s.color, k * 0.85) + ' 84%,' + hexA(s.color, 0) + ' 100%)';
