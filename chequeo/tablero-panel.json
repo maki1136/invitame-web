@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-30T22:33:15.692Z",
+ "cuando": "2026-12-30T19:45:49.438Z",
  "slug": "camila-y-tomas",
- "total": 1034,
- "verde": 1016,
- "amarillo": 3,
+ "total": 1032,
+ "verde": 1011,
+ "amarillo": 6,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -2174,6 +2174,17 @@
   },
   {
    "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2388,17 +2399,6 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -6573,17 +6573,6 @@
    "control": "(sin rótulo)",
    "tipo": "color",
    "guarda": true,
-   "dato": "fx.estiloSec.regalos.colorDatos",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "REGALOS",
-   "bloque": "casa-regalo",
-   "control": "(sin rótulo)",
-   "tipo": "color",
-   "guarda": true,
    "dato": "fx.estiloSec.regalos.botonFondo",
    "llega": true,
    "seVe": true,
@@ -7117,8 +7106,9 @@
    "guarda": true,
    "dato": "fx.muestra.cta",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7139,8 +7129,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.textoPropio",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7721,17 +7712,6 @@
   {
    "tab": "CONFIRMACIÓN",
    "bloque": "rsvp-selector",
-   "control": "Sin el aviso «abre el link personal que te enviaron»Con la casilla de arriba prendida, deb",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.rsvp.sinAvisoLink",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "CONFIRMACIÓN",
-   "bloque": "rsvp-selector",
    "control": "Sin «¿Cuántos asistirán?»El formulario queda con nombre, sí/no y mensaje. Con el link gene",
    "tipo": "checkbox",
    "guarda": true,
@@ -7825,9 +7805,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.sinDiseno",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7859,8 +7838,9 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7903,8 +7883,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -7958,8 +7939,9 @@
    "guarda": true,
    "dato": "fx.musica.aLaVista",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8024,8 +8006,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.spotify.fuente",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8530,9 +8513,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.spotify.sinTitulo",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8553,9 +8535,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.spotify.sinDiseno",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
