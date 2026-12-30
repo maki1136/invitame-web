@@ -35,6 +35,7 @@
       if (rl && cs) {
         rl.style.setProperty('font-family', cs.fontFamily, 'important');
         rl.style.setProperty('font-weight', cs.fontWeight, 'important');
+        rl.style.setProperty('font-style', cs.fontStyle, 'important');
         rl.style.setProperty('color', cs.color, 'important');
         var px = parseFloat(cs.fontSize) || 28;
         rl.style.setProperty('font-size', Math.round(px * 0.78) + 'px', 'important');
