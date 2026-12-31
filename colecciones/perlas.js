@@ -461,7 +461,7 @@
     'h[o] .fraseSec{padding:78px 34px 70px!important;min-height:240px!important}',
     'h[o] .fraseSec .bg{display:block!important;inset:0!important;background-size:cover!important;background-position:center!important}',
     'h[o] .fraseSec .capa,h[o] .fraseSec .frasefx{display:none!important}',
-    'h[o] .fraseSec .frase{position:relative;z-index:2;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.9)!important}',
+    'h[o] .fraseSec .frase{position:relative;z-index:2;font-weight:500!important;opacity:1!important;color:var(--verde,#44513f)!important;-webkit-text-fill-color:var(--verde,#44513f)!important;text-shadow:0 0 16px rgba(255,250,250,.95),0 0 5px rgba(255,250,250,.95)!important}',
     'h[c] .fraseSec .frase{' +
       'font-family:"Cormorant Garamond",serif;font-weight:300;line-height:1.9;' +
       'max-width:19em;margin-left:auto;margin-right:auto;color:var(--verde,#44513f)}',
