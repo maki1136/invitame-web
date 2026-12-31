@@ -17,9 +17,15 @@
 (function () {
   'use strict';
   function cfg() { var e = window.INVEV || {}; return (e.fx && e.fx.tapas) || {}; }
-  function liviana(u) {
+  /* ★ 30/12: con un video VERTICAL la tapa es alta; la foto se pedía siempre apaisada (16:9) y cortaba
+     las caras a los costados. Ahora se pide con la forma de la tapa. Las entregadas no cambian (INVCAMBIO). */
+  function esAlta(t) {
+    return t.offsetWidth > 0 && t.offsetHeight > t.offsetWidth * 1.2 &&
+      !!(window.INVCAMBIO && window.INVCAMBIO(null, '2026-12-31T00:30:00Z'));
+  }
+  function liviana(u, alta) {
     if (!/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(u) || /\/upload\/[^/]*(c_fill|w_)/.test(u)) return u;
-    return u.replace('/image/upload/', '/image/upload/c_fill,w_900,h_506,g_auto,q_auto,f_auto/');
+    return u.replace('/image/upload/', '/image/upload/c_fill,' + (alta ? 'w_900,h_1600' : 'w_900,h_506') + ',g_auto,q_auto,f_auto/');
   }
   /* 9/11: «Quitar» en el panel → la tapa vuelve a la de la colección sin recargar */
   function sacar(id) {
@@ -46,11 +52,12 @@
       t.setAttribute('data-regla-extremo', 'b');
       var txt0 = t.querySelector('.rd-txt, .txt');
       if (txt0) txt0.setAttribute('data-regla-luz', 'foto');
-      var listo = t.getAttribute('data-tapa-foto') === url &&
+      var alta = esAlta(t), forma = alta ? 'alta' : 'ancha';
+      var listo = t.getAttribute('data-tapa-foto') === url && t.getAttribute('data-tapa-forma') === forma &&
                   (!txt0 || /255, 255, 255/.test(getComputedStyle(txt0).color));
       if (listo) continue;
-      t.setAttribute('data-tapa-foto', url);
-      t.style.setProperty('background', 'radial-gradient(circle at 50% 50%, rgba(30,22,16,.40) 0, rgba(30,22,16,.16) 26%, rgba(30,22,16,0) 46%), url("' + liviana(url) + '") center/cover no-repeat', 'important');
+      t.setAttribute('data-tapa-foto', url); t.setAttribute('data-tapa-forma', forma);
+      t.style.setProperty('background', 'radial-gradient(circle at 50% 50%, rgba(30,22,16,.40) 0, rgba(30,22,16,.16) 26%, rgba(30,22,16,0) 46%), url("' + liviana(url, alta) + '") center/cover no-repeat', 'important');
       t.style.setProperty('border', '0', 'important');
       t.style.setProperty('border-radius', '14px', 'important');
       t.style.setProperty('box-shadow', '0 10px 26px rgba(30,22,16,.26)', 'important');

@@ -139,7 +139,7 @@
       verde:'#3a342c', verde2:'#26221c', sage:'#80622b', sageCl:'#e6cfc6', oro:'#b08d4f',
       lino:'#f6f2ed', lino2:'#fdfbf8', cream:'#ecdfd8', muted:'#66594e', seal:'#a8843e' },
     { id:'encaje-malva', nombre:'Encaje, arena y malva', metal:'oro',
-      verde:'#5a4336', verde2:'#402e25', sage:'#85596a', sageCl:'#dcc6cb', oro:'#b89a74',
+      verde:'#5a4336', verde2:'#402e25', sage:'#744c5b', sageCl:'#dcc6cb', oro:'#b89a74',
       lino:'#f6f2ec', lino2:'#fdfaf5', cream:'#ebe2d6', muted:'#6d5a4c', seal:'#b39a7c' }
   ];
 
