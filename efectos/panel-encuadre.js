@@ -131,14 +131,16 @@
     });
     return b;
   }
-  function limiteNombres() {   /* dónde empiezan los textos de la portada, en fracción del alto (miniatura del panel) */
+  function limiteNombres() {   /* dónde empiezan los textos de la portada en el celular, en fracción del alto (medido en la miniatura) */
     try {
       var fr = document.querySelector('iframe'); var dd = fr && fr.contentDocument; if (!dd) return 0.64;
       var po = dd.querySelector('.portada'); if (!po) return 0.64;
       var pr = po.getBoundingClientRect(), top = 1;
       ['#pv-kick', '#pv-names', '#pv-gname'].forEach(function (s) {
         var e = dd.querySelector(s); if (!e) return; var r = e.getBoundingClientRect();
-        if (r.height > 4 && r.width > 4) top = Math.min(top, (r.top - pr.top) / pr.height);
+        /* medido 30/12: los textos de la portada quedan a una distancia FIJA del borde de abajo
+           (miniatura 560 px ↔ celular 852 px: misma distancia en px), así que se pasa a celular así */
+        if (r.height > 4 && r.width > 4) top = Math.min(top, pr.height >= 800 ? (r.top - pr.top) / pr.height : 1 - (pr.bottom - r.top) / 852);
       });
       return top < 0.3 || top > 0.95 ? 0.64 : top - 0.025;
     } catch (e) { return 0.64; }
