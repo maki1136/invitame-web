@@ -131,14 +131,16 @@
     });
     return b;
   }
-  function limiteNombres() {   /* dónde empiezan los textos de la portada, en fracción del alto (miniatura del panel) */
+  function limiteNombres() {   /* dónde empiezan los textos de la portada en el celular, en fracción del alto (medido en la miniatura) */
     try {
       var fr = document.querySelector('iframe'); var dd = fr && fr.contentDocument; if (!dd) return 0.64;
       var po = dd.querySelector('.portada'); if (!po) return 0.64;
       var pr = po.getBoundingClientRect(), top = 1;
       ['#pv-kick', '#pv-names', '#pv-gname'].forEach(function (s) {
         var e = dd.querySelector(s); if (!e) return; var r = e.getBoundingClientRect();
-        if (r.height > 4 && r.width > 4) top = Math.min(top, (r.top - pr.top) / pr.height);
+        /* medido 30/12: los textos de la portada quedan a una distancia FIJA del borde de abajo
+           (miniatura 560 px ↔ celular 852 px: misma distancia en px), así que se pasa a celular así */
+        if (r.height > 4 && r.width > 4) top = Math.min(top, pr.height >= 800 ? (r.top - pr.top) / pr.height : 1 - (pr.bottom - r.top) / 852);
       });
       return top < 0.3 || top > 0.95 ? 0.64 : top - 0.025;
     } catch (e) { return 0.64; }
@@ -198,16 +200,31 @@
       var caja = lm.length && w && h ? cajaCabezas(lm) : null;
       if (!caja) { avisoEA('No encontré caras en esta foto: encuadrala a mano con los botones.', false); return; }
       caja.t = Math.max(0, caja.t); caja.l = Math.max(0, caja.l); caja.r = Math.min(w, caja.r); caja.b = Math.min(h, caja.b);
-      var res = calcular(w, h, caja, dd, limiteNombres());
+      var bajo = limiteNombres(), res = calcular(w, h, caja, dd, bajo), quieta = false;
       if (!res) { avisoEA('No pude calcular el encuadre: hacelo a mano con los botones.', false); return; }
+      var n = lm.length === 1 ? '1 cara' : lm.length + ' caras';
       dd.fx = dd.fx || {};
-      dd.fx.encuadreAuto = { url: url, caras: lm.length, cx: res.cx, cy: res.cy, cz: res.cz };
+      var pf = dd.fx.portadaFoto || {};
+      if (!res.entra && pf.sinZoom !== true) {
+        /* con el zoom lento y el margen del parallax se pierde la parte de arriba de la foto:
+           si las cabezas están muy arriba, se prueba con la foto QUIETA («sin zoom») */
+        var dq = { cz: dd.cz, fx: Object.assign({}, dd.fx, { portadaFoto: Object.assign({}, pf, { sinZoom: true }) }) };
+        var rq = calcular(w, h, caja, dq, bajo);
+        if (rq && rq.entra) { res = rq; quieta = true; }
+      }
+      if (!res.entra) {   /* con ningún encuadre entran: no se toca nada, se avisa (regla F: pedir otra foto) */
+        avisoEA('⚠ ' + n + ': con esta foto no entran las cabezas completas con ningún encuadre. Probá «Foto entera» o pedí otra foto.', false);
+        return;
+      }
+      if (quieta) {
+        dd.fx.portadaFoto = Object.assign({}, pf, { sinZoom: true });
+        try { [].forEach.call(document.querySelectorAll('label'), function (l) { if (/QUIETA, sin zoom/.test(l.textContent)) { var c = l.querySelector('input[type=checkbox]') || (l.htmlFor && document.getElementById(l.htmlFor)) || (l.parentNode && l.parentNode.querySelector('input[type=checkbox]')); if (c) c.checked = true; } }); } catch (e) {}
+      }
+      dd.fx.encuadreAuto = { url: url, caras: lm.length, cx: res.cx, cy: res.cy, cz: res.cz, sinZoom: quieta };
       if (typeof setB === 'function') { setB('cz', res.cz); setB('cx', res.cx); setB('cy', res.cy); }
       else { dd.cx = res.cx; dd.cy = res.cy; dd.cz = res.cz; if (typeof postPreview === 'function') postPreview(); }
       try { var zr = document.querySelector('.zoomrow input[type=range]'); if (zr) zr.value = res.cz; } catch (e) {}
-      var n = lm.length === 1 ? '1 cara' : lm.length + ' caras';
-      if (res.entra) avisoEA('✔ Encuadre automático: ' + n + ', cabezas completas y arriba de los nombres. Revisalo en la miniatura.', true);
-      else avisoEA('⚠ ' + n + ': con esta foto no entran las cabezas completas. Probá «Foto entera» o pedí otra foto.', false);
+      avisoEA('✔ Encuadre automático: ' + n + ', cabezas completas y arriba de los nombres' + (quieta ? ' (con la foto quieta, sin zoom)' : '') + '. Revisalo en la miniatura.', true);
     }
   }
   function vigilarPortada() {
