@@ -38,6 +38,10 @@
     caja.appendChild(el('label', 'display:block;font-weight:700;margin:4px 0 6px', 'Dibujados'));
     var gd = el('div', 'display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px');
     caja.appendChild(gd);
+    /* ★ 30/12 (Jazmín): los dibujos para invitaciones infantiles, en su propia fila */
+    caja.appendChild(el('label', 'display:block;font-weight:700;margin:12px 0 6px', 'Dibujados · infantiles'));
+    var gk = el('div', 'display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px');
+    caja.appendChild(gk);
     var fila = el('div', 'display:flex;align-items:center;gap:10px;margin:10px 0 16px');
     var lab = el('label', 'font-weight:700;margin:0', 'Color del dibujo');
     var col = el('input'); col.type = 'color'; col.style.cssText = 'width:46px;height:32px;padding:0;border:0;background:none;cursor:pointer';
@@ -122,7 +126,7 @@
       b.dataset.id = item.id; b.dataset.tipo = esDibujo ? 'd' : 'f';
       grid.appendChild(b);
     }
-    cat().dibujos.forEach(function (x) { tile(gd, x, true); });
+    cat().dibujos.forEach(function (x) { tile(x.grupo === 'infantil' ? gk : gd, x, true); });
     cat().fotos.forEach(function (x) { tile(gf, x, false); });
 
     col.oninput = function () { var r = datos(); if (!r) return; r.color = col.value; pintar(); refrescar(); };

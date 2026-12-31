@@ -5,6 +5,8 @@
 
    · DIBUJOS: trazo de tinta a mano (Flow), guardados como MÁSCARA (PNG con alfa):
      la invitación los pinta del color que se elija (`fx.regalo.color`).
+     ★ 30/12 (Jazmín): k01–k08 son para invitaciones INFANTILES (`grupo: "infantil"`):
+     el panel los muestra en su propia fila, «Dibujados · infantiles».
    · FOTOS: los 51 regalos fotografiados de las muestras (Flow + recorte con alfa).
    · El propio de Jazmín va en el campo de siempre, «Imagen decorativa (sobre o regalo)».
    Lo usan /efectos/regalo-dibujo.js (la invitación) y /efectos/panel-regalo.js (el panel).
@@ -60,6 +62,54 @@ window.INVREGALOS = {
    "id": "d10",
    "nombre": "Tres regalitos",
    "url": "/piezas/regalos/d10.png"
+  },
+  {
+   "id": "k01",
+   "nombre": "Ositos con regalo",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k01.png"
+  },
+  {
+   "id": "k02",
+   "nombre": "Regalo con globos",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k02.png"
+  },
+  {
+   "id": "k03",
+   "nombre": "Trencito con regalitos",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k03.png"
+  },
+  {
+   "id": "k04",
+   "nombre": "Regalo con orejitas de conejo",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k04.png"
+  },
+  {
+   "id": "k05",
+   "nombre": "Regalo con luna y estrella",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k05.png"
+  },
+  {
+   "id": "k06",
+   "nombre": "Caballito de madera",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k06.png"
+  },
+  {
+   "id": "k07",
+   "nombre": "Cochecito con regalo",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k07.png"
+  },
+  {
+   "id": "k08",
+   "nombre": "Regalitos de fiesta",
+   "grupo": "infantil",
+   "url": "/piezas/regalos/k08.png"
   }
  ],
  "fotos": [

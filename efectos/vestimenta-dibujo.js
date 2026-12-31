@@ -15,7 +15,15 @@
     { id: 'gala',   nombre: 'Gala (smoking y vestido sirena)', url: B + 'v1794506357/invitame/vestimenta/dc-gala.png' },
     { id: 'quince', nombre: 'XV (vestido de princesa y traje)', url: B + 'v1794506357/invitame/vestimenta/dc-quince.png' },
     { id: 'coctel', nombre: 'Cóctel (vestido midi y saco)',   url: B + 'v1794506358/invitame/vestimenta/dc-coctel.png' },
-    { id: 'playa',  nombre: 'Playa (vestido boho y guayabera)', url: B + 'v1794506358/invitame/vestimenta/dc-playa.png' }
+    { id: 'playa',  nombre: 'Playa (vestido boho y guayabera)', url: B + 'v1794506358/invitame/vestimenta/dc-playa.png' },
+    /* ★ 30/12 (Jazmín, mejora 261229-224631-wnd3): «dibujos más lindos y más elegantes».
+       Flow (Mac mini) → máscara con alfa en /piezas/vestimenta/. Sólo se ven donde alguien los elige. */
+    { id: 'etiqueta', nombre: 'Etiqueta rigurosa (frac y vestido con cola)', url: '/piezas/vestimenta/dc-etiqueta.png' },
+    { id: 'blacktie', nombre: 'Black tie (smoking cruzado y vestido de brillos)', url: '/piezas/vestimenta/dc-blacktie.png' },
+    { id: 'formal',   nombre: 'Formal (traje de tres piezas y vestido de satén)', url: '/piezas/vestimenta/dc-formal.png' },
+    { id: 'jardin',   nombre: 'Formal de jardín (lino y vestido vaporoso)', url: '/piezas/vestimenta/dc-jardin.png' },
+    { id: 'coctel-elegante', nombre: 'Cóctel elegante (saco y vestido de un hombro)', url: '/piezas/vestimenta/dc-coctel-elegante.png' },
+    { id: 'mexicano', nombre: 'Mexicano elegante (guayabera y vestido bordado)', url: '/piezas/vestimenta/dc-mexicano.png' }
   ];
   if (!/\/i\//.test(location.pathname)) return;
   var st = document.createElement('style');
