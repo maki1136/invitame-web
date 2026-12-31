@@ -210,6 +210,11 @@ cabezas completas (con pelo y algo de aire arriba) y las caras queden dentro, si
 regresiva. Se acomoda con el punto de encuadre (`cx`, `cy` en % de la foto; `cy` más bajo = sube la foto) y, si la
 foto es horizontal o muy cerrada, `fx.portadaFoto.sinZoom: true` (foto entera). Se revisa también en 360×740.
 Si con ningún encuadre entran las cabezas: falta-info pidiendo otra foto, nunca entregar cabezas cortadas.
+**Desde el 30/12 el panel lo hace solo** (mejora de Jazmín y Maki): al subir la foto de portada con «Subir foto», o con el
+botón **«✨ Encuadrar con las caras»** (PRINCIPAL, fila «Encuadre de la portada»), Cloudinary detecta las caras
+(`c_thumb,g_faces,fl_getinfo`) y `efectos/panel-encuadre.js` pone `cx`/`cy`/`cz` (y, si hace falta, la foto quieta
+`sinZoom`) para que las cabezas entren en el celular arriba de los nombres; deja `fx.encuadreAuto`. Si con ningún
+encuadre entran, no toca nada y lo avisa. Igual se mira la captura: el automático ayuda, la revisión sigue.
 
 ## Mejoras del Taller (`sector: "mejora"`, 29/12, Maki: «lo del Taller estructura lo manejamos sólo yo y Jazmín»)
 Pestaña aparte, sólo la ven Maki y Jazmín. Ahí piden cambios a cómo trabaja el Taller («cuando pase X, hacé Y») o
@@ -223,7 +228,8 @@ funciones nuevas del panel/Taller. La tarea de cada hora NO los toma. Los toma l
   pedido `en-proceso` con `flow: "pendiente"` y la lista exacta. La Mac mini los genera (ver «Dibujos para un catálogo»
   en su sección), los sube a Cloudinary y deja el pedido otra vez en `nuevo` con `flow: "listo"` y las URLs en la nota.
   La tarea de mejoras lo retoma: pasa cada dibujo a máscara (trazo oscuro → PNG con alfa, como los que ya hay), lo
-  suma al catálogo (`efectos/vestimenta-dibujo.js` → `INVDRESS_CATALOGO`, `efectos/regalos-catalogo.js` → `dibujos`),
+  suma al catálogo (`efectos/vestimenta-dibujo.js` → `INVDRESS_CATALOGO`, máscaras en `/piezas/vestimenta/`;
+  `efectos/regalos-catalogo.js` → `dibujos`, máscaras en `/piezas/regalos/`, los de niños con `grupo: "infantil"`),
   lo prueba en el panel y publica con el control de entregadas. Un dibujo nuevo sólo aparece donde alguien lo elige.
 
 ## Reglas que pidió el equipo
