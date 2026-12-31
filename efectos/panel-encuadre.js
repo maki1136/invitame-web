@@ -108,13 +108,14 @@
        se suma el corrimiento de encuadre-movil.js.
      · Deja la marca fx.encuadreAuto = { url, caras, cx, cy, cz }. */
   var EA = { espera: 0, antes: null, haciendo: '' };
-  function urlInfo(u) {
-    if (!/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(u || '')) return '';
-    var m = String(u).split('?')[0].match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.*)$/);
-    var resto = m[2].split('/'), i = 0;
-    while (i < resto.length - 1 && !/^v\d+$/.test(resto[i]) && resto[i] !== 'invitame' && /[,_]/.test(resto[i])) i++;
-    return m[1] + 'c_thumb,g_faces,w_200,h_200,fl_getinfo/' + resto.slice(i).join('/');
+  function urlInfo(u) {   /* la detección va como ÚLTIMO paso: las caras vienen en el espacio de la foto que se ve */
+    var m = String(u || '').split('?')[0].match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.*)$/);
+    if (!m) return '';
+    var resto = m[2].split('/'), i = 0, TR = /^[a-z]{1,3}_[^,\/]+(,[a-z]{1,3}_[^,\/]+)*$/;
+    while (i < resto.length - 1 && TR.test(resto[i])) i++;
+    return m[1] + resto.slice(0, i).concat(['c_thumb,g_faces,w_200,h_200,fl_getinfo']).concat(resto.slice(i)).join('/');
   }
+  function medidaFoto(u, cb) { var im = new Image(); im.onload = function () { cb(im.naturalWidth, im.naturalHeight); }; im.onerror = function () { cb(0, 0); }; im.src = u; }
   function esDeCliente(u) {   /* lo que sube el panel va a la raíz invitame/<código> (las muestras, en subcarpetas) */
     return /res\.cloudinary\.com\/[^?#]*\/invitame\/[^\/?#]+$/.test(String(u || '').split('?')[0]) || /res\.cloudinary\.com\/[^?#]*\/upload\/(v\d+\/)?[^\/?#]+$/.test(String(u || '').split('?')[0]);
   }
@@ -190,7 +191,10 @@
       EA.haciendo = '';
       var dd = D_(); if (!dd || dd.cover !== url) return;
       var lm = (j && j.landmarks && j.landmarks[0]) || [];
-      var w = j && j.input && j.input.width, h = j && j.input && j.input.height;
+      medidaFoto(url, function (w, h) { if (D_() && D_().cover === url) seguir(lm, w, h); });
+    }).catch(function () { EA.haciendo = ''; if (manual) avisoEA('No pude leer la foto en Cloudinary. Probá de nuevo.', false); });
+    function seguir(lm, w, h) {
+      var dd = D_();
       var caja = lm.length && w && h ? cajaCabezas(lm) : null;
       if (!caja) { avisoEA('No encontré caras en esta foto: encuadrala a mano con los botones.', false); return; }
       caja.t = Math.max(0, caja.t); caja.l = Math.max(0, caja.l); caja.r = Math.min(w, caja.r); caja.b = Math.min(h, caja.b);
@@ -204,7 +208,7 @@
       var n = lm.length === 1 ? '1 cara' : lm.length + ' caras';
       if (res.entra) avisoEA('✔ Encuadre automático: ' + n + ', cabezas completas y arriba de los nombres. Revisalo en la miniatura.', true);
       else avisoEA('⚠ ' + n + ': con esta foto no entran las cabezas completas. Probá «Foto entera» o pedí otra foto.', false);
-    }).catch(function () { EA.haciendo = ''; if (manual) avisoEA('No pude leer la foto en Cloudinary. Probá de nuevo.', false); });
+    }
   }
   function vigilarPortada() {
     var d = D_(); if (!d) return;
