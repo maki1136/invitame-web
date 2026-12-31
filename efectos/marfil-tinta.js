@@ -73,12 +73,14 @@
     if (st.previousElementSibling !== marfil) marfil.parentNode.insertBefore(st, marfil.nextSibling);
     if (ultimo !== txt) { st.textContent = txt; ultimo = txt; }
     var P = window.INVCOLPALETA;
+    /* 30/12: si cambian la tinta en el panel se rehace desde la original */
+    if (P && P.__mfTinta && P.__mfTinta !== T.tinta && paletaPrevia) P = paletaPrevia;
     if (P && !P.__mfTinta) {
       paletaPrevia = P;
       var N = {}; Object.keys(P).forEach(function (k) { N[k] = P[k]; });
       N['--verde'] = T.tinta; N['--sec-col-v'] = T.tinta; N['--verde2'] = T.oscura;
       N['--muted'] = T.tinta2; N['--sage'] = T.acento; N['--sage-cl'] = T.acentoCl;
-      N.__mfTinta = 1;
+      N.__mfTinta = T.tinta;
       window.INVCOLPALETA = N;
     }
   }

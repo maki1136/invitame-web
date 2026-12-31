@@ -1331,7 +1331,11 @@
     hoja();
     var raiz = document.documentElement;
     raiz.setAttribute(MARCA, NOMBRE);
-    window.INVCOLPALETA = PALETA_PROPIA;   /* el papel y la tinta le ganan a la paleta */
+    /* ★ 30/12: si «Marfil · color de la tinta» ya puso la suya, no se la pisa. Se la peleaban varias veces
+       por segundo y el papel y los textos cambiaban solos de tono cada 3 s. Las entregadas, igual (INVCAMBIO). */
+    var suya = window.INVCOLPALETA && window.INVCOLPALETA.__mfTinta &&
+      window.INVCAMBIO && window.INVCAMBIO(null, '2026-12-31T01:00:00Z');
+    if (!suya) window.INVCOLPALETA = PALETA_PROPIA;   /* el papel y la tinta le ganan a la paleta */
 
     /* el papel y el fondo entran como variables, no clavados en la hoja:
        así la hoja se arma aunque las texturas todavía no hayan llegado. */
