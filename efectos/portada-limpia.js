@@ -82,8 +82,35 @@
     return s;
   }
 
+  /* ★ 30/12: la foto de portada SIEMPRE llega a los costados. El zoom se guarda como «auto 106%»
+     (se mide por el alto): en compu o iPad la hoja es más ancha que la foto, no llegaba a los bordes
+     y se REPETÍA a los lados. Sólo en ese caso se mide por el ancho, con el mismo zoom. En el
+     teléfono no cambia nada. Las entregadas quedan como están (INVCAMBIO). */
+  var medida = {};
+  function llenarCostados() {
+    var b = document.getElementById('pbg'); if (!b || !b.offsetWidth || !b.offsetHeight) return;
+    var m = String(b.style.backgroundSize || '').match(/^auto (\d+)%$/), z = m ? +m[1] : b.__zoomFoto;
+    if (!(z > 100)) return;
+    if (!m && !/%( auto)?$/.test(b.style.backgroundSize || '')) { b.__zoomFoto = 0; return; }   /* el motor lo volvió a «cover» */
+    if (!nuevoDesde('2026-12-31T00:10:00Z')) return;
+    var u = (getComputedStyle(b).backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1]; if (!u) return;
+    if (!medida[u]) {
+      if (medida[u] === undefined) {
+        medida[u] = 0; var i = new Image();
+        i.onload = function () { medida[u] = i.naturalWidth / i.naturalHeight; llenarCostados(); }; i.src = u;
+      }
+      return;
+    }
+    var corta = b.offsetHeight * z / 100 * medida[u] < b.offsetWidth;
+    var q = corta ? z + '% auto' : 'auto ' + z + '%';
+    b.__zoomFoto = z;
+    if (b.style.backgroundSize !== q && !(corta && b.style.backgroundSize === z + '%')) b.style.backgroundSize = q;
+  }
+  addEventListener('resize', llenarCostados);
+
   var ultimo = null;
   function aplicar() {
+    llenarCostados();
     /* el atributo va repetido: Marfil escribe sus reglas con DOS atributos + id y !important.
        19/11: CUATRO veces. Marfil pone `#pv-names > span:not(.col-mf-y)`: el :not suma una clase
        y empataba con tres atributos; con el empate ganaba el que cargara último y la letra elegida
