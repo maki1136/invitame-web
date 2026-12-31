@@ -70,7 +70,11 @@
     var txt = reemplazar(marfil.textContent || '', T);
     if (!st) { st = document.createElement('style'); st.id = ID; }
     /* siempre DESPUÉS de la hoja de Marfil */
-    if (st.previousElementSibling !== marfil) marfil.parentNode.insertBefore(st, marfil.nextSibling);
+    /* ★ 30/12: con «Pintar también la colección» hay otra copia (data-paleta-copia) que también quiere ir pegada
+       a la de Marfil: se corrían una a la otra sin parar y los colores parpadeaban. Ésta va después de esa. */
+    var ant = marfil, sig = marfil.nextElementSibling;
+    if (sig && sig.hasAttribute('data-paleta-copia') && window.INVCAMBIO && window.INVCAMBIO(null, '2026-12-31T01:00:00Z')) ant = sig;
+    if (st.previousElementSibling !== ant) marfil.parentNode.insertBefore(st, ant.nextSibling);
     if (ultimo !== txt) { st.textContent = txt; ultimo = txt; }
     var P = window.INVCOLPALETA;
     /* 30/12: si cambian la tinta en el panel se rehace desde la original */
