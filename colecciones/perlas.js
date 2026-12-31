@@ -178,6 +178,22 @@
   var MARCA_T = 'data-col-tipo';
   var MARCA_P = 'data-col-perla';
   var ID_CSS  = 'inv-coleccion-perlas';
+  var MARCA_O = 'data-col-propias';
+
+  /* ★ 30/12 · Taller (eliena-vanessa) — `fx.perlasPiezas = 'propias'` (OPT-IN).
+     La invitación trae su propia temática (hecha con Flow): Perlas deja la letra,
+     el aire y las secciones, pero NO pone sus piezas fijas (collar y sobrecito de la
+     frase, sobre con moño de Contacto, broche, perlas del itinerario/raspadita/partículas,
+     motivo de perlas sugerido) y deja ver los fondos que la invitación tiene cargados.
+     Sin la marca no cambia nada: las entregadas siguen igual. Probar: `?perlasPiezas=propias` */
+  function propias() {
+    try {
+      var u = new URLSearchParams(location.search).get('perlasPiezas');
+      if (u !== null) return u === 'propias';
+    } catch (e) {}
+    try { return (((window.INVEV || {}).fx) || {}).perlasPiezas === 'propias'; }
+    catch (e) { return false; }
+  }
 
   function activa() {
     try {
@@ -439,7 +455,13 @@
       'flex-wrap:wrap!important;align-items:center!important;' +
       'height:auto!important;min-height:0!important;overflow:visible!important;' +
       'padding-top:0!important;padding-bottom:56px!important}',
-    'h[c] .fraseSec .frasefx,h[c] .fraseSec .bg,h[c] .fraseSec .capa{display:none!important}',
+    'h[n] .fraseSec .frasefx,h[n] .fraseSec .bg,h[n] .fraseSec .capa{display:none!important}',
+    /* ★ 30/12 · Taller (eliena-vanessa): con `fx.perlasPiezas = 'propias'` la frase usa SU
+       fondo («Fondo sección frase larga»), sin collar ni velo oscuro. Opt-in: sin la marca, igual que siempre. */
+    'h[o] .fraseSec{padding:78px 34px 70px!important;min-height:240px!important}',
+    'h[o] .fraseSec .bg{display:block!important;inset:0!important;background-size:cover!important;background-position:center!important}',
+    'h[o] .fraseSec .capa,h[o] .fraseSec .frasefx{display:none!important}',
+    'h[o] .fraseSec .frase{position:relative;z-index:2;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.9)!important}',
     'h[c] .fraseSec .frase{' +
       'font-family:"Cormorant Garamond",serif;font-weight:300;line-height:1.9;' +
       'max-width:19em;margin-left:auto;margin-right:auto;color:var(--verde,#44513f)}',
@@ -494,7 +516,7 @@
     '@media (max-width:360px){h[c] .fraseSec .col-sobre{width:80px}}',
 
     /* ── "¿ALGUNA DUDA?" = OUR CHANNEL, Y LA TARJETA ES UNA CARTA ─────── */
-    'h[c] #contacto-sec{' +
+    'h[n] #contacto-sec{' +
       'background-image:none!important;background-color:var(--lino,#f4f3ec)!important;' +
       'padding-bottom:56px!important}',
     'h[c] .col-canal{position:relative;max-width:300px;margin:0 auto}',
@@ -585,7 +607,9 @@
   ].join('')
    .replace(/h\[c\]/g, 'html[' + MARCA + '="' + NOMBRE + '"]')
    .replace(/h\[t\]/g, 'html[' + MARCA + '="' + NOMBRE + '"][' + MARCA_T + ']')
-   .replace(/h\[p\]/g, 'html[' + MARCA + '="' + NOMBRE + '"][' + MARCA_P + ']');
+   .replace(/h\[p\]/g, 'html[' + MARCA + '="' + NOMBRE + '"][' + MARCA_P + ']')
+   .replace(/h\[n\]/g, 'html[' + MARCA + '="' + NOMBRE + '"]:not([' + MARCA_O + '])')
+   .replace(/h\[o\]/g, 'html[' + MARCA + '="' + NOMBRE + '"][' + MARCA_O + ']');
 
   function hoja() {
     var s = document.getElementById(ID_CSS);
@@ -765,7 +789,17 @@
     armarCrudo('spotify-embed', 'La playlist',   false);   /* Spotify no autoplayea */
   }
 
+  function sacarPropias() {
+    [].forEach.call(document.querySelectorAll('.col-canal'), function (w) {
+      var s = w.parentElement, t = w.querySelector('.col-tarjeta');
+      if (s && t) { while (t.firstChild) s.insertBefore(t.firstChild, w); }
+      w.remove();
+    });
+    [].forEach.call(document.querySelectorAll('.col-collar,.col-sobre,.col-broche'), function (e) { e.remove(); });
+  }
+
   function colocarPiezas() {
+    if (propias()) { sacarPropias(); armarVestimenta(); armarVideo(); moverPase(); return; }
     armarBroche();
     armarFrase();
     armarCanal();
@@ -892,13 +926,18 @@
     var raiz = document.documentElement;
     raiz.setAttribute(MARCA, NOMBRE);
 
+    var pr = propias();
+    if (pr) raiz.setAttribute(MARCA_O, ''); else raiz.removeAttribute(MARCA_O);
+
     var p = laPerla();
-    if (p) {
+    if (p && !pr) {
       raiz.style.setProperty('--col-perla', 'url("' + p + '")');
       raiz.setAttribute(MARCA_P, '');
+    } else if (pr) {
+      raiz.removeAttribute(MARCA_P);
     }
 
-    sugerirMotivo();
+    if (!pr) sugerirMotivo();
 
     if (tieneFuentePropia()) {
       raiz.removeAttribute(MARCA_T);
@@ -921,6 +960,7 @@
     raiz.removeAttribute(MARCA);
     raiz.removeAttribute(MARCA_T);
     raiz.removeAttribute(MARCA_P);
+    raiz.removeAttribute(MARCA_O);
     raiz.style.removeProperty('--col-perla');
     sacarPiezas();
     desmarcarPadres();
