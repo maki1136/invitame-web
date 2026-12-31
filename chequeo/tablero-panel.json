@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-31T01:18:42.117Z",
+ "cuando": "2026-12-31T00:50:58.898Z",
  "slug": "camila-y-tomas",
  "total": 1038,
- "verde": 1017,
- "amarillo": 6,
+ "verde": 1020,
+ "amarillo": 3,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -813,7 +813,7 @@
    "guarda": true,
    "dato": "fx.portadaSinFoto.muestra",
    "llega": false,
-   "seVe": false,
+   "seVe": true,
    "estado": "rojo",
    "nota": "se guarda pero no le llega a la miniatura"
   },
@@ -2174,6 +2174,17 @@
   },
   {
    "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2388,17 +2399,6 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -4640,6 +4640,39 @@
   },
   {
    "tab": "LUGAR_VEST",
+   "bloque": "iconos-eventos-selector",
+   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.eventosSinFoto.1",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
+   "bloque": "iconos-eventos-selector",
+   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.eventosSinFoto.2",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
+   "bloque": "iconos-eventos-selector",
+   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.eventosSinFoto.3",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "LUGAR_VEST",
    "bloque": "casa-eventos",
    "control": "(sin rótulo)",
    "tipo": "checkbox",
@@ -4711,39 +4744,6 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.estiloSec.eventos.sinDiseno",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "LUGAR_VEST",
-   "bloque": "iconos-eventos-selector",
-   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.eventosSinFoto.1",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "LUGAR_VEST",
-   "bloque": "iconos-eventos-selector",
-   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.eventosSinFoto.2",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "LUGAR_VEST",
-   "bloque": "iconos-eventos-selector",
-   "control": "Sin foto del lugar (quedan la dirección y el mapa)",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.eventosSinFoto.3",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7106,8 +7106,9 @@
    "guarda": true,
    "dato": "fx.muestra.estado",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7506,9 +7507,8 @@
    "guarda": true,
    "dato": "c_numero-de-whatsapp",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7606,9 +7606,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.tamTitulo",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7838,8 +7837,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7871,8 +7871,9 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7915,9 +7916,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.contacto.sinDiseno",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8048,9 +8048,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.spotify.fondo",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8126,9 +8125,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.spotify.tamTexto",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8259,9 +8257,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.fuenteDatos",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
