@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-30T19:45:49.438Z",
+ "cuando": "2026-12-31T02:44:23.716Z",
  "slug": "camila-y-tomas",
- "total": 1032,
- "verde": 1011,
- "amarillo": 6,
+ "total": 1038,
+ "verde": 1019,
+ "amarillo": 4,
  "rojo": 15,
  "gris": 0,
  "items": [
@@ -2174,17 +2174,6 @@
   },
   {
    "tab": "PRINCIPAL",
-   "bloque": "novedades-selector",
-   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
-   "tipo": "checkbox",
-   "guarda": true,
-   "dato": "fx.novedades",
-   "llega": true,
-   "seVe": true,
-   "estado": "verde"
-  },
-  {
-   "tab": "PRINCIPAL",
    "bloque": "ocultas-selector",
    "control": "Frase larga",
    "tipo": "checkbox",
@@ -2399,6 +2388,17 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ocultas",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PRINCIPAL",
+   "bloque": "novedades-selector",
+   "control": "Novedades de la plataformaEl pie nuevo «¿Quieres una invitación como esta?», la frase larg",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.novedades",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -6383,6 +6383,17 @@
   {
    "tab": "PERSONAS",
    "bloque": "Personas importantes (hasta 12)",
+   "control": "Por grupos, uno debajo del otro (la relación arriba como subtítulo, con o sin foto)",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.personas.estilo",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "PERSONAS",
+   "bloque": "Personas importantes (hasta 12)",
    "control": "Marco de listón con moño",
    "tipo": "checkbox",
    "guarda": true,
@@ -6563,6 +6574,17 @@
    "tipo": "range",
    "guarda": true,
    "dato": "fx.estiloSec.regalos.tamTexto",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "REGALOS",
+   "bloque": "casa-regalo",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.estiloSec.regalos.colorDatos",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7106,9 +7128,8 @@
    "guarda": true,
    "dato": "fx.muestra.cta",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7129,9 +7150,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.textoPropio",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7712,6 +7732,17 @@
   {
    "tab": "CONFIRMACIÓN",
    "bloque": "rsvp-selector",
+   "control": "Sin el aviso «abre el link personal que te enviaron»Con la casilla de arriba prendida, deb",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.rsvp.sinAvisoLink",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "CONFIRMACIÓN",
+   "bloque": "rsvp-selector",
    "control": "Sin «¿Cuántos asistirán?»El formulario queda con nombre, sí/no y mensaje. Con el link gene",
    "tipo": "checkbox",
    "guarda": true,
@@ -7739,8 +7770,9 @@
    "guarda": true,
    "dato": "fx.muestra.rsvp",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7805,8 +7837,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.confirmacion.sinDiseno",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7838,9 +7871,8 @@
    "guarda": true,
    "dato": "c_habilitar-fecha-adelante-confirmaste",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "CONFIRMACIÓN",
@@ -7890,10 +7922,32 @@
   {
    "tab": "MUSIC_PASES",
    "bloque": "Música de fondo",
-   "control": "…o pegá el link del audio (.mp3)",
+   "control": "Color del botón de música (opcional)",
    "tipo": "text",
    "guarda": true,
    "dato": "musicaUrl",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "Música de fondo",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.musica.botonColor",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "MUSIC_PASES",
+   "bloque": "Música de fondo",
+   "control": "(sin rótulo)",
+   "tipo": "color",
+   "guarda": true,
+   "dato": "fx.musica.iconoColor",
    "llega": true,
    "seVe": true,
    "estado": "verde"
@@ -7939,9 +7993,8 @@
    "guarda": true,
    "dato": "fx.musica.aLaVista",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8006,9 +8059,8 @@
    "guarda": true,
    "dato": "fx.estiloSec.spotify.fuente",
    "llega": true,
-   "seVe": false,
-   "estado": "amarillo",
-   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
+   "seVe": true,
+   "estado": "verde"
   },
   {
    "tab": "MUSIC_PASES",
@@ -8601,8 +8653,9 @@
    "guarda": true,
    "dato": "fx.estiloSec.pase.sinQR",
    "llega": true,
-   "seVe": true,
-   "estado": "verde"
+   "seVe": false,
+   "estado": "amarillo",
+   "nota": "se guarda y llega, pero la miniatura no cambió: revisar a mano"
   },
   {
    "tab": "MUSIC_PASES",
@@ -11102,6 +11155,17 @@
    "tipo": "checkbox",
    "guarda": true,
    "dato": "fx.ambiente.on",
+   "llega": true,
+   "seVe": true,
+   "estado": "verde"
+  },
+  {
+   "tab": "EFECTOS",
+   "bloque": "Adorno de las secciones",
+   "control": "Perlas: usar la temática propia (sin collar, sobre con moño ni perlas; se ven los fondos c",
+   "tipo": "checkbox",
+   "guarda": true,
+   "dato": "fx.perlasPiezas",
    "llega": true,
    "seVe": true,
    "estado": "verde"
